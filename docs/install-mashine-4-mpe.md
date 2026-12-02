@@ -17,7 +17,13 @@ Use **M-Flasher** on Windows, macOS or Linux. Get it from the tool’s author an
 
 3. **Check the model in M-Flasher.** Proceed when the device panel identifies your connected unit as an **FM-1**. Choose **Back up the whole flash**. Open **Backups** in M-Flasher and keep the matching **1 MiB (1,048,576-byte) .bin and .json** together in a folder labelled with your unit and date. These two files are your route back to this firmware and its saved data. [M-Flasher backup and restore reference](https://github.com/jvitkauskas/m-flasher/blob/v0.12.1/docs/usage.md)
 
-## Install the firmware
+## Install in the browser
+
+After the full backup, restart the FM-1 into its ordinary playing screen and close M-Flasher. Open the [Mashine web installer](https://kuwamashine.com/mashine-4-mpe/install/) in desktop Chrome or Edge, connect one FM-1 by USB and choose **Check connected FM-1**. Compare **Current firmware** with **Firmware to install**. A normal stock V15 replies with `FM-1_015`. Community firmware also supplies its running name and version.
+
+Installing over stock V15 replaces the factory synth and may make its saved sounds inaccessible. Check that you have the full 1 MiB backup and matching JSON, tick the backup box, choose **Install Mashine 0.4.3**, then review and confirm. Keep USB and power connected until the FM-1 restarts and the page verifies **Mashine 4 MPE 0.4.3**. For V16, an unknown identity or unavailable Web MIDI, use M-Flasher below.
+
+## Install with M-Flasher
 
 1. In M-Flasher choose **Install firmware (.fwsc)**, then select `mashine-4-mpe-0.4.3.fwsc`. Check the model and proposed write in the preview. The firmware install uses the existing bootloader.
 2. Confirm the installation and keep the USB cable connected and the FM-1 powered until M-Flasher finishes writing and verifying.

@@ -22,17 +22,19 @@
 <ol><li>Save the project you are editing on the instrument. Close your DAW and any editor using its MIDI port. Connect the powered FM-1 directly by USB data cable.</li>
 <li>Open <a href="https://github.com/jvitkauskas/m-flasher/releases/tag/v0.12.1">M-Flasher v0.12.1</a>. On Mashine, Beatbox or Clipper, stop playback and hold <b>OCT− and OCT+</b> for five seconds. On supported stock FM-1 firmware 015, click <b>Download mode</b> in M-Flasher. For other installed firmware, use its <a href="https://github.com/jvitkauskas/m-flasher/blob/v0.12.1/docs/usage.md#download-mode">download-mode instructions</a>.</li>
 <li>Check M-Flasher identifies the device as <b>FM-1</b>. Choose <b>Back up the whole flash</b> and keep the 1 MiB <code>.bin</code> and matching <code>.json</code> together. A single-set export holds one performance and cannot restore the instrument.</li></ol></section>
-<section id="browser"><p class="eyebrow">Compatible community firmware</p><h2>Update in your browser</h2>
-<p>Use desktop Chrome or Edge with Web MIDI SysEx. After the backup, restart the FM-1 into its normal playing screen and close M-Flasher. Connect one FM-1. The connection check reads its firmware identity. The separate install button starts writing.</p>
+<section id="browser"><p class="eyebrow">Factory V15 and compatible community firmware</p><h2>Update in your browser</h2>
+<p>Use desktop Chrome or Edge with Web MIDI SysEx. After making your backup, restart the FM-1 into its normal playing screen and close M-Flasher. Connect one FM-1. <b>Check connected FM-1</b> reads its identity. The installer asks for confirmation before starting the update.</p>
 <div class="panel"><div class="controls"><button type="button" id="connect">Check connected FM-1</button><span id="port" class="device"></span></div>
-<label class="confirm"><input type="checkbox" id="backup-check"> I saved my music and have this FM-1’s full backup.</label>
+<dl class="versions"><div><dt>Current firmware</dt><dd id="current">Not checked</dd></div><div><dt>Firmware to install</dt><dd id="target">Mashine 4 MPE 0.4.3</dd></div></dl>
+<p class="write-warning" id="install-warning"><strong>Before you install</strong> Replacing the firmware can make your saved sounds and sets inaccessible. On factory V15 this replaces the factory synth. Save your work and <a href="#backup">back up the whole FM-1 in M-Flasher</a> first. Keep USB and power connected until it restarts. For V16 or an unreadable version, use the <a href="#desktop">desktop installation guide</a>.</p>
+<label class="confirm"><input type="checkbox" id="backup-check"> I saved my music and have this FM-1’s full 1 MiB .bin backup and matching .json.</label>
 <button type="button" class="install" id="install" disabled>Install Mashine 0.4.3</button>
 <p id="status" role="status" aria-live="polite">Ready to check your FM-1. Allow MIDI SysEx when your browser asks.</p>
 <progress id="progress" hidden aria-label="Firmware update in progress"></progress>
 <noscript>Enable JavaScript for the browser updater or use M-Flasher below.</noscript></div>
 <p>Keep power and USB connected until the instrument restarts. This page verifies the package SHA-256 and checks the firmware version after the update. Device checks run in your browser.</p></section>
 <section id="desktop"><p class="eyebrow">Stock firmware / Desktop alternative</p><h2>Install with M-Flasher</h2>
-<p>This is the route verified on a physical FM-1 for this release. Use it for stock firmware, a browser without Web MIDI, or an instrument the browser cannot identify.</p>
+<p>This is the route verified on a physical FM-1 for this release. Use it for stock firmware, a browser without Web MIDI, or an instrument the browser cannot identify. Check the current version on your FM-1 and <a href="#backup">back up the whole instrument</a> before replacing its firmware.</p>
 <p class="downloads"><a class="file" href="./mashine-4-mpe-0.4.3.fwsc" download>Download 0.4.3 firmware ↓</a> <a href="https://github.com/jvitkauskas/m-flasher/releases/tag/v0.12.1">Get M-Flasher ↗</a></p>
 <ol><li>Complete the backup above and leave the FM-1 connected in download mode.</li><li>Choose <b>Install firmware (.fwsc)</b> in M-Flasher and select <code>mashine-4-mpe-0.4.3.fwsc</code>. Review the FM-1 model and installation preview, then confirm.</li><li>Wait for the write and verification to finish. Restart the FM-1 and look for <b>Mashine 4 MPE 0.4.3</b>, followed by the four-track PLAYER screen.</li></ol>
 <details><summary>Verify the firmware download</summary><p>610,105 bytes · SHA-256</p><code class="digest">21e5fa79b963dd9a2fb1990c04c092d5316f87825863544d54e0cb3992429aa8</code>

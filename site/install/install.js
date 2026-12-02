@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Kuwa Mashine
 import { Updater } from "./fm1ota.js";
-import { logicalImage, productOf } from "./fm1pkg.js";
+import { logicalImage, productOf, STOCK_FM1 } from "./fm1pkg.js";
 
 const file = "mashine-4-mpe-0.4.3.fwsc";
 const sha = "21e5fa79b963dd9a2fb1990c04c092d5316f87825863544d54e0cb3992429aa8";
 const size = 610105;
 const product = "FM-1_900";
 const version = "Mashine 4 MPE 0.4.3";
+const targetParts = version.split(" ").at(-1).split(".").map(Number);
 const loader = "ota-" + product;
 const infoHeader = [0xf0, 0x7d, 0x46, 0x4c, 1];
 const $ = id => document.getElementById(id);
@@ -32,9 +33,12 @@ function refresh() {
 function portKey(port) {
   return (port.name || "").toLowerCase().replace(/^midi(?:in|out)\d*\s*\((.*)\)$/, "$1").trim();
 }
+function genericStockPort(port) {
+  return /^(?:usb-midi|usb composite)(?: device)?(?: \d+)?$/.test(portKey(port));
+}
 function candidates(ports) {
   return [...ports.values()].filter(p => p.state !== "disconnected" &&
-    /\b(fm-1|clipper|felucca|sloop|mashine)\b/i.test(p.name || ""));
+    (genericStockPort(p) || /\b(fm-1|clipper|felucca|sloop|mashine|sinco|kayo)\b/i.test(p.name || "")));
 }
 async function releasePorts() {
   const ports = [...openedPorts];
@@ -51,7 +55,17 @@ class MashineUpdater extends Updater {
       throw new Error("Connect just one FM-1 by USB, then check it again.");
     openedPorts.add(inputs[0]); openedPorts.add(outputs[0]);
     const pair = new Updater({ inputs, outputs });
-    return pair.find(filter);
+    const found = await pair.find(filter);
+    if (!found) return null;
+    found.input = inputs[0]; found.output = outputs[0];
+    // Check the same open link the updater is about to use, after the confirmation dialog.
+    if (this.confirmed) {
+      const expected = this.confirmed;
+      this.confirmed = null;
+      try { checkSame(await describe(found), expected); }
+      catch (e) { found.link.close(); throw e; }
+    }
+    return found;
   }
   async write(ota, image, step) {
     if (ota.id.text !== loader) {
@@ -76,19 +90,68 @@ async function firmwareName(link) {
   }
   return "";
 }
+async function describe(d) {
+  const id = d.id.text;
+  const result = {id, port:d.name, input:d.input, output:d.output, name:id, canInstall:false, resume:false};
+  const stock = STOCK_FM1.find(entry => entry.product === id);
+  if (stock) {
+    result.name = "Stock " + stock.version + " (reported " + id + ")";
+    result.canInstall = stock.version === "V15";
+    result.message = result.canInstall ?
+      "Installing Mashine replaces the factory V15 synth and can make its sounds inaccessible. Verify your full M-Flasher backup before continuing." :
+      "Stock " + stock.version + " is detected. This browser installer supports factory V15. Use M-Flasher below for this version.";
+    return result;
+  }
+  if (genericStockPort(d.input)) {
+    result.name = id + " · version unverified";
+    result.message = "This generic USB MIDI port did not report a recognized stock FM-1. Check the instrument and use M-Flasher if needed.";
+    return result;
+  }
+  if (id.startsWith("ota-")) {
+    result.resume = result.canInstall = id === loader && recentlyStarted();
+    result.name = "Update loader " + id + " · running version unavailable";
+    result.message = result.resume ? "Resume the interrupted 0.4.3 update on this same FM-1 after confirming your backup." :
+      "The instrument is already in update mode. Finish its original update or use M-Flasher.";
+    return result;
+  }
+  if (!/^FM-1_9\d\d$/.test(id)) {
+    result.name = id + " · version unverified";
+    result.message = "Unsupported device or firmware identity. Confirm the model and version before using M-Flasher.";
+    return result;
+  }
+  const name = await firmwareName(d.link);
+  result.name = name || "Version unreadable (reported " + id + ")";
+  const own = /^(?:Mashine 4 MPE|(?:FELUCCA\s+)?(?:LinnStrument\s+)?Beatbox)\s+v?(\d{1,6}\.\d{1,6}(?:\.\d{1,6})?)$/i.exec(name);
+  if (own) {
+    const parts = own[1].split(".").map(Number);
+    const delta = targetParts.map((n,i)=>(parts[i] ?? 0)-n).find(n=>n!==0) ?? 0;
+    result.canInstall = delta < 0;
+    result.message = delta < 0 ? "An older release is installed. Confirm your backup before updating." :
+      delta === 0 ? "Version 0.4.3 is already installed. Your instrument is ready." :
+      "Your instrument has a newer release. Installing 0.4.3 would downgrade it. Keep the installed version.";
+  } else if (/^(?:FELUCCA(?:\s+(?:CLIPPER|SLOOP))?|CLIPPER|SLOOP)\s+v?\d+(?:\.\d+){0,3}(?:FX\d+|[ -][\w. -]+)?$/i.test(name)) {
+    result.canInstall = true;
+    result.message = "Different firmware is installed. Continuing replaces " + name + " with " + version + ". Confirm your backup first.";
+  } else {
+    result.message = "The current firmware version could not be verified. Check the FM-1 startup or About screen and use M-Flasher if needed.";
+  }
+  return result;
+}
 async function identify(up) {
   const d = await up.find();
-  if (!d) throw new Error("No compatible FM-1 replied. Check the USB cable and close other MIDI apps. For stock firmware use M-Flasher below.");
-  try {
-    const id = d.id.text;
-    if (id === loader && recentlyStarted()) return { id, name: "Mashine update loader", port: d.name, resume: true };
-    if (id.startsWith("ota-")) throw new Error("The instrument is already in update mode. Finish the existing update with its original updater, or use M-Flasher.");
-    if (!/^FM-1_9\d\d$/.test(id)) throw new Error("Device reported " + id + ". For stock or unrecognized firmware use M-Flasher below.");
-    const name = await firmwareName(d.link);
-    if (!/^(FELUCCA(?:\s|$)|Mashine 4 MPE\s|(?:LinnStrument\s+)?Beatbox\s|Clipper\s|SLOOP\s)/i.test(name))
-      throw new Error("This FM-1 did not identify a supported running firmware. Use M-Flasher below.");
-    return { id, name, port: d.name, resume: false };
-  } finally { d.link.close(); }
+  if (!d) throw new Error("No FM-1 identity was readable. Check the USB cable, close other MIDI apps and check again. For stock firmware use M-Flasher below.");
+  try { return await describe(d); } finally { d.link.close(); }
+}
+function checkSame(now, original) {
+  if (!now.canInstall || now.id !== original.id || now.input !== original.input || now.output !== original.output ||
+      now.name !== original.name || now.resume !== original.resume)
+    throw new Error("The connected firmware or MIDI port changed. Check the FM-1 and confirm its backup again.");
+}
+function deviceChanged(event) {
+  if (!device || busy || event.port.state !== "disconnected" || (event.port !== device.input && event.port !== device.output)) return;
+  device = null; $("backup-check").checked = false; $("port").textContent = "";
+  $("current").textContent = "Disconnected";
+  say("FM-1 disconnected. Reconnect it and check the current firmware again."); refresh();
 }
 async function verifiedImage() {
   const r = await fetch("./" + file, {cache:"no-store",credentials:"same-origin",redirect:"error"});
@@ -101,16 +164,18 @@ async function verifiedImage() {
 }
 $("connect").addEventListener("click",async () => {
   if (busy) return;
-  busy = true; device = null; $("port").textContent = ""; refresh();
+  busy = true; device = null; $("port").textContent = ""; $("current").textContent = "Checking…"; $("backup-check").checked = false; refresh();
   try {
     say("Waiting for MIDI permission and the FM-1 identity…");
+    access?.removeEventListener?.("statechange",deviceChanged);
     access = await navigator.requestMIDIAccess({sysex:true});
+    access.addEventListener?.("statechange",deviceChanged);
     const found = await identify(new MashineUpdater(access));
-    $("port").textContent = found.port + " · " + found.name;
-    if (found.name === version) { remember(0); say(version + " is already installed. Your instrument is ready."); }
-    else { device = found; say(found.resume ? "The interrupted update for this release can be resumed after backup confirmation." :
-      "FM-1 identified. Confirm your full backup, then select Install when you are ready."); }
-  } catch (e) { say(e.name === "NotAllowedError" || e.name === "SecurityError" ? "MIDI SysEx access was denied. Allow it in site settings or use M-Flasher below." : e.message); }
+    $("port").textContent = found.port; $("current").textContent = found.name;
+    if (found.name === version) remember(0);
+    if (found.canInstall) device = found;
+    say(found.message);
+  } catch (e) { $("current").textContent = "Version unreadable"; say(e.name === "NotAllowedError" || e.name === "SecurityError" ? "MIDI SysEx access was denied. Allow it in site settings or use M-Flasher below." : e.message); }
   finally { await releasePorts(); busy = false; refresh(); }
 });
 $("backup-check").addEventListener("change",refresh);
@@ -122,29 +187,32 @@ $("install").addEventListener("click",async () => {
     say("Checking the release file and connected FM-1…");
     const image = await verifiedImage(), up = new MashineUpdater(access);
     const now = await identify(up);
-    if (now.id !== original.id || now.port !== original.port || now.name !== original.name || now.resume !== original.resume)
-      throw new Error("The connected firmware or port changed. Check the FM-1 again.");
-    if (!window.confirm("Install Mashine 4 MPE 0.4.3 on " + now.port + " (" + now.name + ")? Keep USB and power connected until it restarts.")) {
+    checkSame(now, original);
+    const warning = now.id === "FM-1_015" ? "This replaces the factory V15 synth. Its original sounds and patches may become inaccessible." : "Saved sounds and sets may become inaccessible.";
+    if (!window.confirm("Current: " + now.name + "\nInstall: " + version + "\n\nThis writes firmware to " + now.port + ". " + warning + " Continue with your full .bin and matching .json backup saved and USB power connected?")) {
       say("Installation cancelled. No update was started."); return;
     }
     writing = true; refresh();
     const stages = {start:"Starting the verified update…", verify:"FM-1 is checking the package…", loader:"Waiting for the Mashine update loader…",
       write:"Writing firmware. Keep power and USB connected.", reboot:"Restarting and reconnecting to the FM-1…", done:"Checking the firmware version…"};
     const step = (key,detail) => {
-      if (key === "start" && detail !== now.id) throw new Error("The FM-1 identity changed. Check the instrument again.");
+      if (key === "start") {
+        if (detail !== now.id) throw new Error("The FM-1 identity changed. Check the instrument again.");
+        remember(Date.now());
+      }
       if (stages[key]) say(stages[key]);
     };
-    remember(Date.now());
+    up.confirmed = now;
     if (now.resume) {
       if (!await up.resume(image, step, {product})) throw new Error("The interrupted write did not finish. Keep power connected and check the instrument again.");
     } else await up.install(image, product, step);
     const returned = await identify(up);
     if (returned.name !== version || returned.id !== product) throw new Error("Write finished; the expected firmware version was not confirmed. Check the FM-1 startup screen.");
-    remember(0); $("port").textContent = returned.port + " · " + returned.name;
+    remember(0); $("port").textContent = returned.port; $("current").textContent = returned.name;
     say("Verified on the FM-1: " + version + ". Press HOME to open PLAYER.");
     device = null;
   } catch (e) {
-    device = null;
+    device = null; $("backup-check").checked = false; $("current").textContent = "Check again";
     const errors = {lost:"USB disconnected during the update. Reconnect the same FM-1 and check it again.",
       noloader:"The update loader did not appear. Reconnect the same FM-1 and check it again.",
       noreturn:"The firmware write finished but the FM-1 did not reconnect. Check the screen and read its identity again.",
