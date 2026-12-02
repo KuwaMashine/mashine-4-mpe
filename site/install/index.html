@@ -32,9 +32,9 @@
 <p id="status" role="status" aria-live="polite">Ready to check your FM-1. Allow MIDI SysEx when your browser asks.</p>
 <progress id="progress" hidden aria-label="Firmware update in progress"></progress>
 <noscript>Enable JavaScript for the browser updater or use M-Flasher below.</noscript></div>
-<p>Keep power and USB connected until the instrument restarts. This page verifies the package SHA-256 and checks the firmware version after the update. Device checks run in your browser.</p></section>
-<section id="desktop"><p class="eyebrow">Stock firmware / Desktop alternative</p><h2>Install with M-Flasher</h2>
-<p>This is the route verified on a physical FM-1 for this release. Use it for stock firmware, a browser without Web MIDI, or an instrument the browser cannot identify. Check the current version on your FM-1 and <a href="#backup">back up the whole instrument</a> before replacing its firmware.</p>
+<p>Keep power and USB connected until the instrument restarts. This page verifies the package SHA-256 and checks the firmware version after the update. We updated a physical FM-1 from factory V15 to Mashine 4 MPE 0.4.3 in desktop Chrome and confirmed the new version after restart. Device checks run in your browser.</p></section>
+<section id="desktop"><p class="eyebrow">Desktop alternative</p><h2>Install with M-Flasher</h2>
+<p>Use M-Flasher for factory V16, when the browser cannot identify your FM-1, or when Web MIDI SysEx is unavailable. You can also use M-Flasher for factory V15. Check the current version on your FM-1 and <a href="#backup">back up the whole instrument</a> before replacing its firmware.</p>
 <p class="downloads"><a class="file" href="./mashine-4-mpe-0.4.3.fwsc" download>Download 0.4.3 firmware ↓</a> <a href="https://github.com/jvitkauskas/m-flasher/releases/tag/v0.12.1">Get M-Flasher ↗</a></p>
 <ol><li>Complete the backup above and leave the FM-1 connected in download mode.</li><li>Choose <b>Install firmware (.fwsc)</b> in M-Flasher and select <code>mashine-4-mpe-0.4.3.fwsc</code>. Review the FM-1 model and installation preview, then confirm.</li><li>Wait for the write and verification to finish. Restart the FM-1 and look for <b>Mashine 4 MPE 0.4.3</b>, followed by the four-track PLAYER screen.</li></ol>
 <details><summary>Verify the firmware download</summary><p>610,105 bytes · SHA-256</p><code class="digest">21e5fa79b963dd9a2fb1990c04c092d5316f87825863544d54e0cb3992429aa8</code>

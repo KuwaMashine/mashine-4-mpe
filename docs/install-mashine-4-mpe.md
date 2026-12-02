@@ -23,6 +23,8 @@ After the full backup, restart the FM-1 into its ordinary playing screen and clo
 
 Installing over stock V15 replaces the factory synth and may make its saved sounds inaccessible. Check that you have the full 1 MiB backup and matching JSON, tick the backup box, choose **Install Mashine 0.4.3**, then review and confirm. Keep USB and power connected until the FM-1 restarts and the page verifies **Mashine 4 MPE 0.4.3**. For V16, an unknown identity or unavailable Web MIDI, use M-Flasher below.
 
+We tested this sequence in desktop Chrome on a physical FM-1. Cancelling the final prompt left V15 running. After we confirmed the install, the FM-1 restarted on 0.4.3 and a fresh version check disabled the Install button.
+
 ## Install with M-Flasher
 
 1. In M-Flasher choose **Install firmware (.fwsc)**, then select `mashine-4-mpe-0.4.3.fwsc`. Check the model and proposed write in the preview. The firmware install uses the existing bootloader.
