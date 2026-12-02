@@ -1,0 +1,31 @@
+name: "Submit a working set"
+description: "Share a tested user set or refinement of a factory set."
+body:
+  - type: textarea
+    id: set
+    attributes:
+      label: "Title and preferred credit"
+      description: "Give the set a name and tell us how to credit you."
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: "Set file"
+      description: "Recall the saved user slot on your FM-1 and play it first. Use Export a set, ZIP the single 3,840-byte .bin, and attach the ZIP."
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: "Playing notes"
+      description: "Tell us which parts to bring in and what to try on lead. If you refined a factory set, name it and describe the changes."
+    validations:
+      required: true
+  - type: textarea
+    id: permission
+    attributes:
+      label: "May Kuwa include this set in a future release?"
+      description: "State yes or no and the credit to use. You can submit a set for listening only."
+    validations:
+      required: true

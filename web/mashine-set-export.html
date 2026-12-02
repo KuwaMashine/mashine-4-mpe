@@ -1,0 +1,294 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Export a set · Mashine 4 MPE</title>
+<style>
+:root { color-scheme:dark; font:16px/1.5 "Segoe UI",sans-serif; background:#121417; color:#f1f2ee }
+* { box-sizing:border-box }
+body { margin:0 }
+main { max-width:38rem; margin:0 auto; padding:clamp(1.5rem,7vw,4rem) 1.25rem }
+h1,h2,p { margin:0 }
+h1 { margin:.2rem 0 .5rem; font-size:clamp(2.3rem,7vw,3.2rem); line-height:1.1; letter-spacing:-.04em }
+h2 { font-size:1.18rem; margin-bottom:.7rem }
+.product { color:#ffc618; font-weight:650 }
+.detail { color:#c1c6cc }
+section { border-top:1px solid #3a4048; padding:1.25rem 0; margin-top:1.1rem }
+label { display:block; margin:.8rem 0 .3rem; font-weight:600 }
+select,button { font:inherit; border:1px solid #606974; border-radius:.3rem; padding:.55rem .75rem }
+select { width:100%; color:inherit; background:#1b2026 }
+button { cursor:pointer; font-weight:600; color:inherit; background:#252b31 }
+button:disabled,select:disabled { cursor:default; opacity:.52 }
+:focus-visible { outline:2px solid #ffd640; outline-offset:3px }
+.actions { display:flex; flex-wrap:wrap; gap:.65rem; margin:1rem 0 0 }
+#download { background:#ffc618; color:#17160e; border-color:#ffc618 }
+#status { margin-top:.9rem; min-height:1.5em; color:#c1c6cc }
+#status.error { color:#ffb69d }
+</style>
+</head>
+<body>
+<main>
+  <p class="product">Mashine 4 MPE</p>
+  <h1>Export a set</h1>
+  <p class="detail">Download one saved user set from your FM-1 as a 3,840-byte .bin file.</p>
+  <section aria-labelledby="device-title">
+    <h2 id="device-title">MIDI connection</h2>
+    <button id="enable" type="button">Enable MIDI</button>
+    <p class="detail">Connect by USB and allow MIDI system exclusive access when your browser asks.</p>
+    <label for="input">MIDI input from the FM-1</label><select id="input" disabled></select>
+    <label for="output">MIDI output to the same FM-1</label><select id="output" disabled></select>
+    <div class="actions"><button id="connect" type="button" disabled>Read user slots</button>
+      <button id="disconnect" type="button" disabled>Disconnect</button></div>
+  </section>
+  <section aria-labelledby="set-title">
+    <h2 id="set-title">User set</h2>
+    <label for="slot">Saved slot</label><select id="slot" disabled></select>
+    <div class="actions"><button id="download" type="button" disabled>Download .bin</button></div>
+  </section>
+  <p id="status" role="status" aria-live="polite">Waiting for MIDI access.</p>
+</main>
+<script id="set-protocol">
+"use strict";
+const USER_LIST = 99, USER_READ = 103, PROJECT_BYTES = 3840;
+const sysexHeader = [0xf0,0x7d,0x46,0x4c];
+
+class SetReader {
+  constructor(input, output) {
+    this.input = input;
+    this.output = output;
+    this.pending = null;
+    this.closed = false;
+    this.receive = ({data}) => {
+      const p = this.pending;
+      if (!p || data.length < 6 || !sysexHeader.every((v,i) => data[i] === v) ||
+          data[4] !== p.cmd || data[data.length-1] !== 0xf7) return;
+      const reply = data.slice(5,-1);
+      if (reply.some(n => n > 127)) return;
+      this.pending = null;
+      clearTimeout(p.timer);
+      p.resolve(reply);
+    };
+  }
+  async open() {
+    await this.input.open();
+    if (!this.closed) await this.output.open();
+    if (this.closed) throw new Error("Connection closed.");
+    this.input.addEventListener("midimessage",this.receive);
+  }
+  request(cmd,args) {
+    if (cmd !== USER_LIST && cmd !== USER_READ) throw new Error("Unsupported command.");
+    if (this.closed || this.pending) throw new Error("MIDI connection is unavailable.");
+    return new Promise((resolve,reject) => {
+      const timer = setTimeout(() => {
+        this.pending = null;
+        reject(new Error("No reply from the FM-1. Check both MIDI ports and the firmware, then reconnect."));
+      },3000);
+      this.pending = {cmd,resolve,reject,timer};
+      try { this.output.send([...sysexHeader,cmd,...args,0xf7]); }
+      catch (error) { clearTimeout(timer); this.pending = null; reject(error); }
+    });
+  }
+  async close() {
+    this.closed = true;
+    this.input.removeEventListener("midimessage",this.receive);
+    if (this.pending) {
+      const p = this.pending;
+      this.pending = null;
+      clearTimeout(p.timer);
+      p.reject(new Error("MIDI connection closed."));
+    }
+    await Promise.allSettled([this.input.close(),this.output.close()]);
+  }
+}
+
+async function listSlots(reader) {
+  const rows = [];
+  for (let start = 0; start < 16; start += 8) {
+    const data = await reader.request(USER_LIST,[start,8]);
+    if (data[0] !== 16 || data[1] !== start || data[2] !== 8)
+      throw new Error("This device did not return the Mashine 4 MPE user bank.");
+    let pos = 3;
+    for (let i = start; i < start+8; i++) {
+      const index = data[pos++], state = data[pos++], end = data.indexOf(0,pos);
+      if (index !== i || ![0,1,2].includes(state) || end < pos || end-pos > 11)
+        throw new Error("Incomplete user slot list.");
+      const nameBytes = data.slice(pos,end);
+      if (nameBytes.some(c => c < 32 || c > 126) || (state === 1) !== !!nameBytes.length)
+        throw new Error("Invalid user slot name.");
+      rows.push({index,state,name:String.fromCharCode(...nameBytes)});
+      pos = end+1;
+    }
+    if (pos !== data.length) throw new Error("Unexpected bytes in user slot list.");
+  }
+  return rows;
+}
+
+function validateProject(bytes) {
+  const view = new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  if (bytes.length !== PROJECT_BYTES || view.getUint32(0,true) !== 0x3142424c ||
+      view.getUint32(4,true) !== PROJECT_BYTES) throw new Error("Invalid native project header or size.");
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < bytes.length-4; i++) hash = Math.imul(hash ^ bytes[i],0x01000193);
+  if ((hash >>> 0) !== view.getUint32(bytes.length-4,true)) throw new Error("Set checksum failed. Try exporting again.");
+}
+
+async function readProject(reader,slot) {
+  const bytes = new Uint8Array(PROJECT_BYTES);
+  for (let offset = 0; offset < bytes.length; offset += 256) {
+    const args = [slot,offset & 127,offset >> 7,0,2];
+    const data = await reader.request(USER_READ,args);
+    if (data[0] !== slot || data[1] !== 0) throw new Error("The selected set could not be read.");
+    if (data.length !== 6+256+37 || !args.slice(1).every((n,i) => data[2+i] === n))
+      throw new Error("Unexpected project chunk. Reconnect and export again.");
+    let pos = 6;
+    for (let dest = 0; dest < 256;) {
+      const mask = data[pos++], count = Math.min(7,256-dest);
+      if (mask >> count) throw new Error("Invalid MIDI data mask.");
+      for (let j = 0; j < count; j++)
+        bytes[offset+dest++] = data[pos++] | (((mask >> j) & 1) << 7);
+    }
+  }
+  validateProject(bytes);
+  return bytes;
+}
+
+async function exportSlot(reader,selected,onProgress) {
+  const checkSlot = async () => {
+    const row = (await listSlots(reader))[selected.index];
+    if (!row || row.state !== 1 || row.name !== selected.name)
+      throw new Error("The selected slot changed. Read the slots again.");
+  };
+  await checkSlot();
+  onProgress("Reading the saved set…");
+  const first = await readProject(reader,selected.index);
+  onProgress("Verifying the second read…");
+  const second = await readProject(reader,selected.index);
+  await checkSlot();
+  if (!first.every((n,i) => n === second[i])) throw new Error("The set changed during export. Read the slots again.");
+  return first;
+}
+function slotLabel(index) { return "U"+String(index+1).padStart(2,"0"); }
+function fileName(row) {
+  const clean = row.name.replace(/[^A-Za-z0-9 _().-]+/g,"-").replace(/^[ .-]+|[ .-]+$/g,"");
+  return slotLabel(row.index)+" - "+(clean || "User set")+".bin";
+}
+</script>
+<script>
+"use strict";
+const ui = Object.fromEntries(["enable","input","output","connect","disconnect","slot","download","status"]
+  .map(id => [id,document.getElementById(id)]));
+let access = null, reader = null, busy = false, rows = [];
+function status(text,error=false) {
+  ui.status.textContent = text;
+  ui.status.classList.toggle("error",error);
+}
+function controls() {
+  ui.enable.disabled = !!access || busy;
+  ui.input.disabled = ui.output.disabled = !access || !!reader || busy;
+  ui.connect.disabled = !access || !ui.input.value || !ui.output.value || busy;
+  ui.disconnect.disabled = !reader;
+  ui.slot.disabled = !reader || !rows.length || busy;
+  ui.download.disabled = ui.slot.disabled || !ui.slot.value;
+}
+function options(select,items,label) {
+  const last = select.value;
+  select.replaceChildren(new Option(label,""));
+  for (const item of items) select.add(new Option(item.label,item.id));
+  if (Array.from(select.options).some(option => option.value === last)) select.value = last;
+}
+function showPorts() {
+  for (const kind of ["input","output"]) {
+    const ports = Array.from(access[kind+"s"].values()).filter(p => p.state === "connected");
+    options(ui[kind],ports.map(p => ({id:p.id,label:p.name || p.id})),"Choose a MIDI "+kind);
+  }
+  controls();
+}
+function emptySlots() {
+  rows = [];
+  options(ui.slot,[],"Choose a saved set");
+}
+async function disconnect(message,error=false) {
+  const old = reader;
+  reader = null;
+  busy = !!old;
+  emptySlots();
+  controls();
+  if (old) await old.close();
+  busy = false;
+  controls();
+  status(message,error);
+}
+ui.enable.onclick = async () => {
+  busy = true; controls();
+  try {
+    access = await navigator.requestMIDIAccess({sysex:true});
+    if (!access.sysexEnabled) throw new Error("System exclusive permission was not granted.");
+    access.onstatechange = ({port}) => {
+      if (port.state === "disconnected" && reader && (port === reader.input || port === reader.output))
+        void disconnect("MIDI port disconnected. Reconnect the device and select both ports.",true);
+      showPorts();
+    };
+    showPorts();
+    status("Choose the input and output of the same FM-1.");
+  } catch (error) {
+    access = null;
+    status("MIDI access failed. Allow system exclusive access in your browser. "+error.message,true);
+  } finally { busy = false; controls(); }
+};
+ui.input.onchange = ui.output.onchange = ui.slot.onchange = controls;
+ui.disconnect.onclick = () => disconnect("Disconnected.");
+ui.connect.onclick = async () => {
+  const input = access?.inputs.get(ui.input.value), output = access?.outputs.get(ui.output.value);
+  if (!input || !output || input.state !== "connected" || output.state !== "connected") {
+    if (access) showPorts();
+    status("Select a connected FM-1 input and output.",true);
+    return;
+  }
+  busy = true;
+  emptySlots();
+  const link = reader || new SetReader(input,output);
+  const opening = !reader;
+  reader = link; controls();
+  try {
+    if (opening) await link.open();
+    status("Reading the sixteen user slots…");
+    const saved = (await listSlots(link)).filter(row => row.state === 1);
+    if (reader !== link) return;
+    rows = saved;
+    options(ui.slot,rows.map(row => ({id:String(row.index),label:slotLabel(row.index)+" · "+row.name})),"Choose a saved set");
+    status(rows.length ? "Choose a saved slot to export." : "There are no saved user sets on this device.");
+  } catch (error) {
+    if (reader === link) await disconnect(error.message,true);
+  } finally { if (reader === link) { busy = false; controls(); } }
+};
+ui.download.onclick = async () => {
+  const link = reader, row = rows.find(r => String(r.index) === ui.slot.value);
+  if (!link || !row || busy) return;
+  busy = true; controls();
+  try {
+    const bytes = await exportSlot(link,row,text => { if (reader === link) status(text); });
+    if (reader !== link) return;
+    const url = URL.createObjectURL(new Blob([bytes],{type:"application/octet-stream"}));
+    const anchor = document.createElement("a");
+    anchor.href = url; anchor.download = fileName(row); document.body.append(anchor);
+    anchor.click(); anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url),60000);
+    status("Download ready: "+fileName(row));
+  } catch (error) {
+    if (reader === link) await disconnect(error.message,true);
+  } finally { if (reader === link) { busy = false; controls(); } }
+};
+emptySlots();
+options(ui.input,[],"Choose a MIDI input");
+options(ui.output,[],"Choose a MIDI output");
+controls();
+if (!window.isSecureContext || !navigator.requestMIDIAccess) {
+  ui.enable.disabled = true;
+  status("Open this page in Chrome or Edge. If local files cannot use MIDI, serve this folder on localhost or HTTPS.",true);
+}
+</script>
+</body>
+</html>

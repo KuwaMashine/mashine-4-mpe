@@ -1,0 +1,24 @@
+name: "Bug report"
+description: "Give us a short way to reproduce a problem."
+body:
+  - type: textarea
+    id: setup
+    attributes:
+      label: "Your setup"
+      description: "FM-1 and firmware version, or browser and operating system. Include controller and connection."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce"
+      description: "Name the set, lead preset and playback mode. What did you do?"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Expected and actual result"
+      description: "What did you expect to hear or see? What happened? A short clip can help."
+    validations:
+      required: true

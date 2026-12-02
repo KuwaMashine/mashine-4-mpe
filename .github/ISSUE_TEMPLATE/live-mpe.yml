@@ -1,0 +1,24 @@
+name: "Live MPE feedback"
+description: "Tell us what you felt and heard while playing."
+body:
+  - type: textarea
+    id: setup
+    attributes:
+      label: "Your setup"
+      description: "Controller, firmware or browser, connection and pitch-bend range."
+    validations:
+      required: true
+  - type: textarea
+    id: performance
+    attributes:
+      label: "What did you play?"
+      description: "Set, lead preset, which backing parts were running and where you played."
+    validations:
+      required: true
+  - type: textarea
+    id: expression
+    attributes:
+      label: "How did it feel?"
+      description: "Describe bending one held note, sliding in Y, applying pressure or releasing notes. What worked in the mix?"
+    validations:
+      required: true

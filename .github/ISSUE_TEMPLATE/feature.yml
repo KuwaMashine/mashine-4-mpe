@@ -1,0 +1,17 @@
+name: "Feature idea"
+description: "Describe a change you would reach for while playing."
+body:
+  - type: textarea
+    id: situation
+    attributes:
+      label: "What were you trying to play?"
+      description: "Tell us about the set or live situation."
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: "How should the control work?"
+      description: "Describe the gesture or sound you want and where it would fit."
+    validations:
+      required: true
