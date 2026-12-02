@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151919">
+<title>Install Mashine 4 MPE 0.4.3 · Kuwa Mashine</title>
+<meta name="description" content="Back up your M-VAVE FM-1, install Mashine 4 MPE, and restore your previous firmware.">
+<link rel="canonical" href="https://kuwamashine.com/mashine-4-mpe/install/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Mashine 4 MPE firmware installer","url":"https://kuwamashine.com/mashine-4-mpe/install/","description":"Install Mashine 4 MPE 0.4.3 on a compatible M-VAVE FM-1 or follow the M-Flasher backup and restore guide.","applicationCategory":"UtilitiesApplication","softwareVersion":"0.4.3","browserRequirements":"For direct updates, use HTTPS and a desktop browser with Web MIDI System Exclusive support such as Chrome or Edge, with a compatible FM-1 connected by USB.","author":{"@type":"Organization","name":"Kuwa Mashine","url":"https://kuwamashine.com/"}}
+</script>
+<link rel="stylesheet" href="./install.css">
+</head>
+<body>
+<header><a class="brand" href="/" aria-label="Kuwa Mashine home">KUWA<br>MASHINE</a><a class="back" href="../">← Mashine 4 MPE</a></header>
+<main>
+<section class="intro"><p class="eyebrow">M-VAVE FM-1 / Firmware 0.4.3</p><h1>Install Mashine 4 MPE<span>.</span></h1>
+<p>Give your FM-1 a four-track sequencer, two expressive synth engines and a drum machine. Start by saving your music and making a full backup.</p>
+<a href="#browser">Browser update</a> <a href="#desktop">Use M-Flasher</a> <a href="#restore">Restore a backup</a></section>
+<section id="backup"><h2>Back up your FM-1</h2>
+<ol><li>Save the project you are editing on the instrument. Close your DAW and any editor using its MIDI port. Connect the powered FM-1 directly by USB data cable.</li>
+<li>Open <a href="https://github.com/jvitkauskas/m-flasher/releases/tag/v0.12.1">M-Flasher v0.12.1</a>. On Mashine, Beatbox or Clipper, stop playback and hold <b>OCT− and OCT+</b> for five seconds. On supported stock FM-1 firmware 015, click <b>Download mode</b> in M-Flasher. For other installed firmware, use its <a href="https://github.com/jvitkauskas/m-flasher/blob/v0.12.1/docs/usage.md#download-mode">download-mode instructions</a>.</li>
+<li>Check M-Flasher identifies the device as <b>FM-1</b>. Choose <b>Back up the whole flash</b> and keep the 1 MiB <code>.bin</code> and matching <code>.json</code> together. A single-set export holds one performance and cannot restore the instrument.</li></ol></section>
+<section id="browser"><p class="eyebrow">Compatible community firmware</p><h2>Update in your browser</h2>
+<p>Use desktop Chrome or Edge with Web MIDI SysEx. After the backup, restart the FM-1 into its normal playing screen and close M-Flasher. Connect one FM-1. The connection check reads its firmware identity. The separate install button starts writing.</p>
+<div class="panel"><div class="controls"><button type="button" id="connect">Check connected FM-1</button><span id="port" class="device"></span></div>
+<label class="confirm"><input type="checkbox" id="backup-check"> I saved my music and have this FM-1’s full backup.</label>
+<button type="button" class="install" id="install" disabled>Install Mashine 0.4.3</button>
+<p id="status" role="status" aria-live="polite">Ready to check your FM-1. Allow MIDI SysEx when your browser asks.</p>
+<progress id="progress" hidden aria-label="Firmware update in progress"></progress>
+<noscript>Enable JavaScript for the browser updater or use M-Flasher below.</noscript></div>
+<p>Keep power and USB connected until the instrument restarts. This page verifies the package SHA-256 and checks the firmware version after the update. Device checks run in your browser.</p></section>
+<section id="desktop"><p class="eyebrow">Stock firmware / Desktop alternative</p><h2>Install with M-Flasher</h2>
+<p>This is the route verified on a physical FM-1 for this release. Use it for stock firmware, a browser without Web MIDI, or an instrument the browser cannot identify.</p>
+<p class="downloads"><a class="file" href="./mashine-4-mpe-0.4.3.fwsc" download>Download 0.4.3 firmware ↓</a> <a href="https://github.com/jvitkauskas/m-flasher/releases/tag/v0.12.1">Get M-Flasher ↗</a></p>
+<ol><li>Complete the backup above and leave the FM-1 connected in download mode.</li><li>Choose <b>Install firmware (.fwsc)</b> in M-Flasher and select <code>mashine-4-mpe-0.4.3.fwsc</code>. Review the FM-1 model and installation preview, then confirm.</li><li>Wait for the write and verification to finish. Restart the FM-1 and look for <b>Mashine 4 MPE 0.4.3</b>, followed by the four-track PLAYER screen.</li></ol>
+<details><summary>Verify the firmware download</summary><p>610,105 bytes · SHA-256</p><code class="digest">21e5fa79b963dd9a2fb1990c04c092d5316f87825863544d54e0cb3992429aa8</code>
+<p>Compare with <a href="https://github.com/KuwaMashine/mashine-4-mpe/releases/tag/v0.4.3">the v0.4.3 release</a>. The complete release ZIP includes the source, manual, set exporter and licence notices.</p></details></section>
+<section id="restore"><h2>Restore your previous setup</h2>
+<p>Save any new music you want to keep. Returning to a backup replaces the firmware and saved state with the contents of that snapshot.</p>
+<ol><li>Reconnect the same FM-1 in M-Flasher’s download mode and check the model.</li><li>Choose <b>Restore a backup</b> and select the full-device <code>.bin</code> you made from this unit. Keep its matching JSON beside it.</li><li>Review, confirm and wait for verification. Restart and check your earlier firmware and one of your saved sounds or performances.</li></ol></section>
+</main>
+<footer><a href="../">Mashine 4 MPE</a> · <a href="https://github.com/KuwaMashine/mashine-4-mpe/releases/download/v0.4.3/mashine-4-mpe-0.4.3-source.zip">Firmware source</a> · <a href="./LICENSE.txt">GPL version 3</a>
+<p>Browser updater from Clipper, SLOOP and Felucca by Leo Kuroshita / Hügelton Instruments. Mashine 4 MPE by Kuwa Mashine. Stallion contributed the instrument icons and track-filter correction. Copyright (C) 2026 Eberon Limited (John Gorman). <a href="./Stallion-terms.txt">Stallion terms</a>.</p></footer>
+<script type="module" src="./install.js"></script></body></html>
