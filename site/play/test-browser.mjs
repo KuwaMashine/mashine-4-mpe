@@ -75,9 +75,22 @@ try {
   await page.setViewportSize({width:390,height:860});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.screenshot({path:resolve(out,"web-instrument-mobile.png"),fullPage:true});
+  const client=await page.context().newCDPSession(page);
+  await client.send("Emulation.setTouchEmulationEnabled",{enabled:true,maxTouchPoints:5});
+  const points=await page.locator(".pad").evaluateAll(pads=>[pads[7],pads[9]].map((p,i)=>{
+    const r=p.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,id:i+1,force:.45};
+  }));
+  await client.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[points[0]]});
+  await client.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:points});
+  assert.equal(await page.locator(".pad.pressed").count(),2);
+  points[0].x+=16;points[0].y-=9;points[0].force=.85;
+  await client.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:points});
+  await client.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+  assert.equal(await page.locator(".pad.pressed").count(),0);
+  assert.ok(await page.evaluate(()=>window.commands.some(m=>m.type==="midi"&&(m.status>>4)===13&&m.a>100)));
   await page.getByRole("button",{name:"Play groove"}).click();await page.keyboard.down("a");
   await page.evaluate(()=>window.dispatchEvent(new Event("blur")));
   assert.equal(await page.locator(".pad.pressed").count(),0);assert.equal(await page.locator("#play-text").textContent(),"Play groove");
   await page.keyboard.up("a");assert.deepEqual(faults,[]);
-  console.log("PASS · real Chromium audio peak "+peak.toFixed(4)+", transport, set changes, MPE pressure/bend/slide/pedal, hot-unplug, pads, macros, typing, focus cleanup, mobile and desktop.");
+  console.log("PASS · real Chromium audio peak "+peak.toFixed(4)+", transport, set changes, MPE pressure/bend/slide/pedal, hot-unplug, two-finger touch/pressure, mouse drag, macros, typing, focus cleanup, mobile and desktop.");
 } finally {await browser.close();}

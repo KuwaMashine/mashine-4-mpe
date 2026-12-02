@@ -18,6 +18,8 @@ Serve `index.html`, `instrument.css`, `instrument.js`, `processor.js`, `mashine.
 
 ## Controls
 
+The optional real-browser regression runs with `node site/play/test-browser.mjs` against the local server. Install the Playwright package and a full Chromium/Chrome browser, or set `PLAYWRIGHT_MODULE` and `CHROME_BIN` to existing installations. `PLAY_URL` changes the test address. The test exercises the audio worklet, keyboard, simulated touch/pen pressure, two-note virtual MIDI input, pedal release and controller removal without opening physical MIDI ports.
+
 The three lane buttons gate drums, bass and chords. Play/Stop controls the groove. The lead works with a stopped transport, including its free-running arpeggiator. Hold a pad and drag horizontally to bend, upwards to brighten; a pressure-capable pen or touch surface can swell individual notes. The lower **A–J** and upper **Q–U** rows follow the factory set’s root and scale. The octave buttons transpose those pads. Use the two sound banks to choose from 32 lead presets. Edit sound exposes each engine’s four panel macros. The all-notes-off button releases the input and clears sustain. Losing page focus stops playback and releases notes.
 
 Lower-zone MPE uses MIDI channel 1 for global expression and channels 2–16 for member notes with a ±48-semitone range. Conventional channel-1 notes are allocated to the expressive lead. An external controller and the on-screen pads share the available 15 member channels. The standard MIDI input and the browser keyboard can be selected independently.
