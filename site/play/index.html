@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151919"><meta name="description" content="Play Mashine 4 MPE in your browser. Sixteen factory grooves, two native synth engines and an expressive touch keyboard.">
+<title>Play Mashine 4 MPE · Kuwa Mashine</title>
+<link rel="canonical" href="https://kuwamashine.com/mashine-4-mpe/play/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Play Mashine 4 MPE","url":"https://kuwamashine.com/mashine-4-mpe/play/","applicationCategory":"MultimediaApplication","operatingSystem":"Browser","description":"Play the four-track Mashine 4 MPE synth and its sixteen factory performances with touch, keys or an optional MIDI controller.","browserRequirements":"Requires JavaScript, WebAssembly and Web Audio AudioWorklet in a secure context. External controllers require Web MIDI."}</script>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="instrument.css">
+</head><body>
+<header class="nav"><a href="../">← Mashine 4 MPE</a><a href="../install/">Install on FM-1 ↗</a></header>
+<main>
+  <header class="headline"><div><div class="maker">KUWA MASHINE</div><h1>MASHINE <span>4</span> MPE</h1></div><p>Four-track performance instrument</p></header>
+  <div class="machine">
+    <section class="transport" aria-label="Transport and factory set">
+      <button type="button" id="play" class="start" disabled><span class="play-icon" aria-hidden="true">▶</span><span id="play-text">Play groove</span></button>
+      <label class="factory">Factory set <select id="sets" disabled aria-label="Factory set"></select></label>
+      <div class="tempo"><label for="bpm">TEMPO <span>BPM</span></label><div><button id="slower" aria-label="Slower" disabled>−</button><input id="bpm" aria-label="Tempo in BPM" type="number" min="40" max="240" value="78" disabled><button id="faster" aria-label="Faster" disabled>+</button></div></div>
+    </section>
+    <section class="display" aria-label="Backing tracks and stereo output">
+      <div class="lanes"><div class="display-label">BACKING TRACKS <span>GATE / SEQUENCE</span></div><div id="lane-list"></div></div>
+      <div class="monitor"><div class="display-label">OUTPUT <span id="phase">STANDBY</span></div><canvas id="scope" width="510" height="114" aria-label="Live audio waveform"></canvas><div class="set-meta"><span id="set-key">E Dorian</span><span id="set-style"></span></div></div>
+    </section>
+    <section class="lead" aria-label="Lead instrument">
+      <label>Lead sound <select id="patch" disabled></select></label>
+      <div class="mode"><span>Player</span><div><button id="notes" aria-pressed="true" disabled>Notes</button><button id="arp" aria-pressed="false" disabled>Arp</button></div></div>
+      <label class="mod">X-MOD <output id="mod-out">0</output><input type="range" id="xmod" aria-label="Lead oscillator cross-modulation" min="0" max="127" value="0" disabled></label>
+    </section>
+    <section class="keyboard" aria-label="Expressive lead keyboard">
+      <div class="keyhead"><div><strong>Lead keys</strong><span id="engine-name"></span></div><div class="octave"><button id="octdn" aria-label="Lower octave" disabled>−</button><span id="oct">Oct 4</span><button id="octup" aria-label="Higher octave" disabled>+</button></div></div>
+      <div id="pads" aria-label="Two octaves of scale notes"></div>
+      <p class="instruction">Hold a pad or its letter key. Drag sideways to bend pitch, up for brightness. Pressure swells the note.</p>
+    </section>
+    <div class="tools"><details id="edit"><summary>Edit sound</summary><div id="macros"></div></details><details id="midi"><summary>MIDI input</summary><div><button id="enable-midi" disabled>Enable MIDI input</button><label for="port">Controller</label><select id="port" disabled><option value="">Choose a controller</option></select><p>Use a lower-zone MPE controller with ±48-semitone member bend range. Standard keyboards also play the lead.</p></div></details><button id="panic" disabled>All notes off</button></div>
+  </div>
+  <p id="status" role="status" aria-live="polite">Loading the instrument…</p>
+  <footer><a href="credits.html">Audio source &amp; credits</a></footer>
+</main>
+<script type="module" src="instrument.js"></script>
+</body></html>

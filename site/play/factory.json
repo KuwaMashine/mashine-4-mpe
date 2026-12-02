@@ -1,0 +1,226 @@
+[
+  {
+    "name": "Bass and Arp",
+    "slot": 1,
+    "key": "C minor",
+    "style": "Bass and arp",
+    "play": "Hold C and G on the LinnStrument for Ace's two-octave eighth-note arp.",
+    "bpm": 100,
+    "sounds": [
+      "OCTAVE BASS",
+      "TORN WIRE",
+      "RUBBER BASS"
+    ],
+    "lead_mode": "ARP"
+  },
+  {
+    "name": "Dock Pocket",
+    "slot": 2,
+    "key": "D Dorian",
+    "style": "Swung organ pocket",
+    "play": "Answer the two-bar bass line on RIBBON LEAD between organ stabs.",
+    "bpm": 99,
+    "sounds": [
+      "RUBBER BASS",
+      "PAPER ORGAN",
+      "RIBBON LEAD"
+    ],
+    "lead_mode": "NOTES"
+  },
+  {
+    "name": "Sounding Line",
+    "slot": 3,
+    "key": "E Dorian",
+    "style": "Spacious dub",
+    "play": "Drop the kit with K1, let the offbeat organ repeats ring, then answer the deep bass on ROUND REED.",
+    "bpm": 78,
+    "sounds": [
+      "TAPE BASS",
+      "PAPER ORGAN",
+      "ROUND REED"
+    ],
+    "lead_mode": "NOTES"
+  },
+  {
+    "name": "Tide Room",
+    "slot": 4,
+    "key": "E minor",
+    "style": "Ambient",
+    "play": "Let a single high COPPER BELL note ring against the string-like pad.",
+    "bpm": 70,
+    "sounds": [
+      "OCTAVE BASS",
+      "SLOW AIR PAD",
+      "COPPER BELL"
+    ],
+    "lead_mode": "NOTES"
+  },
+  {
+    "name": "Broken Steps",
+    "slot": 5,
+    "key": "G minor",
+    "style": "Broken beat",
+    "play": "Bow a sustained note over the syncopation. The second bar moves the kick away from beat three.",
+    "bpm": 133,
+    "sounds": [
+      "PICK BASS",
+      "RELAY CLAV",
+      "BOWED WIRE"
+    ],
+    "lead_mode": "NOTES"
+  },
+  {
+    "name": "Glass Orchard",
+    "slot": 6,
+    "key": "F major",
+    "style": "Chamber waltz",
+    "play": "A two-bar waltz. Sustain the string lead across the mallet's short answers.",
+    "bpm": 92,
+    "sounds": [
+      "OCTAVE BASS",
+      "WOOD MALLET",
+      "SILK STRING"
+    ],
+    "lead_mode": "NOTES"
+  },
+  {
+    "name": "Palm Wire",
+    "slot": 7,
+    "key": "A Dorian",
+    "style": "Interlocking highlife",
+    "play": "Phrase the brass in the gaps between the plucked double-stops and rim accents.",
+    "bpm": 114,
+    "sounds": [
+      "TAPE BASS",
+      "KORA PLUCK",
+      "BRASS SWELL"
+    ],
+    "lead_mode": "NOTES"
+  },
+  {
+    "name": "Night Tram",
+    "slot": 8,
+    "key": "D minor",
+    "style": "Electro",
+    "play": "Hold the ribbon lead, then push Y upward against the short alternating bass notes.",
+    "bpm": 121,
+    "sounds": [
+      "GROWL BASS",
+      "PAPER ORGAN",
+      "RIBBON LEAD"
+    ],
+    "lead_mode": "NOTES"
+  },
+  {
+    "name": "Wool and Wire",
+    "slot": 9,
+    "key": "A minor",
+    "style": "Slow chamber ambient",
+    "play": "Play a single long flute note over the choir's three-bar swell. K1 removes the percussion.",
+    "bpm": 62,
+    "sounds": [
+      "OCTAVE BASS",
+      "CHOIR LOOM",
+      "FLUTE AIR"
+    ],
+    "lead_mode": "NOTES"
+  },
+  {
+    "name": "Odd Meridian",
+    "slot": 10,
+    "key": "E Mixolydian",
+    "style": "Seven-eight",
+    "play": "Count 3+2+2 in eighths. Hold two fingers for the coupled NoteFold lead.",
+    "bpm": 108,
+    "sounds": [
+      "RUBBER BASS",
+      "ROSE KEYS",
+      "DUET LEAD"
+    ],
+    "lead_mode": "NOTES"
+  },
+  {
+    "name": "Lantern Arp",
+    "slot": 11,
+    "key": "C major",
+    "style": "Motorik arpeggio",
+    "play": "Hold C, E and G on track 4 for an up/down sixteenth-note arp. One finger plays a repeated figure.",
+    "bpm": 103,
+    "sounds": [
+      "TAPE BASS",
+      "ORBIT PAD",
+      "ICE CHIMES"
+    ],
+    "lead_mode": "ARP"
+  },
+  {
+    "name": "Ember Wheels",
+    "slot": 12,
+    "key": "F Dorian",
+    "style": "Organ house",
+    "play": "The organ moves from Fm9 to Bb13. Let the reed solo breathe above its offbeat stabs.",
+    "bpm": 118,
+    "sounds": [
+      "PICK BASS",
+      "PAPER ORGAN",
+      "ROUND REED"
+    ],
+    "lead_mode": "NOTES"
+  },
+  {
+    "name": "Chalk Circuit",
+    "slot": 13,
+    "key": "B minor",
+    "style": "Half-time breaks",
+    "play": "Place the lead across the long half-time snare; its bow attack can carry across a bar line.",
+    "bpm": 149,
+    "sounds": [
+      "GROWL BASS",
+      "BAMBOO HIT",
+      "BOWED WIRE"
+    ],
+    "lead_mode": "NOTES"
+  },
+  {
+    "name": "Rain on Copper",
+    "slot": 14,
+    "key": "G Dorian",
+    "style": "Three-bar trip-hop",
+    "play": "Let a struck gong decay over the electric piano. The third bar answers the first two instead of repeating them.",
+    "bpm": 84,
+    "sounds": [
+      "OCTAVE BASS",
+      "ROSE KEYS",
+      "LUNAR GONG"
+    ],
+    "lead_mode": "NOTES"
+  },
+  {
+    "name": "Half Moon Samba",
+    "slot": 15,
+    "key": "C Mixolydian",
+    "style": "Samba-funk",
+    "play": "Play the flute over the clavinet's clipped double-stops and the rim's two-bar answer.",
+    "bpm": 115,
+    "sounds": [
+      "PICK BASS",
+      "RELAY CLAV",
+      "FLUTE AIR"
+    ],
+    "lead_mode": "NOTES"
+  },
+  {
+    "name": "Last Light",
+    "slot": 16,
+    "key": "A major",
+    "style": "Slow melodic electronica",
+    "play": "The bass falls A–F-sharp–D–E over four bars. Bend into long reed notes as the strings change.",
+    "bpm": 88,
+    "sounds": [
+      "TAPE BASS",
+      "SILK STRING",
+      "REED BREATH"
+    ],
+    "lead_mode": "NOTES"
+  }
+]
