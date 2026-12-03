@@ -1,6 +1,8 @@
-# Mashine 4 MPE · Private 0.5.5-lab
+# Mashine 4 MPE · Public playtest 0.5.5-lab
 
-[Read the 0.5.5 manual](BEATBOX.md). Start in F01 Undertow. Public links further down this page still refer to version 0.4.3. Do not use the public installer for this experiment.
+[Play and edit](https://kuwamashine.com/mashine-4-mpe/lab/) · [Illustrated guide](https://kuwamashine.com/mashine-4-mpe/guide/) · [Download and source](https://github.com/KuwaMashine/mashine-4-mpe/releases/tag/v0.5.5-lab) · [Back up and install](https://kuwamashine.com/mashine-4-mpe/install-lab/) · [Manual](BEATBOX.md)
+
+Save your music and back up the complete FM-1 before installing. MacroLab sets need lab firmware. Push 3 testing is pending. Please report live MPE feel, bugs, ideas and working sets via Issues.
 
 ## Design decision
 
@@ -17,26 +19,7 @@ After generating the firmware tables, install Python Markdown and use Zig 0.14.1
 
 ## Listening test still open
 
-Software tests cover routing and gesture response. On 0.5-lab, two six-second four-track NoteFold takes on the FM-1 logged no new late renders or clipping. A solo take across USB stream startup logged one late render, 16 USB overruns and 9 missed packets. Large sample-to-sample jumps also occur with the drum part isolated in software. These findings cannot establish what caused popping at the analog output. Test sustained per-finger bends, Y movement and pressure with the same groove and with K1 off before release. No new measurement of end-to-end latency is available.
+Software tests cover routing and gesture response. On 0.5-lab, two six-second four-track NoteFold takes on the FM-1 logged no new late renders or clipping. A solo take across USB stream startup logged one late render, 16 USB overruns and 9 missed packets. Large sample-to-sample jumps also occur with the drum part isolated in software. These findings cannot establish what caused popping at the analog output. Test sustained per-finger bends, Y movement and pressure with the same groove and with K1 off during the public test. No new measurement of end-to-end latency is available.
 
-## Public 0.4.3 reference
 
-A four-track MPE groovebox for the M-VAVE FM-1 by Kuwa Mashine. Bring in Circuit 8 drums, bass and chords with the first three knobs. Play the fourth part from a LinnStrument or another lower-zone MPE controller, with oscillator cross-modulation under knob four.
-
-[Play in your browser](https://kuwamashine.com/mashine-4-mpe/play/) · [Visit Kuwa Mashine](https://kuwamashine.com/mashine-4-mpe/) · [Download 0.4.3](https://github.com/KuwaMashine/mashine-4-mpe/releases/download/v0.4.3/mashine-4-mpe-0.4.3.zip) · [Install on an FM-1](https://kuwamashine.com/mashine-4-mpe/install/)
-
-![Mashine 4 MPE startup screen](docs/beatbox-panel/mashine-4-mpe-startup.png)
-
-## Your first jam
-
-Load **F03 Sounding Line**. On the FM-1, press HOME, then tap the small SEL button twice. Turn ALGORITHM left for FACTORY, turn SELECT to Sounding Line, and tap SEL. Press PLAY/STOP and play track four. Hold two notes, bend one and add pressure to the other while the backing runs. For a lead arpeggio try **F01 Bass and Arp**.
-
-The instrument has 16 factory sets, 16 writable user slots and 32 melodic presets. The manual covers scale and mode, the drum grid, note entry, playback methods and building a set from scratch. [Player’s manual](BEATBOX.md) · [PDF](https://github.com/KuwaMashine/mashine-4-mpe/releases/download/v0.4.3/mashine-4-mpe-0.4.3-manual.pdf)
-
-## Test the release
-
-0.4.3 is a public playtest. Tell us how the lead responds at a jam or gig, how the three backing parts sit in the mix, what went wrong or which control you reached for. For a working set, recall and play it on the FM-1, export its user slot and zip the single set file. Include the title, the credit you want and whether we can include it in a future bank. [Give feedback or submit a set](https://github.com/KuwaMashine/mashine-4-mpe/issues/new/choose) · [Export one set](https://kuwamashine.com/mashine-4-mpe/export-a-set.html)
-
-## Source and credits
-
-Build instructions, third-party notices and original author credits accompany the source. [Build the firmware](BUILDING.md) · [Installation and recovery](docs/install-mashine-4-mpe.md) · [Licensing and credits](LICENSING.md)
+[Build firmware](docs/build-mashine-4-mpe.md) · [Licences](LICENSING.md) · [Previous 0.4.3 release](https://github.com/KuwaMashine/mashine-4-mpe/releases/tag/v0.4.3)

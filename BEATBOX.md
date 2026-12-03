@@ -1,6 +1,6 @@
 # Mashine 4 MPE
 
-## Player’s manual · M-VAVE FM-1 · Private 0.5.5-lab
+## Player’s manual · M-VAVE FM-1 · Public test 0.5.5-lab
 
 Circuit 8 plays drums. Bass, chords and lead each have 48 presets across Attractor, NoteFold and MacroLab. Track 4 takes per-finger LinnStrument input. **SAVE** keeps the whole performance. **PRESETS** changes one sound.
 
@@ -86,7 +86,7 @@ For a blank performance, stop playback, tap **SAVE**, choose **EMPTY**, then tap
 
 # From silence to a groove
 
-Start from dry INIT and reserve an empty user slot. This example builds one bar of 4/4 in **E Dorian at 82 BPM**.
+Save any current edits. Stop and hold SAVE. Turn SELECT left, pause half a second, then right. Release SAVE. This loads dry INIT. This example builds one bar of 4/4 in **E Dorian at 82 BPM**.
 
 ### Set the key and tempo
 
@@ -106,7 +106,7 @@ Tap a lit hit again to remove that drum from that step. Multiple drums can share
 
 ### Track 2 · Write the bass
 
-Stop playback. Tap HOME, then SEL. Choose **BASS** with ALGORITHM and tap EDIT. Use ALGORITHM and PRESETS for **NoteFold 09 Tape Bass** or **Attractor 07 Octave Bass**. Tap **SEQ** for NOTES. Use **K1** to move the cursor to step 1. From the normal playing octave, tap **OCT− twice**, play E2 on the FM-1 keyboard and release. Use the displayed pitch to check the register. Enter another E on step 9 and a short B on step 15. Leave the intervening steps empty.
+Stop playback. Tap HOME, then SEL. Choose **BASS** with ALGORITHM and tap EDIT. Keep **MacroLab 03 Sub Floor** from INIT. Tap **SEQ** for NOTES. Use **K1** to move the cursor to step 1. From the normal playing octave, tap **OCT− twice**, play E2 on the FM-1 keyboard and release. E is white key 7, B is white key 11. Check the register on the display. Enter another E on step 9 and a short B on step 15. Leave the intervening steps empty.
 
 Return the cursor to the first E and turn **K3** to make it four steps long. Give the second E two steps. The short rest before the B helps the bass speak. Tap HOME, start the drums with K1, then turn K2 right. If the kit masks the line, open PART and trim DRUMS with K4 before raising BASS.
 
@@ -116,13 +116,13 @@ Return the cursor to the first E and turn **K3** to make it four steps long. Giv
 
 ### Track 3 · Enter your own chord
 
-From HOME tap SEL, choose **CHORDS** with ALGORITHM, then tap EDIT. Use ALGORITHM and PRESETS to choose **NoteFold 08 Paper Organ** or **Attractor 12 Rose Keys**. Tap **SEQ**. On the NOTES screen, turn **K1** to step 3. The keyboard octave carries across tracks. Tap **OCT+ twice** to undo the bass octave shift. Press **E4, G4 and B4 together on the FM-1 keys**, then release them together. The display can show up to four notes per step on a polyphonic sound.
+From HOME tap SEL, choose **CHORDS** with ALGORITHM, then tap EDIT. Keep **MacroLab 05 Worn EP**. Tap **SEQ**. On the NOTES screen, turn **K1** to step 3. The keyboard octave carries across tracks. Tap **OCT+ twice** to undo the bass octave shift. Use white keys 7, 9 and 11. Press **E4, G4 and B4 together on the FM-1 keys**, then release them together. The display can show up to four notes per step on a polyphonic sound.
 
-Enter a second chord on step 11, using **D4, F-sharp4 and A4**. Leave the chords short. Under **FX**, add some **K3 / ECHO** to hear the offbeat answer across the rests. If you hear a moving generated progression, use PART with CHORDS underlined and choose **SEQ**. If a chord enters as one note, choose a polyphonic sound and re-enter the chord.
+Enter a second chord on step 11, using **D4, F-sharp4 and A4**. Use white key 6, the black key between 8 and 9, and white key 10. Leave the chords short. Optionally under **FX**, add some **K3 / ECHO** to hear the offbeat answer across the rests. If you hear a moving generated progression, use PART with CHORDS underlined and choose **SEQ**. If a chord enters as one note, choose a polyphonic sound and re-enter the chord.
 
 ### Track 4 · Leave room to play
 
-Tap HOME. Choose Attractor with ALGORITHM and **10 Round Reed** with PRESETS. Tap **SEL** for PART and check that LEAD is underlined. Set **K3 / MODE = NOTES**. Tap HOME. With the transport stopped, bring in K1, then K2, then K3. All three backing tracks will now run while you play the LinnStrument.
+Tap HOME. Keep **MacroLab 13 Hollow Pipe**. Tap **SEL** for PART and check that MASHINE is underlined. Set **K3 / MODE = NOTES**. Tap HOME. With the transport stopped, bring in K1, then K2, then K3. All three backing tracks will now run while you play the LinnStrument.
 
 Play E and B together. Keep the E still and slide the B. Move the B finger towards the far edge of the pad, then press a little harder. Turn K4 during the sustained note to blend stronger cross-modulation into your lead.
 
@@ -132,7 +132,7 @@ Release the pads. Go to PART, underline MASHINE, set **K3 / MODE = ARP** and tap
 
 ### Keep your work
 
-Stop playback. On PLAYER tap **SAVE**, turn **SELECT** to your original empty user slot, then tap **SAVE** to store the groove. Load another factory set, then recall your user slot and press PLAY/STOP. You should hear your kick on 1 and 9, the short bass pickup on 15, the two chord stabs and your chosen lead sound. Save an arp variation to another empty slot to keep both versions.
+Stop playback. On PLAYER tap **SAVE**, turn **SELECT** to an empty user slot, then tap **SAVE** to store the groove. Load another factory set, then recall your user slot and press PLAY/STOP. You should hear your kick on 1 and 9, the short bass pickup on 15, the two chord stabs and your chosen lead sound. Save an arp variation to another empty slot to keep both versions.
 
 ---
 
@@ -233,15 +233,98 @@ On PLAYER, **K4** is always lead X-MOD. On PART it is level. On SOUND it follows
 
 ---
 
+# Tap or hold?
+
+Tap briefly and release. To use a shortcut, keep the button down until its legend appears, then turn the dial or touch the key. Let go to leave the shortcut. HOME is different. Hold it for about 0.7 seconds and release to stay in MENU.
+
+| Button | Tap | Hold or combine |
+| --- | --- | --- |
+| HOME | PLAYER. Local keys return to Mashine. | Device MENU. OCT− exits. |
+| SEL | PLAYER → PART → SETS → load row. | On PLAYER or SOUND turn ALGORITHM for track. Release for engine. |
+| EDIT | SOUND and its three banks. In NOTES delete a note. | ERASE with a key. OCT− undoes, OCT+ redoes a pattern edit. |
+| GLO | GLOBAL pages. In SETS open files. | MIX with keys and knobs. SELECT sets tempo. |
+| SAVE | USER SETS. In the list write the selected slot. | SELECT right for quick save, left for INIT. Pause, then right to confirm. |
+| FX | Four effects, then detailed pages. | Touch and hold a key for a temporary PUNCH effect. |
+| ENV / LFO | Tap again for destinations. | Use the page knobs. |
+| ARP | ARP player and settings. | ROLL with a key. K1 sets repeat rate. |
+| SEQ | SEQ player and pattern pages. | STEPS. White keys edit steps. |
+| PLAY/STOP | Start or stop the shared clock. | Use a tap. |
+| REC | Arm, overdub or leave recording. | **Caution.** Holding through the red ring clears the selected pattern. Release early to cancel. |
+| OCT− / OCT+ | Shift the local keyboard. In MENU go back / accept. | On NOTES hold OCT+ for the note sheet. |
+
+Always read the screen before a second press. EDIT in USER SETS erases a whole saved set after confirmation. To leave a page without writing, tap HOME.
+
+# Under the sound and pattern pages
+
+### Envelope and modulation
+
+Tap ENV. Attack is time to rise, decay is time to fall to the sustain level, and release is the tail after lifting. Tap again for the amounts sent to filter, pitch and oscillator shape. Start at zero and add a little filter movement.
+
+Tap LFO for rate, wave, phase and fade-in. Tap again for pitch, filter, shape and amplitude amounts. For vibrato use a sine wave around 5 Hz and a small pitch amount. With all amounts at zero you hear no modulation.
+
+### Detailed FX
+
+Tap FX again after the four sends. Tap repeatedly or turn SELECT on the detailed pages. K1 to K4 read left to right. Listen while adjusting one setting at a time.
+
+| Page | What you control |
+| --- | --- |
+| FX / FILTER | Track drive, chorus, delay and reverb amounts. FILTER cuts lows or highs on this part. |
+| SLICER | On/off, rhythmic pattern, rate and depth. Reduce depth to make the cuts gentler. |
+| DLY | Shared time, feedback, colour and mix. Start with a low feedback value. |
+| REV/CHO | Shared reverb size and damping, chorus rate and depth. |
+
+### Deeper sequencing
+
+On ARP 2 set swing, probability, latch (HOLD) and note order (pitch or played). On PATTERN set length, division, swing and gate. Hold SEQ for STEPS. The first four black keys choose a block of 16. Hold a step for note or drum, strength, repeats and timing nudge. ALGORITHM picks a parameter to automate on that step and PRESETS sets its value. OCT+ cycles fill conditions. OCT− removes that step’s timing, locks and fill rule.
+
+The optional SONG screen links sections A–D. K1 picks an entry, K2 its section, K3 bars and K4 chain length. Stop first. REC stores a section. OCT+ twice recalls one. OCT− switches loop/song. The page also shows a SAVE legend. Chain saving is unverified in this build. **Back up first.** Section writes can replace existing projects. For a first jam stay in LOOP and use USER SETS.
+
+# Global controls
+
+Tap GLO from PLAYER. Tap GLO again or turn SELECT to change page. Read K1 to K4 from left to right. Hold GLO instead for the temporary mixer.
+
+| Page | K1 | K2 | K3 | K4 |
+| --- | --- | --- | --- | --- |
+| GLOBAL | BPM | Swing | Click | Tune |
+| MASTER | Dust | Duck | Filter | Roll rate |
+| SYSTEM | MIDI out | Sync | MIDI in | Load meter |
+| DRUMS | Drum channel | Kit level | Reverb | Delay |
+
+**For jamming alone** set SYNC to INT and IN to NOTES on SYSTEM. Set BPM on GLOBAL, keep swing low for a straight groove and use CLICK to practise. TUNE adjusts overall tuning. Set the shared root and scale separately on PART.
+
+**To follow another instrument** choose USB or TRS under SYNC and send clock plus start/stop from that source. IN set to CLOCK filters incoming notes. MIDI out KEYS sends keys, SEQ also sends sequenced notes. Avoid routing the output back to the input. Read PEAK for processor activity.
+
+**For the mix** DUST adds grit, DUCK lowers the other parts around the kick, FILTER sweeps the mix and ROLL sets note-repeat timing. DRUMS includes shared kit sends. Member channels are reserved for Mashine expression, including channel 10. Use the local keys or grid for drums.
+
+**Files** are reached from SETS by tapping GLO. PRESETS browses sounds. USER has slot, load, erase and save controls for one sound. TOOLS can clear the pattern, initialise a sound or create a project. Check prompts before confirming. Use quick INIT for the dry four-part starting point.
+
+# Device MENU
+
+Hold HOME until MENU appears, then release. Turn SELECT to change section. Turn the knob beside the row you want, or turn PRESETS to move the cursor and tap OCT+ to cycle or open it. OCT− goes back or closes MENU.
+
+| Section | Rows in knob order |
+| --- | --- |
+| SCREEN | COLOR picks a palette. ZOOM enlarges parameter feedback. KNOB ACCEL speeds up fast turns. Turn K3 left for OFF if you prefer predictable clicks. |
+| LIGHTS | LIGHTS sets panel brightness. KEYS lights C, white or all keys, or none. NOTES shows active notes. |
+| AUDIO | SPEAKER LOWCUT trims bass. USB AUDIO follows MASTER or records at FULL level. USB SERIAL controls the serial port. USB RATE selects AUTO, 44.1 or 48 kHz. Reconnect if prompted. |
+| SEQ | STEP ADVANCE moves the cursor when all keys are released. Turn off for repeated edits at one position. |
+| MIDI | CLOCK OUT (USB) sends timing when using INT. Member bends are fixed at ±48 semitones in this build. |
+| SYS | Leave 2ND CORE on for polyphony. HARDWARE CALIBRATION relearns control labels. Use only for a mismapped panel. ABOUT gives build details. |
+
+The pictures use the firmware’s browser renderer. SYS can show NOT RUNNING in the browser. Check the real FM-1 for hardware status. Check KNOB ACCEL again after an update.
+
+
 # LinnStrument and troubleshooting
 
 ### Set up lower-zone MPE
 
-Use your working MIDI connection. For a direct cable, send from LinnStrument MIDI OUT to the FM-1 MIDI IN with the matching adapter. For USB through a computer, route the LinnStrument input to the FM-1 MIDI output port (shown as Clipper on this setup) with channel data preserved.
+On the FM-1 tap GLO three times from PLAYER. On SYSTEM set K2 SYNC to INT and K3 IN to NOTES. Tap HOME. In PART set Mashine to NOTES. For a direct cable, send from LinnStrument MIDI OUT to the FM-1 MIDI IN with the matching adapter. For USB through a computer, route the LinnStrument input to the FM-1 MIDI output port (shown as Clipper on this setup) with channel data preserved.
 
 On the LinnStrument, select the left split in **Per-Split Settings** and hold **ChPerNote** for more than half a second. This sets main channel 1, per-note channels 2–8, bend range ±48, Y on CC74 and Z as channel pressure. Choose Relative Y with centre 64 for the response used here. Return to the playing surface.
 
 The FM-1 takes lead notes from members 2–16. Each held touch has its own pitch bend, pressure and timbre, including when a backing part is selected for editing. Strike velocity shapes the attack. X bends pitch, Y changes brightness and folding, and Z changes level and brightness. For an expression check, hold two pads and bend only one.
+
+**Push 3 testing is pending.** The controller setup here is for LinnStrument.
 
 ### If something sounds wrong
 
@@ -315,13 +398,15 @@ Kick, snare, clap, closed hat, open hat, low tom, rim and cowbell. Select each l
 
 Open the offline HTML in Chrome or Edge and enable audio. Press PLAY to hear the browser’s copy. Click MIDI input, allow access and choose the LinnStrument. The panel buttons and seven rotary encoders use the firmware controls. Drag a dial vertically, scroll or click its arrows. Hold P for SEL, Shift for SAVE or G for GLO. Open the step editor to paint drums, notes, chords, ties and rests.
 
-The browser has its own 16 user slots. It starts on Undertow when reopened. Browser storage can be cleared, so export important work as a native .bin set. Open .bin to recall the music. MacroLab projects need 0.5-lab. The earlier firmware cannot play those files.
+The browser has its own 16 user slots. It starts on Undertow when reopened. Browser storage can be cleared, so export important work as a native .bin set. Open .bin to recall the music. MacroLab projects need the lab firmware. The earlier firmware cannot play those files.
 
-**USB set transfer** requires exactly one connected FM-1 identified as Mashine 4 MPE 0.5.5-lab and browser permission for MIDI system messages. Stop both players, release notes and keep hands off both panels during transfer. **Read** replaces the browser performance. **Send** checks the version, saves one previous FM-1 working set locally, replaces the device performance and verifies it. Download the pre-send backup before sending again. Save on the unit to keep a numbered copy. A failed readback leaves the status uncertain. Check the instrument before saving.
+**Experimental USB set transfer** (tested against a software peer) requires exactly one connected FM-1 identified as Mashine 4 MPE 0.5.5-lab and browser permission for MIDI system messages. Stop both players, release notes and keep hands off both panels during transfer. **Read** replaces the browser performance. **Send** checks the version, saves one previous FM-1 working set locally, replaces the device performance and verifies it. Download the pre-send backup before sending again. Save on the unit to keep a numbered copy. A failed readback leaves the status uncertain. Check the instrument before saving.
 
 ### Listening and feedback
 
-NoteFold crackle remains under investigation. For a useful report include firmware, set, part and sound, output, number of fingers, gesture and whether the issue repeats with drums off. Report live MPE feel, held notes, bugs and feature ideas. Refine a set you enjoy, export the working .bin and include its key, tempo, version and how to play it.
+NoteFold sounded cleaner in recent playing. Four-part crackles were heard over USB and analogue. Processing load is a possibility. The cause remains open. For a useful report include firmware, set, part and sound, output, number of fingers, gesture and whether the issue repeats with drums off. Report live MPE feel, held notes, bugs and feature ideas. Refine a set you enjoy, export the working .bin and include its key, tempo, version and how to play it.
+
+Recall and play your set once more. Zip just that set, add your preferred credit and state whether we may include it in a future bank. Keep full backups private. [Send feedback or a working set](https://github.com/KuwaMashine/mashine-4-mpe/issues/new/choose).
 
 ### Credits
 

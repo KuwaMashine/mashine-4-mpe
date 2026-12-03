@@ -1,4 +1,4 @@
-# Build Mashine 4 MPE 0.4.3
+# Build Mashine 4 MPE 0.5.5-lab
 
 Mashine 4 MPE is Kuwa Mashine’s four-track MPE groovebox for the M-VAVE FM-1. The source archive includes the instrument, update loader, display assets, factory projects, validation tools and the three pinned JieLi SDK inputs used in the firmware package. The installable package targets the FM-1.
 
@@ -21,7 +21,7 @@ export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain"
 python3 tools/build.py --sdk vendor/ac79
 ```
 
-When building from a repository checkout, `--sdk` can point to a full AC79 SDK checkout instead. The build checks the SDK file hashes and reports app size, RAM use and package identity. Find the finished `mashine-4-mpe-0.4.3.fwsc` in `build/`. The release archive’s SHA256SUMS.txt identifies the distributed binary.
+When building from a repository checkout, `--sdk` can point to a full AC79 SDK checkout instead. The build checks the SDK file hashes and reports app size, RAM use and package identity. Find the finished `mashine-4-mpe-lab-0.5.5.fwsc` in `build/`. The release archive’s SHA256SUMS.txt identifies the distributed binary.
 
 ## Run the tests
 

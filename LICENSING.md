@@ -1,5 +1,7 @@
 # Mashine 4 MPE licensing
 
+Public playtest 0.5.5-lab, dated 3 December 2026, adds MacroLab, performance controls, new sets and a browser panel.
+
 Kuwa Mashine modified Clipper for the M-VAVE FM-1. Release 0.4.3, dated 2 December 2026, includes its four-track player, MPE handling, Attractor and NoteFold instruments, Circuit 8 percussion, factory performances and startup artwork. Clipper is by 3dSam (isod89), following SLOOP and Felucca by Leo Kuroshita and Hügelton Instruments. [Clipper](https://github.com/isod89/clipper-fm1) · [Felucca](https://github.com/hugelton/Felucca)
 
 The application and update loader are available under GNU GPL version 3 only. The same terms cover Kuwa Mashine's firmware additions, project authoring scripts and sixteen factory sets. The build instructions, editable sources and original copyright notices accompany the release. Keep the corresponding source available alongside the firmware when redistributing the download. [GNU GPL version 3](LICENSE) · [Build instructions](BUILDING.md)
