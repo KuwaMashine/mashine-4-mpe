@@ -99,13 +99,27 @@ UI_SMALL static void te_dials(int32_t y0, const char *const lab[4], const char *
         int32_t cx = 30 + 60 * (int32_t)k;
         if (!lab[k][0])
             continue;
-        te_dial(cx, 12, 11, ratio[k], TE_COL[k], TE_DIM[k]);
+        unsigned colour = k;
+#if BEATBOX
+        if (ui.layer==LY_MIX || (ui.home && !ui.sound_edit && ui.layer==LY_PLAY))
+            colour = mix_track(k);
+#endif
+        te_dial(cx, 12, 11, ratio[k], TE_COL[colour], TE_DIM[colour]);
         te_text_c(cx, 24, lab[k], TE_G3);
     }
     cv_blit(0, (uint32_t)y0);
     cv_begin(240, 16, C_BLACK);                         /* the values: white while turned */
-    for (k = 0; k < 4u; k++)
+    for (k = 0; k < 4u; k++) {
+#if BEATBOX
+        /* Seven letters plus a two-pixel space fit one 60 px column. */
+        if (str_eq(val[k],"SOLO OUT")) {
+            int x = cv_text(1+60*(int)k,0,&FONT_S,"SOLO",C_WHITE);
+            cv_text(x+2,0,&FONT_S,"OUT",C_WHITE);
+            continue;
+        }
+#endif
         te_text_c(30 + 60 * (int32_t)k, 0, val[k], ui.hot_t && ui.hot_col == k ? C_WHITE : TE_G4);
+    }
     cv_blit(0, (uint32_t)y0 + 40u);
 }
 

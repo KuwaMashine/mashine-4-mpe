@@ -81,6 +81,29 @@ UI_SMALL static void bb_part_turn(int32_t delta)
     track_select(((uint32_t)visual + TRK_DRUM) % NTRK);
 }
 
+enum { BB_AUDIBLE, BB_MUTED, BB_SOLO_OUT, BB_LEVEL_ZERO };
+static const char *const BB_SILENCE[] = {"", "MUTE", "SOLO OUT", "LVL 0"};
+
+static unsigned bb_silence(unsigned lane)
+{
+    if (trk[lane].p[P_MUTE]) return BB_MUTED;
+    if (trk_silent(&trk[lane])) return BB_SOLO_OUT;
+    return trk_level(lane) ? BB_AUDIBLE : BB_LEVEL_ZERO;
+}
+
+/* The audio thread releases the notes via its normal per-part panic path.
+ * Do not stop the clock, reset a sequencer or touch the effects bus. */
+UI_SMALL static void bb_notes_off(void)
+{
+    fm1_irq_off();
+    trk[BB_LEAD].p[P_AHOLD] = 0;
+    part_ctl[BB_LEAD].sus = 0;
+    arp_keep_req &= ~(1u << BB_LEAD);
+    panic_req |= 1u << BB_LEAD;
+    fm1_irq_on();
+    ui_message("MASHINE NOTES OFF");
+}
+
 UI_SMALL static void beatbox_track_turn(int32_t delta)
 {
     if (bb_sound_dials()) {
@@ -119,7 +142,7 @@ UI_SMALL static void beatbox_knob(uint32_t k, int32_t delta)
         if (k == 3u) {
             trk[2].p[P_E7] = (int16_t)clamp(trk[2].p[P_E7] + accel(EN_K4, delta, 127), 0, 127);
         } else {
-            track_t *lane = &trk[(k + TRK_DRUM) % NTRK];
+            track_t *lane = &trk[mix_track(k)];
             beatbox_set_running(lane, delta > 0);
         }
         return;
@@ -255,7 +278,7 @@ UI_SMALL static void beatbox_draw(void)
         cv_text(166, 1, &FONT_S, number, C_WHITE);
         cv_text(199, 1, &FONT_S, "BPM", TE_G3);
         for (k = 0; k < NTRK; k++) {
-            uint32_t t = (k + TRK_DRUM) % NTRK;
+            uint32_t t = mix_track(k);
             int32_t mid = 30 + (int32_t)k * 60;
             te_text_c(mid, 18, BB_ROLE[t], part == t ? C_WHITE : TE_G4);
             te_text_c(mid, 32, BB_PLAYER[(uint32_t)beatbox_mode(&trk[t]) & 3u], beatbox_running(&trk[t]) || t == 2u ? TE_COL[t] : TE_G3);
@@ -316,10 +339,13 @@ UI_SMALL static void beatbox_draw(void)
                 fmt_int(value_buf[k], v);
                 ratios[k] = v * 1000 / 127;
             } else {
-                int on = beatbox_running(&trk[(k + TRK_DRUM) % NTRK]);
+                int on = beatbox_running(&trk[mix_track(k)]);
                 values[k] = on ? "ON" : "OFF";
                 ratios[k] = on ? 1000 : 0;
             }
+            unsigned why = bb_silence(mix_track(k));
+            if (why && !(k==3 && ui.hot_t && ui.hot_col==3))
+                values[k] = BB_SILENCE[why];
         }
     }
     if (ui.sound_edit == BB_SETUP_SCREEN) {
@@ -346,7 +372,8 @@ UI_SMALL static void beatbox_draw(void)
         sig = ((part * 8u + energy) * 7u + shape) * 10u + depth;
         static uint32_t painted;
         if (ui.sound_edit == BB_SETUP_SCREEN) {
-            sig = ((mode*4u + part)*2u + beatbox_running(TSEL))*2u + !!song.playing;
+            unsigned why = bb_silence(part);
+            sig = (((mode*4u + part)*2u + beatbox_running(TSEL))*2u + !!song.playing)*4u + why;
             if (ui.force || sig != art_cache) {
                 art_cache = sig;
                 cv_begin(102,52,C_BLACK);
@@ -356,7 +383,7 @@ UI_SMALL static void beatbox_draw(void)
                     mode==BB_AUTO ? (drum?"AUTO BEAT":"IN KEY") :
                     part==BB_LEAD?"PLAY MPE":"PLAY KEYS",colour);
                 cv_text(0,19,&FONT_S,
-                    mode==BB_NOTES ? "LIVE" :
+                    why ? BB_SILENCE[why] : mode==BB_NOTES ? "LIVE" :
                     !beatbox_running(TSEL) ? "PART OFF" :
                     song.playing ? "RUNNING" :
                     mode==BB_ARP && part==BB_LEAD ? "LIVE ARP" : "PRESS PLAY",TE_G4);

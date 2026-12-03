@@ -8,9 +8,9 @@ function snapshot(e){
   const page=e.field(6),part=e.field(0),len=e.field(9,part)
   return {
     lcd:new Uint16Array(e.memory.buffer,e.draw(),57600).slice(),
-    fields:Array.from({length:14},(_,i)=>e.field(i,part)),
+    fields:Array.from({length:15},(_,i)=>e.field(i,part)),
     knobs:page===1?[0,1,2,3].map(k=>stringAt(e,e.knobName(k))):null,
-    parts:[0,1,2,3].map(p=>[e.field(1,p),e.field(2,p)]),
+    parts:[0,1,2,3].map(p=>[e.field(1,p),e.field(2,p),e.field(15,p)]),
     name:stringAt(e,e.workName()),root:e.root(),
     pattern:Array.from({length:len},(_,i)=>e.cell(part,i))
   }

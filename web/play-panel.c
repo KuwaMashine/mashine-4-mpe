@@ -6,7 +6,7 @@
 #define assert(c) do { if (!(c)) __builtin_trap(); } while (0)
 #define FELUCCA_ARRANGER 1
 #define FELUCCA_FLASH 1
-#define FELUCCA_VERSION "Mashine 4 MPE 0.5.4-lab"
+#define FELUCCA_VERSION "Mashine 4 MPE 0.5.5-lab"
 #define MASHINE_PANEL 1
 static uint8_t nor[0x100000] __attribute__((aligned(4096)));
 #define SMP_USER_XIP(k) ((const uint8_t *)nor + SMP_USER_OFF((uint32_t)(k)))
@@ -50,6 +50,7 @@ API("importSet") int import_set(void) {
     if (!proj_ok(&incoming)) return 0;
     project_apply(&incoming); go_home(); return 1;
 }
+API("notesOff") void notes_off(void) { bb_notes_off(); }
 API("stopAll") void stop_all(void) {
     fm1_in.notes=fm1_in.buttons=edges_btn=0;
     bb_quick=Q_DONE; bb_quick_input(); bb_quick=Q_IDLE;
@@ -94,6 +95,8 @@ API("field") int field(int i,unsigned lane) {
     case 11: return bb_picker_user ? -1 : bb_factory_cursor;
     case 12: return bb_quick;
     case 13: return t->seq_idx;
+    case 14: return ui.layer==LY_MIX;
+    case 15: return bb_silence(lane%NTRK);
     default: return 0;
     }
 }

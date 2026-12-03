@@ -1,6 +1,6 @@
 # Mashine 4 MPE
 
-## Player’s manual · M-VAVE FM-1 · Private 0.5.4-lab
+## Player’s manual · M-VAVE FM-1 · Private 0.5.5-lab
 
 Circuit 8 plays drums. Bass, chords and lead each have 48 presets across Attractor, NoteFold and MacroLab. Track 4 takes per-finger LinnStrument input. **SAVE** keeps the whole performance. **PRESETS** changes one sound.
 
@@ -208,6 +208,23 @@ With the intended part underlined, tap **FX**. **K1 / DIST** adds drive, **K2 / 
 
 ### Balance the band
 
+Hold **GLO** to show MIX. Count only the white keys from the left, starting at 1. Lit mute and solo tiles mean that function is active. Tap the same key again to clear it. You can solo several parts at once.
+
+| Part | Level while GLO is held | Mute key | Solo key |
+| --- | --- | --- | --- |
+| Drums | K1 | 1 | 5 |
+| Bass | K2 | 2 | 6 |
+| Chords | K3 | 3 | 7 |
+| Mashine | K4 | 4 | 8 |
+
+Release GLO to go back. On PLAYER, **MUTE** means that part is muted, **SOLO OUT** means other parts are soloed, and **LVL 0** means its level is zero. Unmute, clear the active solos or raise the level in MIX. Mute takes priority over solo. Multiple causes clear one at a time. **OFF** means the backing player is disabled. Turn its PLAYER knob right to enable it. Tap SEL for PART to check the selected player's mode and clock. White key 9 triggers a fill, 10 arms a fill bar and 16 taps tempo.
+
+### Release held Mashine notes
+
+Hold **GLO** and tap **white key 12** (the higher C, labeled NOTES OFF in the fourth MIX column). This releases track 4’s sounding notes, clears pedal and arp hold and leaves the backing and clock alone. Release your fingers and play again. Envelope and effect tails can ring out. If track 4 uses SEQ or AUTO, new notes can still play. In the browser hold G or click **Mashine Notes Off**. **Stop all** stops the whole browser instrument.
+
+### Balance by ear
+
 Tap **SEL** for PART. Choose each part with ALGORITHM and adjust **K4 / LEVEL** from 0 to 127. Play the lowest sustained bass note in the pattern and add the kit against it. Bring chords up until you hear the offbeats without losing the bass attacks. Finally play the lead with both a light and a firm touch before settling its level.
 
 ### Two different fourth-knob gestures
@@ -234,7 +251,7 @@ The FM-1 takes lead notes from members 2–16. Each held touch has its own pitch
 | One backing part is quiet | Turn its PLAYER knob right. In PART check its LEVEL and PLAYER. SEQ needs steps and ARP needs held notes. |
 | Arp only sounds one pitch | Hold two or three pads together. Check MASHINE says ARP, the ARP page says UP, RATE is audible and PROB is high. For external sync start the clock source. |
 | Drum sounds when playing lead | Check ChPerNote on the playing split. Preserve members 2–16 through the MIDI route. The FM-1 keys audition whichever part is selected. Tap HOME for lead. |
-| Notes keep sounding | Release sustain and all pads. On ARP 2 set HOLD off. On LinnStrument press Global Settings, tap Notes Off in column 16 / Actions, then exit Global Settings. |
+| Notes keep sounding | Hold GLO and tap white key 12 for Mashine Notes Off. Release sustain and all pads. On LinnStrument press Global Settings, tap Notes Off in column 16 / Actions, then exit Global Settings. |
 | The bass or chords play different notes | Check ROOT, SCALE and the highlighted track's mode. AUTO supplies generated notes and SEQ uses your pattern. |
 | My edit vanished | Tap SAVE on PLAYER, highlight the saved U slot and tap SEL to recall. To keep a variation, highlight an EMPTY slot and tap SAVE. |
 
@@ -300,7 +317,7 @@ Open the offline HTML in Chrome or Edge and enable audio. Press PLAY to hear the
 
 The browser has its own 16 user slots. It starts on Undertow when reopened. Browser storage can be cleared, so export important work as a native .bin set. Open .bin to recall the music. MacroLab projects need 0.5-lab. The earlier firmware cannot play those files.
 
-**USB set transfer** requires exactly one connected FM-1 identified as Mashine 4 MPE 0.5.4-lab and browser permission for MIDI system messages. Stop both players, release notes and keep hands off both panels during transfer. **Read** replaces the browser performance. **Send** checks the version, saves one previous FM-1 working set locally, replaces the device performance and verifies it. Download the pre-send backup before sending again. Save on the unit to keep a numbered copy. A failed readback leaves the status uncertain. Check the instrument before saving.
+**USB set transfer** requires exactly one connected FM-1 identified as Mashine 4 MPE 0.5.5-lab and browser permission for MIDI system messages. Stop both players, release notes and keep hands off both panels during transfer. **Read** replaces the browser performance. **Send** checks the version, saves one previous FM-1 working set locally, replaces the device performance and verifies it. Download the pre-send backup before sending again. Save on the unit to keep a numbered copy. A failed readback leaves the status uncertain. Check the instrument before saving.
 
 ### Listening and feedback
 

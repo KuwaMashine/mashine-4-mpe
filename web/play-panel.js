@@ -47,6 +47,7 @@ const send=(...args)=>connect().then(()=>node.port.postMessage(args))
 $('start').onclick=connect
 function stop(){if(init)send('stopAll');document.querySelectorAll('.lit').forEach(n=>n.classList.remove('lit'))}
 $('panic').onclick=stop
+$('notesoff').onclick=()=>send('notesOff')
 window.onblur=stop
 function option(id,list){list.forEach((s,j)=>$(id).add(new Option(s,j)))}
 option('root',notes);option('method',modes);option('pitch',Array.from({length:121},(_,i)=>tone(i)))
@@ -103,7 +104,7 @@ const help=[
  'Tap for Part. Hold with ALGORITHM on Player or Sound to pick a track. Tap again from Part for Sets. Tap in Sets to load the highlighted row.',
  'Envelope pages.', 'Modulation pages.',
  'Tap for Sound. Tap again for its next bank. Hold for erase controls.',
- 'Global menu. Hold and turn SELECT for tempo.',
+ 'Tap for Global. Hold for mix levels, white keys 1–4 mute, 5–8 solo, 12 Mashine Notes Off. SELECT sets tempo.',
  'Back to Player. Hold for settings.', 'Tap for U01–16. Stop, hold SAVE, turn SELECT, pause, turn right to confirm. Release cancels.',
  'Tap for Arp. Play and hold keys or enable latch. Drums use rolls.',
  'Tap for Seq. Edit the selected pattern. Hold for step keys.',
@@ -121,7 +122,7 @@ function button(parent,label,tip,act){
  return b
 }
 let dialLabels=[]
-const colours=['#ffd066','#ffca8b','#cee6f6','#57b9ff','#72efc8','#ffd45b','#ffa483']
+const colours=['#ffd066','#ffca8b','#cee6f6','#ffa483','#57b9ff','#72efc8','#ffd45b']
 function makeDial(j,title){
  const d=document.createElement('div');d.className='dial';d.style.setProperty('--color',colours[j]||'#d1d6d7')
  d.innerHTML='<span class="cap">'+title+'</span><div class="turn"><button>−</button><button class="disc"></button><button>+</button></div><span class="detail"></span>'
@@ -151,11 +152,13 @@ function makeDial(j,title){
 makeDial(-1,'MASTER');makeDial(0,'SELECT');makeDial(2,'PRESETS');makeDial(1,'ALGORITHM')
 for(let i=0;i<4;i++)makeDial(i+3,'K'+(i+1))
 const panelButtons=buttonNames.map((name,i)=>button(i>=12?'left':'buttons',name,name+' · '+help[i],down=>send('buttons',i,down)))
+const whiteKeys=[]
 let whites=0
 for(let i=0;i<27;i++){
  const black=[1,3,6,8,10].includes((i+5)%12)
  const b=button('keys',notes[(i+5)%12],'Focused part · Pitch follows octave and key mapping',down=>send('key',i,down))
  if(black)b.className='black'
+ else whiteKeys.push([b,b.textContent,b.title])
  b.style.left=((black?whites-.5:whites++)*6.25+.29)+'%'
 }
 let pendingPart=null
@@ -197,8 +200,8 @@ const guidance=[
 ]
 function value(id,v){if(document.activeElement!==$(id))$(id).value=v}
 function update(s){
- const old=part
- const [p,method,enabled,sound,scale,bpm,page,bankNo,held,len,running,factory,quick,step]=s.fields
+ const old=part, priorMix=state?.fields[14]
+ const [p,method,enabled,sound,scale,bpm,page,bankNo,held,len,running,factory,quick,step,mixing]=s.fields
  if(p===pendingPart){pendingPart=null;document.querySelector("article").inert=false}
  state=s;part=p
  for(let i=0;i<57600;i++){
@@ -215,8 +218,17 @@ function update(s){
  dialLabels[0](quick?'Confirm':['MPE mix',p===3?'Voice':'Bank','Mode','Space','Choose'][page]||'Page','Shift + turn for SAVE. G + turn for tempo.')
  const k=[['Drums','Bass','Chords','X-MOD'],s.knobs,['Key','Scale','Player','Level'],['Drive','Chorus','Echo','Shimmer'],['—','—','—','—']][page]
  for(let i=0;i<4;i++)dialLabels[i+3](k?.[i]||'See LCD',page===0&&i<3?'Right on. Left off.':null)
+ if(mixing){
+   dialLabels[0]('Tempo');dialLabels[1]('—');dialLabels[2]('—')
+   for(let i=0;i<4;i++)dialLabels[i+3](names[(i+3)%4],'Mix level')
+ }
+ if(mixing!==priorMix)whiteKeys.forEach(([b,note,tip],j)=>{
+   b.textContent=mixing?String(j+1):note
+   b.title=!mixing?tip:j<8?(j<4?'Mute ':'Solo ')+names[(j+3)%4]:
+      ({8:'Fill',9:'Fill next bar',11:'Mashine Notes Off',15:'Tap tempo'}[j]||'')
+ })
  for(let i=0;i<4;i++){
-   partButtons[i].textContent=names[i]+' · '+modes[s.parts[i][0]]+(s.parts[i][1]||s.parts[i][0]===0?'':' · off')
+   partButtons[i].textContent=names[i]+' · '+modes[s.parts[i][0]]+(s.parts[i][2]?['',' · mute',' · solo out',' · level 0'][s.parts[i][2]]:s.parts[i][1]||s.parts[i][0]===0?'':' · off')
    partButtons[i].classList.toggle('on',i===p)
  }
  if(p!==old){$('pitch').value=[36,60,67,36][p]+s.root;$('bar').value=0}
@@ -238,7 +250,7 @@ function update(s){
 }
 $('bar').onchange=$('drum').onchange=()=>update(state)
 document.querySelector('a[href="#guide"]').onclick=()=>$('guide').open=true
-$('instructions').innerHTML='<p>Drag a dial up or down, use its + and − buttons, or hover and scroll. Hold P for SEL while turning ALGORITHM to choose a track. Hold Shift for SAVE or G for GLO while turning SELECT. To play a chromatic octave type A W S E D F T V Y H U J K. Escape stops everything. Click MIDI input and choose your controller for per-note expression.</p>'+
+$('instructions').innerHTML='<p>Drag a dial up or down, use its + and − buttons, or hover and scroll. Hold P for SEL while turning ALGORITHM to choose a track. Hold Shift for SAVE or G for GLO while turning SELECT. To play a chromatic octave type A W S E D F T V Y H U J K. Hold G for the four level knobs. White keys 1–4 mute, 5–8 solo and 12 releases Mashine notes. Escape stops everything. Click MIDI input and choose your controller for per-note expression.</p>'+
  '<p><b>Build from INIT.</b> Stop and choose Clean INIT. Choose your key, scale and tempo. Pick Drums and toggle kick on steps 1 and 9, snare on 5 and 13. Choose Bass and write a low root on 1, then ties to sustain. Choose Chords, select a minor or major triad and click step 1. Choose a Mashine sound and leave its player on Notes. Press HOME and PLAY. The three backing dials switch parts. K4 adds lead X-MOD.</p>'+
  '<p><b>On the FM-1</b> tap SEL for Part. Turn ALGORITHM to choose the part. K1 and K2 set global key and scale. K3 selects Notes, Seq, Arp or Auto. K4 mixes the part. Tap EDIT. ALGORITHM chooses the engine and PRESETS picks one of its 16 sounds. Turn SELECT for voice, tone and envelope controls. On Player, ALGORITHM changes the Mashine engine. PRESETS turns through its 16 sounds. SELECT mixes Mashine. On FX, SELECT changes both space sends. For tempo hold GLO and turn SELECT. MASTER is listening level.</p>'+
  '<p><b>Save or start over.</b> Stop first. Hold SAVE and turn SELECT right. Check the user slot shown. Pause a half second and turn right to save. Release to cancel. For INIT, turn left first, pause, then right. From a factory or resumed set, quick save looks for a free slot. Tap SAVE to choose a specific slot. On Sets, ALGORITHM left is Factory and right is User. SELECT highlights a row. SEL loads it.</p>'+

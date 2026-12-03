@@ -117,6 +117,15 @@ static struct {
 
 UI_SMALL static const page_t *cur_page(void) { return &PAGES[ui.page]; }
 static int32_t accel(uint32_t role, int32_t s, int32_t range);   /* ui_input.c */
+/* UI column to stored lane. The project and MIDI lane order never change. */
+static unsigned mix_track(unsigned column)
+{
+#if BEATBOX
+    return (column + TRK_DRUM) % NTRK;
+#else
+    return column;
+#endif
+}
 static void layer_screen_draw(void);                            /* ui_layers.c */
 static void hold_screen_draw(void);
 static uint8_t layer_shown;

@@ -64,6 +64,61 @@ static void check_splash(void)
     ppm("mashine-4-mpe-startup");
 }
 
+static void check_glo_mix(void)
+{
+    const unsigned lanes[] = {TRK_DRUM, 0, 1, BB_LEAD};
+    go_home(); frames(8);
+    assert(song.playing);
+    unsigned tempo=song.g[G_BPM], mask=beatbox_gates, players=beatbox_modes;
+    press(B_GLO); frames(32);
+    assert(ui.layer==LY_MIX);
+    for(unsigned col=0;col<4;col++) {
+        unsigned lane=lanes[col], lv[4];
+        for(unsigned k=0;k<4;k++)lv[k]=trk_level(k);
+        dial(EN_K1+col,-1);
+        for(unsigned k=0;k<4;k++)assert(k==lane ? trk_level(k)<lv[k] : trk_level(k)==lv[k]);
+        assert(!song.solo && bb_silence(lane)==BB_AUDIBLE);
+        key(key_of_white(col)); frames(2);
+        assert(bb_silence(lane)==BB_MUTED && (keys_lit() & (1u<<key_of_white(col))));
+        key(key_of_white(col)); frames(2);
+        key(key_of_white(col+4)); frames(2);
+        assert(song.solo==(1u<<lane) && (keys_lit() & (1u<<key_of_white(col+4))));
+        for(unsigned k=0;k<4;k++)assert(bb_silence(k)==(k==lane?BB_AUDIBLE:BB_SOLO_OUT));
+        key(key_of_white(col+4)); frames(2);
+    }
+    key(key_of_white(0));key(key_of_white(5));frames(4);
+    assert(bb_silence(TRK_DRUM)==BB_MUTED && bb_silence(1)==BB_SOLO_OUT);
+    ppm("beatbox-mixer");
+    release(B_GLO);frames(50);
+    ppm("beatbox-silence");
+    press(B_GLO);key(key_of_white(0));key(key_of_white(5));release(B_GLO);frames(6);
+    int old=song.g[G_DRLVL];song.g[G_DRLVL]=0;
+    assert(bb_silence(TRK_DRUM)==BB_LEVEL_ZERO);song.g[G_DRLVL]=old;
+    assert(!song.solo && tempo==song.g[G_BPM] && mask==beatbox_gates && players==beatbox_modes);
+    track_t *lead=&trk[BB_LEAD];
+    for(int arp=0;arp<2;arp++){
+        beatbox_set_mode(lead,arp?BB_ARP:BB_NOTES);frames(20);
+        lead->p[P_AHOLD]=1;frames(2);
+        beatbox_mpe_event(0,0xb0,64,127); beatbox_mpe_event(2,0xb0,64,127);
+        beatbox_mpe_event(1,0x90,60,110);beatbox_mpe_event(2,0x90,67,90);frames(6);
+        beatbox_mpe_event(2,0x80,67,0);frames(2);
+        assert(bb_touch[1].down && bb_pedal && bb_touch[2].pedal);
+        mask=beatbox_gates;players=beatbox_modes;
+        unsigned beat=clk_beat, phase=clk_pos;
+        press(B_GLO);frames(18);key(key_of_white(11));frames(4);
+        assert(!lead->p[P_AHOLD] && !lead->nheld && !bb_pedal && !bb_touch[2].pedal && !bb_touch[1].down);
+        for(unsigned v=0;v<NVOICE;v++)assert(!lead->v[v].gate && !lead->v[v].sus && !lead->v[v].pend);
+        assert(song.playing && tempo==song.g[G_BPM] && mask==beatbox_gates && players==beatbox_modes);
+        assert(clk_beat>beat || (clk_beat==beat && clk_pos>phase));
+        if(arp)ppm("beatbox-notes-off");
+        release(B_GLO); frames(4);
+        beatbox_mpe_event(1,0x90,62,90);frames(4);
+        assert(bb_touch[1].down);
+        beatbox_mpe_event(1,0x80,62,0);frames(4);
+    }
+    puts("GLO levels, mute/solo keys and LEDs, silence reasons, Notes Off in Notes/Arp and clock continuity passed.");
+}
+
 int main(int argc, char **argv)
 {
     unsigned k;
@@ -333,6 +388,7 @@ int main(int argc, char **argv)
         part_dial(1);
     }
     puts("Bass and chords: all 48, all three edit pages, playback, patterns and part isolation passed.");
+    check_glo_mix();
     puts("Beatbox panel, 4 performance controls, player settings, effects and framebuffer PASS");
     return 0;
 }

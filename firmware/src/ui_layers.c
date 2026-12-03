@@ -428,14 +428,19 @@ UI_SMALL static void layer_key(uint32_t layer, uint32_t k, uint32_t down)
         if (CLIPPER_SYNTH && w >= 0 && w < 8)
             return;                                         /* (Clipper: one instrument, no mute / solo) */
         if (w >= 0 && w < 4) {
-            trk[w].p[P_MUTE] = (int16_t)!trk[w].p[P_MUTE];
+            unsigned lane = mix_track(w);
+            trk[lane].p[P_MUTE] = (int16_t)!trk[lane].p[P_MUTE];
         } else if (w >= 4 && w < 8) {
-            song.solo ^= (uint8_t)(1u << (w - 4));
+            song.solo ^= (uint8_t)(1u << mix_track(w - 4));
         } else if (w == 8) {
             fill_held = 1;                                  /* FILL while held */
         } else if (w == 9) {
             fill_arm = (uint8_t)!fill_arm;                  /* FILL NEXT BAR (again: cancelled) */
             ui_message(fill_arm ? "FILL: NEXT BAR" : "FILL BAR OFF");
+#if BEATBOX
+        } else if (w == 11) {
+            bb_notes_off();
+#endif
         } else if (w == 15) {
             tap_tempo();
         }
@@ -559,7 +564,8 @@ UI_SMALL static void layer_knobs(uint32_t layer)
             }
             break;
         case LY_MIX: {
-            int16_t *lv = k == TRK_DRUM ? &song.g[G_DRLVL] : &trk[k].p[P_LEVEL];
+            unsigned lane = mix_track(k);
+            int16_t *lv = lane == TRK_DRUM ? &song.g[G_DRLVL] : &trk[lane].p[P_LEVEL];
             if (CLIPPER_SYNTH && k)
                 break;                                      /* (Clipper: KNOB 1 the sound's LEVEL, the others nothing) */
             *lv = (int16_t)clamp(*lv + accel(EN_K1 + k, s, 127), 0, 127);
@@ -599,6 +605,12 @@ UI_SMALL static void tiles_draw(const tile_t *tl, uint32_t *cache)
             cv_rect(x, 2, 56, 32, t->bg);
             if (t->top)
                 cv_rect(x, 2, 56, 3, t->top);
+#if BEATBOX
+            if (ui.layer==LY_MIX && (r<2u || (r==2u && c==3u))) {
+                te_text_c(x+28,4,r==0?"MUTE":r==1?"SOLO":"NOTES",t->fg);
+                te_text_c(x+28,18,t->lab,t->fg);
+            } else
+#endif
             te_text_c(x + 28, 9, t->lab, t->fg);
             for (m = 0; m < t->marks; m++)
                 cv_rect(x + 22 + (int32_t)m * 5, 27, 3, 3, t->fg);
@@ -891,6 +903,19 @@ UI_SMALL static void layer_screen_draw(void)
     }
     case LY_MIX: {                                      /* mute 1..4, solo 1..4, fill / fill bar, tap */
         col = C_WHITE;
+#if BEATBOX
+        str_cpy(sub, "12 MASHINE NOTES OFF",sizeof sub);
+        for (i=0; i<8; i++) {
+            unsigned lane=mix_track(i%4u);
+            int active=i<4 ? trk[lane].p[P_MUTE] : (song.solo >> lane)&1u;
+            str_cpy(tl[i].lab,BB_ROLE[lane],sizeof tl[i].lab);
+            tl[i].bg=active ? TE_COL[lane] : TE_G1;
+            tl[i].fg=active ? C_BLACK : C_WHITE;
+        }
+        str_cpy(tl[11].lab,"OFF",8);
+        tl[11].fg=TE_COL[BB_LEAD];
+        tl[11].bg=TE_G1;
+#else
         str_cpy(sub, CLIPPER_SYNTH ? "fill  bar  tap" : "mute  solo  fill  tap", sizeof sub);
         for (i = 0; i < 4u && !CLIPPER_SYNTH; i++) {   /* (Clipper: one instrument, no mute / solo) */
             int m = trk[i].p[P_MUTE] != 0, so = (song.solo >> i) & 1u;
@@ -904,6 +929,7 @@ UI_SMALL static void layer_screen_draw(void)
             tl[4 + i].fg = so ? C_BLACK : TE_G3;
             tl[4 + i].top = TE_DIM[i];
         }
+#endif
         str_cpy(tl[8].lab, "fill", 8);                  /* key 9: held = a fill; key 10: the next bar is one */
         tl[8].bg = fill_now ? C_WHITE : TE_G1;
         tl[8].fg = fill_now ? C_BLACK : TE_G4;
@@ -917,9 +943,13 @@ UI_SMALL static void layer_screen_draw(void)
         str_cpy(tl[14].lab, "tap>", 8);
         tl[14].bg = C_BLACK;
         for (i = 0; i < (CLIPPER_SYNTH ? 1u : 4u); i++) {
-            uint32_t lv = trk_level(i);
+            uint32_t lv = trk_level(mix_track(i));
+#if BEATBOX
+            lab[i] = BB_ROLE[mix_track(i)];
+#else
             static const char *const L[4] = {CLIPPER_SYNTH ? "level" : "1", "2", "3", "4"};
             lab[i] = L[i];
+#endif
             fmt_int(v[i], (int32_t)lv * 100 / 127);
             ratio[i] = (int32_t)lv * 1000 / 127;
         }
