@@ -6,7 +6,7 @@
 #define assert(c) do { if (!(c)) __builtin_trap(); } while (0)
 #define FELUCCA_ARRANGER 1
 #define FELUCCA_FLASH 1
-#define FELUCCA_VERSION "Mashine 4 MPE 0.5.3-lab"
+#define FELUCCA_VERSION "Mashine 4 MPE 0.5.4-lab"
 #define MASHINE_PANEL 1
 static uint8_t nor[0x100000] __attribute__((aligned(4096)));
 #define SMP_USER_XIP(k) ((const uint8_t *)nor + SMP_USER_OFF((uint32_t)(k)))

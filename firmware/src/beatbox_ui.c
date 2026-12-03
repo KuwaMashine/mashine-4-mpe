@@ -388,10 +388,16 @@ UI_SMALL static void beatbox_draw(void)
             hint_cache = hint;
             cv_begin(240, 32, C_BLACK);
             if (held) cv_rect(0, 0, 240, 15, colour);
-            cv_text(4, 1, &FONT_S, held ? "SEL HELD + ALGORITHM > TRACK" :
-                                          "HOLD SEL + ALGORITHM > TRACK", held ? C_BLACK : C_WHITE);
-            cv_text(4, 17, &FONT_S, drum ? "LET GO. PRESETS > VOICE" :
-                                           "LET GO. ALGORITHM > ENGINE", held ? TE_G4 : colour);
+            cv_text(4, 1, &FONT_S, "HOLD SEL + ALGORITHM > TRACK", held ? C_BLACK : C_WHITE);
+            if (held) {
+                /* Fit the full labels using 3 px spaces. cv_begin clears the
+                 * entire second line when SEL comes up, without moving STEP. */
+                const char *words[] = {"RELEASE", "SEL", "+", drum ? "PRESETS" : "ALGORITHM",
+                                       ">", drum ? "VOICE" : "ENGINE"};
+                int32_t x = 4;
+                for (unsigned j = 0; j < NELEM(words); j++)
+                    x = cv_text(x, 17, &FONT_S, words[j], C_WHITE) + 3;
+            }
             cv_blit(0, 130);
         }
     }

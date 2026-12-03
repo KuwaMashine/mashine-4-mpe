@@ -1,6 +1,6 @@
 # Mashine 4 MPE
 
-## Player’s manual · M-VAVE FM-1 · Private 0.5.3-lab
+## Player’s manual · M-VAVE FM-1 · Private 0.5.4-lab
 
 Circuit 8 plays drums. Bass, chords and lead each have 48 presets across Attractor, NoteFold and MacroLab. Track 4 takes per-finger LinnStrument input. **SAVE** keeps the whole performance. **PRESETS** changes one sound.
 
@@ -23,7 +23,7 @@ Try MacroLab 01 Hang Ding, 02 Pan Halo or 09 Low Fog. Tap EDIT after choosing a 
 3. Turn **PRESETS** to choose a sound from 01–16. Try MacroLab 03 Sub Floor for bass and 05 Worn EP for chords. Tap EDIT again or turn SELECT for the next bank of controls.
 4. Tap HOME for the performance controls. The LinnStrument stays on Mashine while you edit the other parts.
 
-**Shortcut from PLAYER or EDIT.** Hold the small SEL button and turn ALGORITHM to underline a part. Release SEL to stay on its sound controls. Turning ALGORITHM now changes the engine. From PLAYER, one click left while holding SEL picks Chords. Two pick Bass. The shortcut changes no sounds on its own. On PLAYER and EDIT, the TRACK line lights up while SEL is down. Let go and the ENGINE line lights up. For drums the second line points to PRESETS for the drum voice.
+**Shortcut from PLAYER or EDIT.** Hold the small SEL button and turn ALGORITHM to underline a part. Release SEL to stay on its sound controls. Turning ALGORITHM now changes the engine. From PLAYER, one click left while holding SEL picks Chords. Two pick Bass. The shortcut changes no sounds on its own. On PLAYER and EDIT, **HOLD SEL + ALGORITHM > TRACK** stays visible. Hold SEL to highlight it and reveal **RELEASE SEL + ALGORITHM > ENGINE**. When you release SEL the second line disappears. For drums it reads **RELEASE SEL + PRESETS > VOICE**.
 
 **Other sounds.** On PART, PRESETS still browses the full list with favourites and saved instruments. On DRUMS, Circuit 8 stays fixed and PRESETS auditions its eight voices. In SETS, ALGORITHM still moves between Factory and User.
 
@@ -300,7 +300,7 @@ Open the offline HTML in Chrome or Edge and enable audio. Press PLAY to hear the
 
 The browser has its own 16 user slots. It starts on Undertow when reopened. Browser storage can be cleared, so export important work as a native .bin set. Open .bin to recall the music. MacroLab projects need 0.5-lab. The earlier firmware cannot play those files.
 
-**USB set transfer** requires exactly one connected FM-1 identified as Mashine 4 MPE 0.5.3-lab and browser permission for MIDI system messages. Stop both players, release notes and keep hands off both panels during transfer. **Read** replaces the browser performance. **Send** checks the version, saves one previous FM-1 working set locally, replaces the device performance and verifies it. Download the pre-send backup before sending again. Save on the unit to keep a numbered copy. A failed readback leaves the status uncertain. Check the instrument before saving.
+**USB set transfer** requires exactly one connected FM-1 identified as Mashine 4 MPE 0.5.4-lab and browser permission for MIDI system messages. Stop both players, release notes and keep hands off both panels during transfer. **Read** replaces the browser performance. **Send** checks the version, saves one previous FM-1 working set locally, replaces the device performance and verifies it. Download the pre-send backup before sending again. Save on the unit to keep a numbered copy. A failed readback leaves the status uncertain. Check the instrument before saving.
 
 ### Listening and feedback
 
