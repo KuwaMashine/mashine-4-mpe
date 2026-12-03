@@ -955,6 +955,12 @@ UI_SMALL static int layers_input(uint32_t note_edges, uint32_t *pressed, uint32_
     layer_knobs(held);
     if (ui.layer_used)
         used[held] = 1;
+#if BEATBOX
+    /* Keep the gesture guide visible through a slow SEL hold. A scale key
+     * or K1..K4 still opens the existing scale layer. */
+    if (held==LY_SCALE && !used[held] && ly_lock==LY_PLAY && bb_sound_dials() && !rec_wait && !ft_on)
+        return 1;
+#endif
     if (ui.layer == LY_PLAY && (used[held] || now - t0[held] >= SHOW_MS)) {
         ui.layer = (uint8_t)held;                         /* show it (not for a quick tap) */
         if (held == LY_STEP && (uint32_t)ui.step_page * 16u >= trk_len(TSEL))

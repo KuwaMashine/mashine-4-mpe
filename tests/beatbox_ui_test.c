@@ -282,7 +282,21 @@ int main(int argc, char **argv)
     assert(!bb_factory_load(0));
     tap(B_PLAY); frames(8);
     unsigned mask=beatbox_gates, players=beatbox_modes;
-    part_dial(-2);
+    assert(text_w(&FONT_S,"HOLD SEL + ALGORITHM > TRACK")<=232);
+    assert(text_w(&FONT_S,"SEL HELD + ALGORITHM > TRACK")<=232);
+    assert(text_w(&FONT_S,"LET GO. ALGORITHM > ENGINE")<=232);
+    assert(text_w(&FONT_S,"PRESETS > SOUND")<=128);
+    press(B_SCL); frames(65);
+    assert(ui.layer==LY_PLAY && ui.sound_edit==BB_HOME_SCREEN);
+    assert(screen[130*240]==swap16(TE_COL[BB_LEAD]));
+    dial(EN_ALGO,-2); frames(8);
+    assert(song.sel==0 && screen[130*240]==swap16(TE_COL[0]));
+    ppm("beatbox-track-held");
+    release(B_SCL); frames(8);
+    assert(song.sel==0 && screen[130*240]==0);
+    assert(ui.sound_edit==BB_SOUND_SCREEN);
+    ppm("beatbox-track-released");
+    puts("Both hint lines fit, stay on PLAYER during a long hold, and update on release.");
     for(unsigned t=0;t<2;t++){
         assert(song.sel==t && ui.sound_edit==BB_SOUND_SCREEN);
         static track_t pre[NTRK]; memcpy(pre,trk,sizeof pre);

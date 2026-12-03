@@ -1,6 +1,6 @@
-# Mashine 4 MPE · Private 0.5.2-lab
+# Mashine 4 MPE · Private 0.5.3-lab
 
-[Read the 0.5.2 manual](BEATBOX.md). Start in F01 Undertow. Public links further down this page still refer to version 0.4.3. Do not use the public installer for this experiment.
+[Read the 0.5.3 manual](BEATBOX.md). Start in F01 Undertow. Public links further down this page still refer to version 0.4.3. Do not use the public installer for this experiment.
 
 ## Design decision
 

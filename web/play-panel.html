@@ -34,7 +34,7 @@ article,details{background:#f4f4ec;border:1px solid #bec6bb;padding:18px;border-
 #manual td,#manual th{padding:7px;border-bottom:1px solid #bfc9c1;text-align:left;min-width:104px}
 #manual a,.strip a{color:#005e53}
 </style>
-<header><div><div class="tag">Kuwa Mashine &nbsp;/&nbsp; FM-1 &nbsp;/&nbsp; Private lab 0.5.2</div><h1>Mashine 4 MPE</h1></div>
+<header><div><div class="tag">Kuwa Mashine &nbsp;/&nbsp; FM-1 &nbsp;/&nbsp; Private lab 0.5.3</div><h1>Mashine 4 MPE</h1></div>
 <div class="row"><button id="start" class="accent">Enable audio</button><button id="midi">MIDI input</button><select id="ports" aria-label="MIDI input" hidden></select><button id="panic">Stop all</button></div></header>
 <div class="strip"><select id="factory" aria-label="Factory sets"></select><button id="init">Clean INIT</button><button id="open">Open .bin</button><input hidden type="file" id="file" accept=".bin"><button id="download">Export set</button><a href="#guide">Panel guide</a> <a href="#manual">Full manual</a></div>
 <div class="status"><strong id="current"></strong><span role="status" id="notice">Browser audio only · Start low, then press PLAY</span></div>
@@ -47,13 +47,13 @@ article,details{background:#f4f4ec;border:1px solid #bec6bb;padding:18px;border-
 <details><summary>Step editor</summary><div class="editor"><label>Page<select id="bar"></select></label>
 <select id="drum" aria-label="Drum voice"></select><select id="pitch" aria-label="Step pitch"></select><select id="shape" aria-label="Step type"></select></div>
 <div id="steps" class="grid"></div><p>Click a step to write it and switch this part to SEQ. Drum hits toggle. Choose Rest to erase a pitched step. The number after + counts extra notes.</p></details></article>
-<details><summary>USB set transfer · 0.5.2-lab</summary>
+<details><summary>USB set transfer · 0.5.3-lab</summary>
 <p>Connect one FM-1, stop both players and release held notes. Chrome or Edge will ask for MIDI access including system messages. This only transfers the working set. Use SAVE on the unit to keep it. Export browser edits before receiving.</p>
 <div class="row"><button id="pull">Read from FM-1</button><button id="push">Send to FM-1…</button>
 <a id="backup" download="FM-1 before send.bin" hidden>Download last pre-send backup</a></div>
 <p role="status" id="result"></p></details>
 <details id="guide"><summary>Panel guide &amp; building a set</summary><div id="instructions"></div></details>
-<details id="manual"><summary>Full 0.5.2 player’s manual</summary>@manual@</details>
+<details id="manual"><summary>Full 0.5.3 player’s manual</summary>@manual@</details>
 <script id="worklet">@worklet@</script><script>const bank=@bank@, binary='@wasm@';
 @code@
 </script></html>

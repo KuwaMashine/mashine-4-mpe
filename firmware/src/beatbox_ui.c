@@ -285,8 +285,8 @@ UI_SMALL static void beatbox_draw(void)
             key_name[k++] = ' ';
             str_cpy(key_name + k, N_SCALE[scale], sizeof key_name - k);
             cv_text(3, 0, text_w(&FONT_L,key_name) <= 129 ? &FONT_L : &FONT_S, key_name, colour);
-            cv_text(4, 26, &FONT_S, drum ? "CIRCUIT 8" : "ALGO ENGINE", C_WHITE);
-            cv_text(4, 40, &FONT_S, drum ? "PRESETS VOICE" : "PRESETS SOUND", TE_G4);
+            cv_text(4, 26, &FONT_S, "TAP SEL > PART", TE_G4);
+            cv_text(4, 40, &FONT_S, drum ? "PRESETS > VOICE" : "PRESETS > SOUND", C_WHITE);
         } else {
             cv_text(3, 0, &FONT_L, BB_PLAYER[mode], colour);
             k = (uint32_t)cv_text(4, 35, &FONT_S, N_NOTE[root], C_WHITE);
@@ -378,24 +378,42 @@ UI_SMALL static void beatbox_draw(void)
                 hits |= 1u << k;
         }
     }
+    /* Draw instructions separately: transport ticks only repaint the step strip. */
+    int guide = bb_sound_dials();
+    if (guide) {
+        static unsigned hint_cache;
+        unsigned held = (fm1_in.buttons >> panel.btn[B_SCL]) & 1u;
+        unsigned hint = part * 2u + held;
+        if (ui.force || hint_cache != hint) {
+            hint_cache = hint;
+            cv_begin(240, 32, C_BLACK);
+            if (held) cv_rect(0, 0, 240, 15, colour);
+            cv_text(4, 1, &FONT_S, held ? "SEL HELD + ALGORITHM > TRACK" :
+                                          "HOLD SEL + ALGORITHM > TRACK", held ? C_BLACK : C_WHITE);
+            cv_text(4, 17, &FONT_S, drum ? "LET GO. PRESETS > VOICE" :
+                                           "LET GO. ALGORITHM > ENGINE", held ? TE_G4 : colour);
+            cv_blit(0, 130);
+        }
+    }
     sig = (((hits * 65599u + matrix) * 64u + idx) * 2u + !!song.playing);
     if (ui.force || sig != play_cache) {
         play_cache = sig;
-        cv_begin(240, 54, C_BLACK);
-        cv_text(4, 1, &FONT_S, "STEP", TE_G3);
+        cv_begin(240, guide ? 22 : 54, C_BLACK);
+        cv_text(4, guide ? 4 : 1, &FONT_S, "STEP", TE_G3);
         fmt_int(number, song.playing ? (int32_t)idx + 1 : 0);
-        cv_text(45, 1, &FONT_S, song.playing ? number : "--", C_WHITE);
-        cv_text(82, 1, &FONT_S, ui.sound_edit == BB_SETUP_SCREEN ? "SEL > SETS" :
-                ui.sound_edit == BB_SOUND_SCREEN ? "SEL+ALGO PART" :
-                ui.sound_edit ? "HOME > PLAYER" : "4 MPE  SEL > PART", TE_G4);
+        cv_text(45, guide ? 4 : 1, &FONT_S, song.playing ? number : "--", C_WHITE);
+        if (!guide)
+            cv_text(82, 1, &FONT_S, ui.sound_edit == BB_SETUP_SCREEN ? "SEL > SETS" :
+                                    "HOME > PLAYER", TE_G4);
         for (k = 0; k < 16u; k++) {
-            int32_t x = 3 + (int32_t)k * 15;
-            uint16_t ink = ((matrix >> k) & 1u) ? ((hits >> k) & 1u) ? colour : TE_G2 : TE_G1;
-            cv_rect(x, 23, 11, 10, ink);
-            if (!(k & 3u)) cv_rect(x, 35, 11, 1, TE_G3);
-            if (song.playing && k == (idx & 15u)) cv_rect(x, 21, 11, 3, C_WHITE);
+            int32_t x = guide ? 77 + (int32_t)k * 10 : 3 + (int32_t)k * 15;
+            int32_t w = guide ? 8 : 11, y = guide ? 4 : 23;
+            uint16_t ink = ((matrix >> k) & 1u) ? ((hits >> k) & 1u ? colour : TE_G2) : TE_G1;
+            cv_rect(x, y, w, 10, ink);
+            if (!(k & 3u)) cv_rect(x, y+12, w, 1, TE_G3);
+            if (song.playing && k == (idx & 15u)) cv_rect(x, y-2, w, 3, C_WHITE);
         }
-        cv_blit(0, 130);
+        cv_blit(0, guide ? 162 : 130);
     }
     te_dials(184, labels, values, ratios, part * 2u + ui.sound_edit, &dials_cache);
 }
