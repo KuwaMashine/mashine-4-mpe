@@ -68,21 +68,32 @@ UI_SMALL static void beatbox_open_edit(uint32_t page)
     ui.force = 1;
 }
 
-UI_SMALL static void beatbox_track_turn(int32_t delta)
+static int bb_sound_dials(void)
 {
-    if (ui.home && !ui.sound_edit) {
-        int next = ((int)TSEL->eng_req + delta % (int)NENGINES + (int)NENGINES) % (int)NENGINES;
-        if (next != TSEL->eng_req) {
-            set_engine((unsigned)next);
-            ui.edit_target = BB_LEAD; ui.edit_target_valid = 1;
-            ui.force = 1;
-        }
-        return;
-    }
+    return ui.home && (ui.sound_edit == BB_HOME_SCREEN || ui.sound_edit == BB_SOUND_SCREEN);
+}
+
+UI_SMALL static void bb_part_turn(int32_t delta)
+{
     int32_t visual = (int32_t)((song.sel + 1u) % NTRK);
     visual = (visual + delta % NTRK + NTRK) % NTRK;
     bb_sound_bank = 0;
     track_select(((uint32_t)visual + TRK_DRUM) % NTRK);
+}
+
+UI_SMALL static void beatbox_track_turn(int32_t delta)
+{
+    if (bb_sound_dials()) {
+        if (is_drum(TSEL)) { ui_message("CIRCUIT 8 ONLY"); return; }
+        int next = ((int)TSEL->eng_req + delta % (int)NENGINES + (int)NENGINES) % (int)NENGINES;
+        if (next != TSEL->eng_req) {
+            set_engine((unsigned)next);
+            ui.edit_target = song.sel; ui.edit_target_valid = 1;
+            ui.force = 1;
+        }
+        return;
+    }
+    bb_part_turn(delta);
 }
 
 UI_SMALL static const param_desc_t *beatbox_sound_control(uint32_t k, int16_t **value)
@@ -267,15 +278,15 @@ UI_SMALL static void beatbox_draw(void)
         cv_text(236 - text_w(&FONT_S, patch), 5, &FONT_S, patch, TE_G4);
         cv_blit(0, 51);
         cv_begin(132, 54, C_BLACK);
-        if (!ui.sound_edit) {
+        if (bb_sound_dials()) {
             char key_name[16];
             str_cpy(key_name, N_NOTE[root], sizeof key_name);
             k = str_len(key_name);
             key_name[k++] = ' ';
             str_cpy(key_name + k, N_SCALE[scale], sizeof key_name - k);
             cv_text(3, 0, text_w(&FONT_L,key_name) <= 129 ? &FONT_L : &FONT_S, key_name, colour);
-            cv_text(4, 26, &FONT_S, "ALGO ENGINE", C_WHITE);
-            cv_text(4, 40, &FONT_S, "PRESETS SOUND", TE_G4);
+            cv_text(4, 26, &FONT_S, drum ? "CIRCUIT 8" : "ALGO ENGINE", C_WHITE);
+            cv_text(4, 40, &FONT_S, drum ? "PRESETS VOICE" : "PRESETS SOUND", TE_G4);
         } else {
             cv_text(3, 0, &FONT_L, BB_PLAYER[mode], colour);
             k = (uint32_t)cv_text(4, 35, &FONT_S, N_NOTE[root], C_WHITE);
@@ -375,8 +386,7 @@ UI_SMALL static void beatbox_draw(void)
         fmt_int(number, song.playing ? (int32_t)idx + 1 : 0);
         cv_text(45, 1, &FONT_S, song.playing ? number : "--", C_WHITE);
         cv_text(82, 1, &FONT_S, ui.sound_edit == BB_SETUP_SCREEN ? "SEL > SETS" :
-                ui.sound_edit == BB_SOUND_SCREEN && !drum ?
-                  (bb_sound_bank == 0 ? "EDIT > TONE" : bb_sound_bank == 1 ? "EDIT > ENV" : "EDIT > VOICE") :
+                ui.sound_edit == BB_SOUND_SCREEN ? "SEL+ALGO PART" :
                 ui.sound_edit ? "HOME > PLAYER" : "4 MPE  SEL > PART", TE_G4);
         for (k = 0; k < 16u; k++) {
             int32_t x = 3 + (int32_t)k * 15;

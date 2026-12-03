@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Only read the version, diagnostics and project list, and transfer object 0.
 // Never address a saved user slot, the bootloader or a firmware command here.
-const tag=[240,125,70,76], ver='Mashine 4 MPE 0.5.1-lab', Undo='m4-presend'
+const tag=[240,125,70,76], ver='Mashine 4 MPE 0.5.2-lab', Undo='m4-presend'
 const need=(v,s)=>{if(!v)throw Error(s)}
 const same=(a,b)=>a.length===b.length&&a.every((v,j)=>v===b[j])
 const u7=(v,n=5)=>Array.from({length:n},(_,j)=>(v>>>(7*j))&127)

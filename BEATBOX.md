@@ -1,6 +1,6 @@
 # Mashine 4 MPE
 
-## Player’s manual · M-VAVE FM-1 · Private 0.5.1-lab
+## Player’s manual · M-VAVE FM-1 · Private 0.5.2-lab
 
 Circuit 8 plays drums. Bass, chords and lead each have 48 presets across Attractor, NoteFold and MacroLab. Track 4 takes per-finger LinnStrument input. **SAVE** keeps the whole performance. **PRESETS** changes one sound.
 
@@ -14,7 +14,18 @@ Circuit 8 plays drums. Bass, chords and lead each have 48 presets across Attract
 
 **Mashine** is track 4, your live MPE part. Press HOME to reach PLAYER. Turn **ALGORITHM** to switch between Attractor, NoteFold and MacroLab. Each engine opens at sound 01. Turn **PRESETS** for the 16 sounds in that engine. From 01 one turn left wraps to 16. The display shows the engine, sound number and name. Changes are immediate and replace that part’s unsaved sound and FX. Release held fingers and save edits first. Your backing, tempo and lead level stay put.
 
-Try MacroLab 01 Hang Ding, 02 Pan Halo or 09 Low Fog. Tap EDIT after choosing a sound to shape it. In EDIT and PART, ALGORITHM chooses the track and PRESETS browses the full library, including saved sounds. EDIT keeps the earlier 32-sound order, followed by the 16 MacroLab sounds. PLAYER groups them by engine. The previous 0.5-lab dial missed the MacroLab bank entirely.
+Try MacroLab 01 Hang Ding, 02 Pan Halo or 09 Low Fog. Tap EDIT after choosing a sound to shape it.
+
+### Pick bass and chord sounds the same way
+
+1. Tap **HOME**, then tap **SEL** for PART. Turn **ALGORITHM** to underline Bass or Chords. Tap **EDIT**.
+2. Turn **ALGORITHM** to choose the engine. Changing engines starts at 01. If it already shows the engine you want, leave it alone.
+3. Turn **PRESETS** to choose a sound from 01–16. Try MacroLab 03 Sub Floor for bass and 05 Worn EP for chords. Tap EDIT again or turn SELECT for the next bank of controls.
+4. Tap HOME for the performance controls. The LinnStrument stays on Mashine while you edit the other parts.
+
+**Shortcut from PLAYER or EDIT.** Hold the small SEL button and turn ALGORITHM to underline a part. Release SEL to stay on its sound controls. Turning ALGORITHM now changes the engine. From PLAYER, one click left while holding SEL picks Chords. Two pick Bass. The shortcut changes no sounds on its own.
+
+**Other sounds.** On PART, PRESETS still browses the full list with favourites and saved instruments. On DRUMS, Circuit 8 stays fixed and PRESETS auditions its eight voices. In SETS, ALGORITHM still moves between Factory and User.
 
 ### Four knobs on PLAYER
 
@@ -83,7 +94,7 @@ Tap **GLO**, turn **K1** to 82 and tap **HOME**. Tap **SEL** once for PART. Turn
 
 ### Track 1 · Place the drums
 
-Tap HOME, tap **EDIT**, select **DRUMS** with ALGORITHM, then tap **SEQ**. On the grid **K1** picks the drum. The sixteen white keys switch steps on and off, counting from the left. At sixteenth-note division, keys 1, 5, 9 and 13 are the four beats.
+Tap HOME, tap **SEL**, select **DRUMS** with ALGORITHM, then tap **SEQ**. On the grid **K1** picks the drum. The sixteen white keys switch steps on and off, counting from the left. At sixteenth-note division, keys 1, 5, 9 and 13 are the four beats.
 
 | Choose with K1 | Tap these white keys | What to listen for |
 | --- | --- | --- |
@@ -95,7 +106,7 @@ Tap a lit hit again to remove that drum from that step. Multiple drums can share
 
 ### Track 2 · Write the bass
 
-Stop playback. Tap **EDIT**, select **BASS**, and turn **PRESETS** to **TAPE BASS** or **OCTAVE BASS**. Tap **SEQ** for NOTES. Use **K1** to move the cursor to step 1. From the normal playing octave, tap **OCT− twice**, play E2 on the FM-1 keyboard and release. Use the displayed pitch to check the register. Enter another E on step 9 and a short B on step 15. Leave the intervening steps empty.
+Stop playback. Tap HOME, then SEL. Choose **BASS** with ALGORITHM and tap EDIT. Use ALGORITHM and PRESETS for **NoteFold 09 Tape Bass** or **Attractor 07 Octave Bass**. Tap **SEQ** for NOTES. Use **K1** to move the cursor to step 1. From the normal playing octave, tap **OCT− twice**, play E2 on the FM-1 keyboard and release. Use the displayed pitch to check the register. Enter another E on step 9 and a short B on step 15. Leave the intervening steps empty.
 
 Return the cursor to the first E and turn **K3** to make it four steps long. Give the second E two steps. The short rest before the B helps the bass speak. Tap HOME, start the drums with K1, then turn K2 right. If the kit masks the line, open PART and trim DRUMS with K4 before raising BASS.
 
@@ -105,13 +116,13 @@ Return the cursor to the first E and turn **K3** to make it four steps long. Giv
 
 ### Track 3 · Enter your own chord
 
-From HOME tap **EDIT**, turn **ALGORITHM** to **CHORDS**, then choose **PAPER ORGAN** or **ROSE KEYS** with PRESETS. Tap **SEQ**. On the NOTES screen, turn **K1** to step 3. The keyboard octave carries across tracks. Tap **OCT+ twice** to undo the bass octave shift. Press **E4, G4 and B4 together on the FM-1 keys**, then release them together. The display can show up to four notes per step on a polyphonic sound.
+From HOME tap SEL, choose **CHORDS** with ALGORITHM, then tap EDIT. Use ALGORITHM and PRESETS to choose **NoteFold 08 Paper Organ** or **Attractor 12 Rose Keys**. Tap **SEQ**. On the NOTES screen, turn **K1** to step 3. The keyboard octave carries across tracks. Tap **OCT+ twice** to undo the bass octave shift. Press **E4, G4 and B4 together on the FM-1 keys**, then release them together. The display can show up to four notes per step on a polyphonic sound.
 
 Enter a second chord on step 11, using **D4, F-sharp4 and A4**. Leave the chords short. Under **FX**, add some **K3 / ECHO** to hear the offbeat answer across the rests. If you hear a moving generated progression, use PART with CHORDS underlined and choose **SEQ**. If a chord enters as one note, choose a polyphonic sound and re-enter the chord.
 
 ### Track 4 · Leave room to play
 
-From HOME tap **EDIT**, select **MASHINE**, and choose **ROUND REED** with PRESETS. Tap **SEL** for PART and check that LEAD is underlined. Set **K3 / MODE = NOTES**. Tap HOME. With the transport stopped, bring in K1, then K2, then K3. All three backing tracks will now run while you play the LinnStrument.
+Tap HOME. Choose Attractor with ALGORITHM and **10 Round Reed** with PRESETS. Tap **SEL** for PART and check that LEAD is underlined. Set **K3 / MODE = NOTES**. Tap HOME. With the transport stopped, bring in K1, then K2, then K3. All three backing tracks will now run while you play the LinnStrument.
 
 Play E and B together. Keep the E still and slide the B. Move the B finger towards the far edge of the pad, then press a little harder. Turn K4 during the sustained note to blend stronger cross-modulation into your lead.
 
@@ -154,7 +165,7 @@ Scale labels include CHR, MAJ, MIN, DOR, MIX, PEN and MPEN (major and minor pent
 
 ### Step entry on the FM-1
 
-Select the part under EDIT. Tap **SEQ**. On a melodic part, write a note or chord at the outlined position using the FM-1 keys. With step advance on, releasing all keys advances the cursor. **K1** also moves through empty steps and through individual notes of a chord. It skips ties following a sustained note.
+On PART, choose the part with ALGORITHM. Tap **SEQ**. On a melodic part, write a note or chord at the outlined position using the FM-1 keys. With step advance on, releasing all keys advances the cursor. **K1** also moves through empty steps and through individual notes of a chord. It skips ties following a sustained note.
 
 | NOTES control | What it changes |
 | --- | --- |
@@ -169,7 +180,7 @@ Hold **SEQ** with no step pressed to adjust the pattern using **K2** division, *
 
 ### Record a phrase in time
 
-1. Choose **SEQ** in PART for the part you want to hear on playback. Select it in EDIT. Use the local keys for a backing part. Use the LinnStrument for the lead.
+1. Choose **SEQ** in PART for the part you want to hear on playback. Tap EDIT with the part selected. Use the local keys for a backing part. Use the LinnStrument for the lead.
 2. Stop the transport and tap **REC** briefly. On the armed screen of an empty set, choose **TEMPO** with K1. K2 selects one, two or four bars. K3 selects a first-note start or count-in. K4 turns timing quantisation on or off.
 3. For a first take select a one-bar length, first-note start and quantisation on. Play the phrase. Tap **REC** again to leave record mode. Press PLAY/STOP as needed and listen to the loop. To overdub a running pattern, select the part and tap REC while it plays.
 4. Use NOTES or the drum grid to correct the take. For an undo hold EDIT and tap OCT−. Save the whole set to a user slot. Live per-finger gestures shape the performance. Recorded step data retains the notes and rhythm.
@@ -178,7 +189,7 @@ Hold **SEQ** with no step pressed to adjust the pattern using **K2** division, *
 
 # Shape the instruments and effects
 
-Tap **EDIT** to open SOUND. Turn **ALGORITHM** until the intended part is underlined. **PRESETS** steps through the 48 factory synth sounds on bass, chords or lead. On DRUMS, PRESETS selects and auditions a Circuit 8 lane. The four SOUND knobs shape the currently selected instrument. Saving a musical set keeps that part’s edited sound with the other three parts. To keep the sound on its own, use the USER sound page under GLO (files), under Save and recall.
+On PART use **ALGORITHM** to choose a track. Tap **EDIT** to open SOUND. **ALGORITHM** now chooses the engine and **PRESETS** steps through its 16 sounds. On DRUMS, PRESETS selects and auditions a Circuit 8 lane. The four SOUND knobs shape the currently selected instrument. Saving a musical set keeps that part’s edited sound with the other three parts. To keep the sound on its own, use the USER sound page under GLO (files), under Save and recall.
 
 | Engine | K1 | K2 | K3 | K4 |
 | --- | --- | --- | --- | --- |
@@ -258,7 +269,7 @@ All 16 factory sets use four bars of straight 4/4. Press PLAY for three prepared
 
 # The 48 instrument presets
 
-On SOUND choose Bass, Chords or Mashine with ALGORITHM. Turn PRESETS until the name appears.
+On SOUND the ALGORITHM dial picks a column and PRESETS picks a row.
 
 | Sound | Attractor | NoteFold | MacroLab |
 | --- | --- | --- | --- |
@@ -285,11 +296,11 @@ Kick, snare, clap, closed hat, open hat, low tom, rim and cowbell. Select each l
 
 ### Play and edit on the PC
 
-Open the offline HTML in Chrome or Edge and enable audio. Press PLAY to hear the browser’s copy. Click MIDI input, allow access and choose the LinnStrument. The panel buttons and seven rotary encoders use the firmware controls. Drag a dial vertically, scroll or click its arrows. Hold Shift for SAVE or G for GLO. Open the step editor to paint drums, notes, chords, ties and rests.
+Open the offline HTML in Chrome or Edge and enable audio. Press PLAY to hear the browser’s copy. Click MIDI input, allow access and choose the LinnStrument. The panel buttons and seven rotary encoders use the firmware controls. Drag a dial vertically, scroll or click its arrows. Hold P for SEL, Shift for SAVE or G for GLO. Open the step editor to paint drums, notes, chords, ties and rests.
 
 The browser has its own 16 user slots. It starts on Undertow when reopened. Browser storage can be cleared, so export important work as a native .bin set. Open .bin to recall the music. MacroLab projects need 0.5-lab. The earlier firmware cannot play those files.
 
-**USB set transfer** requires exactly one connected FM-1 identified as Mashine 4 MPE 0.5.1-lab and browser permission for MIDI system messages. Stop both players, release notes and keep hands off both panels during transfer. **Read** replaces the browser performance. **Send** checks the version, saves one previous FM-1 working set locally, replaces the device performance and verifies it. Download the pre-send backup before sending again. Save on the unit to keep a numbered copy. A failed readback leaves the status uncertain. Check the instrument before saving.
+**USB set transfer** requires exactly one connected FM-1 identified as Mashine 4 MPE 0.5.2-lab and browser permission for MIDI system messages. Stop both players, release notes and keep hands off both panels during transfer. **Read** replaces the browser performance. **Send** checks the version, saves one previous FM-1 working set locally, replaces the device performance and verifies it. Download the pre-send backup before sending again. Save on the unit to keep a numbered copy. A failed readback leaves the status uncertain. Check the instrument before saving.
 
 ### Listening and feedback
 

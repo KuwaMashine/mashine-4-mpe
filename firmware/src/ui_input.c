@@ -921,6 +921,21 @@ UI_SMALL static int layers_input(uint32_t note_edges, uint32_t *pressed, uint32_
         return 0;
     }
 #if BEATBOX
+    /* Once the rotary shortcut starts, suppress the tap and keep SOUND visible. */
+    if (held==LY_SCALE && ly_lock==LY_PLAY && bb_sound_dials() && !rec_wait && !ft_on) {
+        int32_t part_delta=panel_enc(EN_ALGO);
+        if (part_delta || used[held]==2) {
+            used[held]=2;
+            ui.layer=LY_PLAY;
+            if (part_delta) {
+                ui.sound_edit=BB_SOUND_SCREEN;
+                bb_part_turn(part_delta);
+                ui.force=1;
+            }
+            for (unsigned k=EN_K1; k<NE; k++) panel_enc(k);
+            return 1;
+        }
+    }
     if (held==LY_MIX) {
         int32_t delta = panel_enc(EN_SELECT);
         if (delta) {
@@ -1287,11 +1302,11 @@ UI_SMALL static void ui_input(void)
          * being edited. Every detent counts */
         uint32_t total, cur = preset_pos(&total);
 #if BEATBOX
-        if (ui.home && !ui.sound_edit) {
+        if (bb_sound_dials() && !is_drum(TSEL)) {
             int count=(int)ENGINES[TSEL->eng_req]->npresets;
             int pos=TSEL->user || TSEL->preset>=count ? (s>0 ? -1 : 0) : TSEL->preset;
             apply_preset((unsigned)((pos+s%count+2*count)%count));
-            ui.edit_target=BB_LEAD; ui.edit_target_valid=1;
+            ui.edit_target=song.sel; ui.edit_target_valid=1;
             ui.force=1;
         } else if (is_drum(TSEL) && ui.home) {
             drum_lane = (uint8_t)clamp((int32_t)drum_lane + s, 0, 7);

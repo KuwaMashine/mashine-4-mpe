@@ -31,9 +31,12 @@ static void play_keys(unsigned bits)
 
 static void pick_role(unsigned role)
 {
+    int sound = ui.home && ui.sound_edit==BB_SOUND_SCREEN;
+    if (sound) tap_button(B_SCL);
     for (unsigned i = 0; i < NTRK && song.sel != role; i++)
         turn(EN_ALGO, 1);
     assert(song.sel == role);
+    if (sound) tap_button(B_EDIT);
 }
 
 static void sound_screen(unsigned role, const char *wanted)
@@ -46,7 +49,7 @@ static void sound_screen(unsigned role, const char *wanted)
         char label[13];
         trk_short_name(role, label);
         if (!strcmp(label, wanted)) return;
-        turn(EN_PRESET, 1);
+        if (i%16==15) turn(EN_ALGO,1); else turn(EN_PRESET,1);
     }
     assert(!"Could not reach instrument on PRESETS");
 }

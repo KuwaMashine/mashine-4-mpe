@@ -9,6 +9,14 @@ static void dial(uint32_t role, int32_t direction)
     frames(2);
 }
 
+static void part_dial(int steps)
+{
+    press(B_SCL); frames(36);
+    dial(EN_ALGO,steps);
+    release(B_SCL); frames(4);
+    assert(ui.sound_edit==BB_SOUND_SCREEN && ui.layer==LY_PLAY);
+}
+
 static int held_pitch(const track_t *t, uint32_t n)
 {
     for (unsigned i = 0; i < NVOICE; i++)
@@ -93,7 +101,7 @@ int main(int argc, char **argv)
     frames(36);
     ppm("beatbox-player");
     tap(B_EDIT);
-    dial(EN_ALGO, 1);
+    part_dial( 1);
     assert(ui.sound_edit == BB_SOUND_SCREEN && is_drum(TSEL));
     frames(18);
     old = TDRUM->p[P_E2];
@@ -113,7 +121,7 @@ int main(int argc, char **argv)
     assert(song.sel == 2 && !ui.sound_edit && beatbox_mode(TDRUM) == BB_ARP);
     tap(B_EDIT); frames(18);
     assert(ui.sound_edit == BB_SOUND_SCREEN && song.sel == TRK_DRUM);
-    dial(EN_ALGO, 1);
+    part_dial( 1);
     assert(song.sel == 0);
     old = trk[0].p[ENGINES[trk[0].eng_req]->macro[0]];
     dial(EN_K1, 1);
@@ -156,8 +164,8 @@ int main(int argc, char **argv)
     assert(TSEL->p[P_E7] > old && !ui.sound_edit && song.sel == 2);
     /* Returning to PLAYER changes the destination of NEW notes. A finger still down
      * retains its original voice on bass until its own note-off. */
-    tap(B_EDIT); frames(18); assert(song.sel==2); dial(EN_ALGO,1); /* newly chosen live sound owns EDIT */
-    dial(EN_ALGO, 1); assert(song.sel == 0);
+    tap(B_EDIT); frames(18); assert(song.sel==2); part_dial(1); /* newly chosen live sound owns EDIT */
+    part_dial( 1); assert(song.sel == 0);
     fm1_in.notes |= 1u << 9; frames(4);
     assert(kb_kind[9] == KS_NOTE && kb_trk[9] == 0);
     unsigned key_note = kb_nt[9][0];
@@ -171,9 +179,9 @@ int main(int argc, char **argv)
     tap(B_EDIT); frames(3);
     assert(ui.sound_edit == BB_SOUND_SCREEN && song.sel == 0);
     assert(trk[0].eng_req == 0 && trk[0].preset == 6); /* OCTAVE BASS */
-    dial(EN_PRESET, 1); assert(trk[0].eng_req == 1 && trk[0].preset == 6);
+    dial(EN_ALGO,1); dial(EN_PRESET, 6); assert(trk[0].eng_req == 1 && trk[0].preset == 6);
     dial(EN_PRESET, 1); assert(trk[0].eng_req == 1 && trk[0].preset == 7);
-    dial(EN_PRESET, 1); assert(trk[0].eng_req == 0 && trk[0].preset == 7);
+    dial(EN_ALGO,-1); dial(EN_PRESET,7); assert(trk[0].eng_req == 0 && trk[0].preset == 7);
     assert(trk[1].preset == chord_preset && trk[2].preset == lead_preset);
     tap(B_SEQ); frames(4); assert(on_notes_page());
     assert(trk[0].step[ui.cursor].n);
@@ -182,7 +190,7 @@ int main(int argc, char **argv)
     assert(trk[0].step[ui.cursor].note[ui.note_k] == note + 1u);
     tap(B_HOME); tap(B_EDIT); frames(3);
     assert(song.sel == 0 && ui.sound_edit == BB_SOUND_SCREEN);
-    dial(EN_ALGO, -1); assert(is_drum(TSEL));
+    part_dial( -1); assert(is_drum(TSEL));
     tap(B_SEQ); frames(3);
     assert(on_drum_page());
     dial(EN_K1, -64); dial(EN_K2, -64);
@@ -196,7 +204,7 @@ int main(int argc, char **argv)
     tap(B_HOME); frames(3); assert(!ui.sound_edit && song.sel == 2);
     /* Every factory detent resolves to its displayed name. User slots follow the
      * factory bank. The first sixteen favourites retain their 0.3 indices. */
-    tap(B_EDIT); assert(is_drum(TSEL)); dial(EN_ALGO,-1); assert(song.sel==2);
+    tap(B_SCL); assert(is_drum(TSEL)); dial(EN_ALGO,-1); assert(song.sel==2);
     static const char *const expected[] = {
         "SOFT GLASS", "REED BREATH", "TORN WIRE", "PAIR DRIFT", "GROUP HUM", "EDGE FOLD",
         "RUBBER BASS", "TINE KEYS", "RIBBON LEAD", "WIRE PLUCK", "SLOW AIR PAD", "DUET LEAD",
@@ -242,7 +250,7 @@ int main(int argc, char **argv)
     dial(EN_ALGO, 1); assert(song.sel == 0 && trk_level(0) == 112);
     dial(EN_K4, 1); assert(trk_level(0) > 112 && trk_level(1) == 82 && trk_level(2) == 92);
     tap(B_HOME); frames(3); assert(song.sel == 2 && !ui.sound_edit);
-    tap(B_EDIT); dial(EN_ALGO, 1); dial(EN_ALGO, 1);
+    tap(B_EDIT); part_dial( 1); part_dial( 1);
     assert(song.sel == 2 && ui.sound_edit == BB_SOUND_SCREEN);
     TSEL->user = 2; /* fixture user slot 2 is named MY PAD */
     static const uint8_t screens[] = {B_HOME, B_EDIT, B_SCL, B_FX};
@@ -269,6 +277,39 @@ int main(int argc, char **argv)
     dial(EN_SELECT,1); assert(!strcmp(cur_page()->title,"TOOLS"));
     dial(EN_SELECT,-1); assert(cur_page()->graph == GR_USER);
     tap(B_HOME); assert(ui.home && !ui.sound_edit && song.sel == 2);
+    /* Shortest route from PLAYER, then every sound on each backing part.
+     * Preset and engine changes must never redirect another part or reset timing. */
+    assert(!bb_factory_load(0));
+    tap(B_PLAY); frames(8);
+    unsigned mask=beatbox_gates, players=beatbox_modes;
+    part_dial(-2);
+    for(unsigned t=0;t<2;t++){
+        assert(song.sel==t && ui.sound_edit==BB_SOUND_SCREEN);
+        static track_t pre[NTRK]; memcpy(pre,trk,sizeof pre);
+        int level=TSEL->p[P_LEVEL];
+        for(unsigned s=0;s<3;s++){
+            dial(EN_ALGO,1);
+            unsigned e=TSEL->eng_req;
+            assert(e==(pre[t].eng_req+s+1u)%3u && TSEL->preset==0);
+            dial(EN_PRESET,-1); assert(TSEL->preset==15);dial(EN_PRESET,1);
+            for(unsigned i=0;i<16;i++){
+                assert(song.sel==t && TSEL->eng_req==e && TSEL->preset==i);
+                assert(TSEL->p[P_LEVEL]==level && beatbox_gates==mask && beatbox_modes==players && song.playing);
+                dial(EN_PRESET,1);
+            }
+            assert(TSEL->preset==0 && TSEL->eng_req==e);
+            tap(B_EDIT); /* repeat in Tone and Envelope banks */
+        }
+        for(unsigned k=0;k<NTRK;k++){
+            if(k!=t){
+                assert(!memcmp(pre[k].p,trk[k].p,sizeof pre[k].p));
+                assert(pre[k].eng_req==trk[k].eng_req && pre[k].preset==trk[k].preset);
+            }
+            assert(!memcmp(pre[k].step,trk[k].step,sizeof pre[k].step));
+        }
+        part_dial(1);
+    }
+    puts("Bass and chords: all 48, all three edit pages, playback, patterns and part isolation passed.");
     puts("Beatbox panel, 4 performance controls, player settings, effects and framebuffer PASS");
     return 0;
 }
