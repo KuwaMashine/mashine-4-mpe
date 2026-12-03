@@ -692,7 +692,24 @@ static const struct { uint8_t kind, e; const char *name; } BANK[] = {
     {BK_KEYS, 0, "ROSE KEYS"}, {BK_PLUCK, 1, "BAMBOO HIT"}, {BK_PLUCK, 0, "WOOD MALLET"},
     {BK_PAD, 1, "SILK STRING"}, {BK_LEAD, 0, "FLUTE AIR"}, {BK_KEYS, 1, "RELAY CLAV"},
     {BK_STAB, 0, "BRASS SWELL"}, {BK_PLUCK, 1, "ICE CHIMES"}, {BK_FX, 0, "LUNAR GONG"},
-    {BK_PAD, 1, "ORBIT PAD"}
+    {BK_PAD, 1, "ORBIT PAD"},
+    /* Append only: saved favourites address these entries. */
+    {BK_PLUCK, 2, "HANG DING"},
+    {BK_PLUCK, 2, "PAN HALO"},
+    {BK_BASS, 2, "SUB FLOOR"},
+    {BK_BASS, 2, "PULSE BASS"},
+    {BK_KEYS, 2, "WORN EP"},
+    {BK_STAB, 2, "DUB STAB"},
+    {BK_LEAD, 2, "THROAT"},
+    {BK_LEAD, 2, "CINDER"},
+    {BK_PAD, 2, "LOW FOG"},
+    {BK_PAD, 2, "WET TAPE"},
+    {BK_PAD, 2, "STEEL VEIL"},
+    {BK_LEAD, 2, "GLASS BOW"},
+    {BK_LEAD, 2, "HOLLOW PIPE"},
+    {BK_LEAD, 2, "DARK BRASS"},
+    {BK_KEYS, 2, "FELT TINE"},
+    {BK_PAD, 2, "BOWED IRON"}
 #else
     {BK_BASS, ENGI_HYBRID, "ACID"}, {BK_BASS, ENGI_HYBRID, "WOBBLE"}, {BK_BASS, ENGI_HYBRID, "REESE"}, {BK_BASS, ENGI_HYBRID, "FOLD BASS"},
     {BK_BASS, ENGI_HYBRID, "808 SUB"},

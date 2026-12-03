@@ -1,6 +1,6 @@
 # Mashine 4 MPE
 
-## Player’s manual · M-VAVE FM-1 · Private 0.5-lab
+## Player’s manual · M-VAVE FM-1 · Private 0.5.1-lab
 
 Circuit 8 plays drums. Bass, chords and lead each have 48 presets across Attractor, NoteFold and MacroLab. Track 4 takes per-finger LinnStrument input. **SAVE** keeps the whole performance. **PRESETS** changes one sound.
 
@@ -10,9 +10,15 @@ Circuit 8 plays drums. Bass, chords and lead each have 48 presets across Attract
 2. Turn **ALGORITHM left** for **FACTORY SETS**. Turn **SELECT** to **F01 UNDERTOW**. Tap **SEL** to load. The new set opens on PLAYER with the transport stopped.
 3. Press **PLAY/STOP** once. Play a low note on the LinnStrument and let it rise above the bass. Hold it with one finger, bend another, then turn **K4 / X-MOD** until you hear the lead pick up an edge.
 
+### Choose a live instrument without leaving PLAYER
+
+**Mashine** is track 4, your live MPE part. Press HOME to reach PLAYER. Turn **ALGORITHM** to switch between Attractor, NoteFold and MacroLab. Each engine opens at sound 01. Turn **PRESETS** for the 16 sounds in that engine. From 01 one turn left wraps to 16. The display shows the engine, sound number and name. Changes are immediate and replace that part’s unsaved sound and FX. Release held fingers and save edits first. Your backing, tempo and lead level stay put.
+
+Try MacroLab 01 Hang Ding, 02 Pan Halo or 09 Low Fog. Tap EDIT after choosing a sound to shape it. In EDIT and PART, ALGORITHM chooses the track and PRESETS browses the full library, including saved sounds. EDIT keeps the earlier 32-sound order, followed by the 16 MacroLab sounds. PLAYER groups them by engine. The previous 0.5-lab dial missed the MacroLab bank entirely.
+
 ### Four knobs on PLAYER
 
-| K1 · Drums | K2 · Bass | K3 · Chords | K4 · Lead |
+| K1 · Drums | K2 · Bass | K3 · Chords | K4 · Mashine |
 | --- | --- | --- | --- |
 | Right brings the beat in. Left drops it. | Right brings the bass in. Left drops it. | Right brings the chords in. Left drops them. | Turn to change oscillator cross-modulation while playing. |
 
@@ -105,13 +111,13 @@ Enter a second chord on step 11, using **D4, F-sharp4 and A4**. Leave the chords
 
 ### Track 4 · Leave room to play
 
-From HOME tap **EDIT**, select **LEAD**, and choose **ROUND REED** with PRESETS. Tap **SEL** for PART and check that LEAD is underlined. Set **K3 / MODE = NOTES**. Tap HOME. With the transport stopped, bring in K1, then K2, then K3. All three backing tracks will now run while you play the LinnStrument.
+From HOME tap **EDIT**, select **MASHINE**, and choose **ROUND REED** with PRESETS. Tap **SEL** for PART and check that LEAD is underlined. Set **K3 / MODE = NOTES**. Tap HOME. With the transport stopped, bring in K1, then K2, then K3. All three backing tracks will now run while you play the LinnStrument.
 
 Play E and B together. Keep the E still and slide the B. Move the B finger towards the far edge of the pad, then press a little harder. Turn K4 during the sustained note to blend stronger cross-modulation into your lead.
 
 ### Try the same set with an arp
 
-Release the pads. Go to PART, underline LEAD, set **K3 / MODE = ARP** and tap HOME. Hold E, G and B together on the LinnStrument. The lead cycles through your held pitches. Release all three to hear it fall silent with HOLD off. Switch back to NOTES to return to direct playing.
+Release the pads. Go to PART, underline MASHINE, set **K3 / MODE = ARP** and tap HOME. Hold E, G and B together on the LinnStrument. The lead cycles through your held pitches. Release all three to hear it fall silent with HOLD off. Switch back to NOTES to return to direct playing.
 
 ### Keep your work
 
@@ -128,11 +134,11 @@ Tap **SEL** from PLAYER. In PART use **ALGORITHM** to underline a part, then **K
 | Drums | Select DRUMS and hit drum keys on the FM-1. | Add hits on the drum grid. | Hold drum keys on the FM-1. The clock cycles the held lanes. | Starts a generated beat with bar variations. |
 | Bass | Play the selected bass from the FM-1 keys. | Enter or record a low line. | Hold bass notes on the FM-1 with the lane running. | Generates a bass line from the song key. |
 | Chords | Play a chord on the FM-1 with the part selected. | Enter or record your voicings. | Hold a chord on the FM-1 with the lane running. | Generates scale-based triads against the bass progression. |
-| Lead | Play each LinnStrument touch directly. | Enter or record a repeating lead line. | Hold LinnStrument pads. Each arp step follows its source finger. | Generates a scale-based top line. |
+| Mashine | Play each LinnStrument touch directly. | Enter or record a repeating lead line. | Hold LinnStrument pads. Each arp step follows its source finger. | Generates a scale-based top line. |
 
 ### An arp that follows your fingers
 
-Set LEAD to ARP in PART. Tap **ARP** and turn **K1** to **UP**, **K2** to **1/8**, **K3** to one octave and **K4** to a medium gate. Return HOME and hold two notes. **RATE** sets how often notes trigger. **OCT** extends the pattern. **GATE** sets how much of each step sounds. On **ARP 2**, HOLD latches notes and PROB controls the chance of a step playing.
+Set MASHINE to ARP in PART. Tap **ARP** and turn **K1** to **UP**, **K2** to **1/8**, **K3** to one octave and **K4** to a medium gate. Return HOME and hold two notes. **RATE** sets how often notes trigger. **OCT** extends the pattern. **GATE** sets how much of each step sounds. On **ARP 2**, HOLD latches notes and PROB controls the chance of a step playing.
 
 The lead arp can run with the internal clock and the backing stopped. For externally clocked playback, choose the matching USB or TRS sync source and start the external clock and transport. Bass, chord and drum arps need the backing clock running and held input on their own track.
 
@@ -215,7 +221,7 @@ The FM-1 takes lead notes from members 2–16. Each held touch has its own pitch
 | --- | --- |
 | Silence after loading | Press PLAY/STOP. Check internal clock or the incoming USB/TRS clock. On USER EMPTY the backing steps are blank. Use AUTO to hear a generated part immediately. |
 | One backing part is quiet | Turn its PLAYER knob right. In PART check its LEVEL and PLAYER. SEQ needs steps and ARP needs held notes. |
-| Arp only sounds one pitch | Hold two or three pads together. Check LEAD says ARP, the ARP page says UP, RATE is audible and PROB is high. For external sync start the clock source. |
+| Arp only sounds one pitch | Hold two or three pads together. Check MASHINE says ARP, the ARP page says UP, RATE is audible and PROB is high. For external sync start the clock source. |
 | Drum sounds when playing lead | Check ChPerNote on the playing split. Preserve members 2–16 through the MIDI route. The FM-1 keys audition whichever part is selected. Tap HOME for lead. |
 | Notes keep sounding | Release sustain and all pads. On ARP 2 set HOLD off. On LinnStrument press Global Settings, tap Notes Off in column 16 / Actions, then exit Global Settings. |
 | The bass or chords play different notes | Check ROOT, SCALE and the highlighted track's mode. AUTO supplies generated notes and SEQ uses your pattern. |
@@ -229,7 +235,7 @@ The FM-1's USB audio can be recorded in stereo for comparison. To preserve a per
 
 All 16 factory sets use four bars of straight 4/4. Press PLAY for three prepared sequences. Play Lead in NOTES. To change sets, tap HOME, SEL twice, turn ALGORITHM left, choose a row with SELECT, then tap SEL.
 
-| Set | Tempo and key | Feel | Lead |
+| Set | Tempo and key | Feel | Mashine |
 | --- | --- | --- | --- |
 | F01 · Undertow | 76 · D minor | Deep dub | HANG DING |
 | F02 · Basement Air | 84 · F minor | Half-time | THROAT |
@@ -252,26 +258,26 @@ All 16 factory sets use four bars of straight 4/4. Press PLAY for three prepared
 
 # The 48 instrument presets
 
-On SOUND choose Bass, Chords or Lead with ALGORITHM. Turn PRESETS until the name appears.
+On SOUND choose Bass, Chords or Mashine with ALGORITHM. Turn PRESETS until the name appears.
 
-| Attractor | NoteFold | MacroLab |
-| --- | --- | --- |
-| SOFT GLASS | PAIR DRIFT | HANG DING |
-| REED BREATH | GROUP HUM | PAN HALO |
-| TORN WIRE | EDGE FOLD | SUB FLOOR |
-| RUBBER BASS | WIRE PLUCK | PULSE BASS |
-| TINE KEYS | SLOW AIR PAD | WORN EP |
-| RIBBON LEAD | DUET LEAD | DUB STAB |
-| OCTAVE BASS | PICK BASS | THROAT |
-| COPPER BELL | PAPER ORGAN | CINDER |
-| GROWL BASS | TAPE BASS | LOW FOG |
-| ROUND REED | KORA PLUCK | WET TAPE |
-| BOWED WIRE | CHOIR LOOM | STEEL VEIL |
-| ROSE KEYS | BAMBOO HIT | GLASS BOW |
-| WOOD MALLET | SILK STRING | HOLLOW PIPE |
-| FLUTE AIR | RELAY CLAV | DARK BRASS |
-| BRASS SWELL | ICE CHIMES | FELT TINE |
-| LUNAR GONG | ORBIT PAD | BOWED IRON |
+| Sound | Attractor | NoteFold | MacroLab |
+| --- | --- | --- | --- |
+| 01 | SOFT GLASS | PAIR DRIFT | HANG DING |
+| 02 | REED BREATH | GROUP HUM | PAN HALO |
+| 03 | TORN WIRE | EDGE FOLD | SUB FLOOR |
+| 04 | RUBBER BASS | WIRE PLUCK | PULSE BASS |
+| 05 | TINE KEYS | SLOW AIR PAD | WORN EP |
+| 06 | RIBBON LEAD | DUET LEAD | DUB STAB |
+| 07 | OCTAVE BASS | PICK BASS | THROAT |
+| 08 | COPPER BELL | PAPER ORGAN | CINDER |
+| 09 | GROWL BASS | TAPE BASS | LOW FOG |
+| 10 | ROUND REED | KORA PLUCK | WET TAPE |
+| 11 | BOWED WIRE | CHOIR LOOM | STEEL VEIL |
+| 12 | ROSE KEYS | BAMBOO HIT | GLASS BOW |
+| 13 | WOOD MALLET | SILK STRING | HOLLOW PIPE |
+| 14 | FLUTE AIR | RELAY CLAV | DARK BRASS |
+| 15 | BRASS SWELL | ICE CHIMES | FELT TINE |
+| 16 | LUNAR GONG | ORBIT PAD | BOWED IRON |
 
 ### Circuit 8 percussion
 
@@ -283,7 +289,7 @@ Open the offline HTML in Chrome or Edge and enable audio. Press PLAY to hear the
 
 The browser has its own 16 user slots. It starts on Undertow when reopened. Browser storage can be cleared, so export important work as a native .bin set. Open .bin to recall the music. MacroLab projects need 0.5-lab. The earlier firmware cannot play those files.
 
-**USB set transfer** requires exactly one connected FM-1 identified as Mashine 4 MPE 0.5-lab and browser permission for MIDI system messages. Stop both players, release notes and keep hands off both panels during transfer. **Read** replaces the browser performance. **Send** checks the version, saves one previous FM-1 working set locally, replaces the device performance and verifies it. Download the pre-send backup before sending again. Save on the unit to keep a numbered copy. A failed readback leaves the status uncertain. Check the instrument before saving.
+**USB set transfer** requires exactly one connected FM-1 identified as Mashine 4 MPE 0.5.1-lab and browser permission for MIDI system messages. Stop both players, release notes and keep hands off both panels during transfer. **Read** replaces the browser performance. **Send** checks the version, saves one previous FM-1 working set locally, replaces the device performance and verifies it. Download the pre-send backup before sending again. Save on the unit to keep a numbered copy. A failed readback leaves the status uncertain. Check the instrument before saving.
 
 ### Listening and feedback
 

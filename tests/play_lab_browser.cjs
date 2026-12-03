@@ -20,6 +20,15 @@ const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core'), assert
  }
  const press=async t=>p.locator('#buttons').getByText(t,{exact:true}).click({delay:70})
  await press('PLAY');await sound();await inspect();await press('PLAY')
+ // Both the original engine order and the editor selection must agree.
+ await p.locator('[aria-label="ALGORITHM left"]').click()
+ await p.waitForFunction(()=>state.fields[3]===16 && $('engine').value==='1')
+ await p.locator('[aria-label="PRESETS left"]').click()
+ await p.waitForFunction(()=>state.fields[3]===31 && $('sound').value==='31')
+ await p.selectOption('#engine','2')
+ await p.waitForFunction(()=>state.fields[3]===32 && $('sound').options.length===16)
+ await p.selectOption('#sound','40')
+ await p.waitForFunction(()=>state.fields[3]===40 && state.fields[6]===0)
  await p.click('#init');await inspect()
  await p.selectOption('#sound','32')
  await p.waitForTimeout(180)

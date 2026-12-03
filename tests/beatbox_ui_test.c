@@ -92,6 +92,7 @@ int main(int argc, char **argv)
     dial(EN_K1, 1);
     frames(36);
     ppm("beatbox-player");
+    tap(B_EDIT);
     dial(EN_ALGO, 1);
     assert(ui.sound_edit == BB_SOUND_SCREEN && is_drum(TSEL));
     frames(18);
@@ -129,15 +130,33 @@ int main(int argc, char **argv)
     assert(TDRUM->p[P_CHOR] > chorus && song.g[G_DRREV] > shimmer);
     tap(B_HOME); tap(B_PLAY); frames(3);
     assert(!song.playing && !ui.sound_edit && song.sel == 2);
-    /* PRESETS on the live lead moves from the second Attractor patch to NoteFold. */
+    /* PRESETS stays in the live engine. ALGORITHM jumps banks. */
     assert(TSEL->eng_req == 0 && TSEL->preset == 1);
-    dial(EN_PRESET, 1); dial(EN_PRESET, 1);
+    tap(B_PLAY); frames(4);
+    unsigned gates=beatbox_gates, modes=beatbox_modes;
+    int lvl=TSEL->p[P_LEVEL];
+    dial(EN_PRESET, -1);
+    for(unsigned e=0;e<3;e++){
+        for(unsigned j=0;j<16;j++){
+            assert(song.sel==2 && TSEL->eng_req==e && TSEL->preset==j);
+            assert(song.playing && beatbox_gates==gates && beatbox_modes==modes && TSEL->p[P_LEVEL]==lvl);
+            dial(EN_PRESET,1);
+        }
+        assert(TSEL->preset==0 && TSEL->eng_req==e);
+        dial(EN_PRESET,-1); assert(TSEL->preset==15);
+        dial(EN_ALGO,1);
+    }
+    assert(TSEL->eng_req==0 && TSEL->preset==0);
+    dial(EN_ALGO,-1); assert(TSEL->eng_req==2 && TSEL->preset==0);
+    dial(EN_ALGO,-1);
+    tap(B_PLAY); frames(4);
+    puts("PLAYER all 48 reachable by engine, reverse wrap, level and playing gates preserved.");
     assert(TSEL->eng_req == 1 && TSEL->preset == 0 && TSEL->engine == 1);
     old = TSEL->p[P_E7]; dial(EN_K4, 5);
     assert(TSEL->p[P_E7] > old && !ui.sound_edit && song.sel == 2);
     /* Returning to PLAYER changes the destination of NEW notes. A finger still down
      * retains its original voice on bass until its own note-off. */
-    tap(B_EDIT); frames(18);       /* last edit target was drums */
+    tap(B_EDIT); frames(18); assert(song.sel==2); dial(EN_ALGO,1); /* newly chosen live sound owns EDIT */
     dial(EN_ALGO, 1); assert(song.sel == 0);
     fm1_in.notes |= 1u << 9; frames(4);
     assert(kb_kind[9] == KS_NOTE && kb_trk[9] == 0);
@@ -177,17 +196,27 @@ int main(int argc, char **argv)
     tap(B_HOME); frames(3); assert(!ui.sound_edit && song.sel == 2);
     /* Every factory detent resolves to its displayed name. User slots follow the
      * factory bank. The first sixteen favourites retain their 0.3 indices. */
+    tap(B_EDIT); assert(is_drum(TSEL)); dial(EN_ALGO,-1); assert(song.sel==2);
     static const char *const expected[] = {
         "SOFT GLASS", "REED BREATH", "TORN WIRE", "PAIR DRIFT", "GROUP HUM", "EDGE FOLD",
         "RUBBER BASS", "TINE KEYS", "RIBBON LEAD", "WIRE PLUCK", "SLOW AIR PAD", "DUET LEAD",
         "OCTAVE BASS", "PICK BASS", "PAPER ORGAN", "COPPER BELL",
         "GROWL BASS", "TAPE BASS", "ROUND REED", "KORA PLUCK", "BOWED WIRE", "CHOIR LOOM",
         "ROSE KEYS", "BAMBOO HIT", "WOOD MALLET", "SILK STRING", "FLUTE AIR", "RELAY CLAV",
-        "BRASS SWELL", "ICE CHIMES", "LUNAR GONG", "ORBIT PAD"
+        "BRASS SWELL", "ICE CHIMES", "LUNAR GONG", "ORBIT PAD",
+        "HANG DING","PAN HALO","SUB FLOOR","PULSE BASS","WORN EP","DUB STAB","THROAT","CINDER",
+        "LOW FOG","WET TAPE","STEEL VEIL","GLASS BOW","HOLLOW PIPE","DARK BRASS","FELT TINE","BOWED IRON"
     };
     uint32_t total, start = base_pos(&total);
     assert(NBANK == NELEM(expected) && total >= NBANK && start == 3);
-    assert(ENGINES[0]->npresets == 16 && ENGINES[1]->npresets == 16);
+    uint32_t size=0;
+    for(unsigned e=0;e<NENGINES;e++) size+=ENGINES[e]->npresets;
+    assert(NBANK==size);
+    for(unsigned i=0;i<NBANK;i++) {
+        assert(bank_pi[i]!=255);
+        for(unsigned j=0;j<i;j++)
+            assert(BANK[i].e!=BANK[j].e || bank_pi[i]!=bank_pi[j]);
+    }
     for (unsigned step = 0; step < start; ++step)
         dial(EN_PRESET, -1);
     for (unsigned index = 0; index < NBANK; ++index) {
@@ -205,6 +234,7 @@ int main(int argc, char **argv)
         if (index + 1 < NBANK)
             dial(EN_PRESET, 1);
     }
+    dial(EN_ALGO,1); tap(B_HOME);
     /* The DRUMS fader controls the global kit level, leaving melodic song levels intact. */
     tap(B_SCL); frames(3); assert(ui.sound_edit == BB_SETUP_SCREEN);
     assert(is_drum(TSEL) && trk_level(TRK_DRUM) == 60);

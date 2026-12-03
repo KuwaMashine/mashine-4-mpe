@@ -1,6 +1,6 @@
-# Mashine 4 MPE · Private 0.5-lab
+# Mashine 4 MPE · Private 0.5.1-lab
 
-[Read the 0.5 manual](BEATBOX.md). Start in F01 Undertow. Public links further down this page still refer to version 0.4.3. Do not use the public installer for this experiment.
+[Read the 0.5.1 manual](BEATBOX.md). Start in F01 Undertow. Public links further down this page still refer to version 0.4.3. Do not use the public installer for this experiment.
 
 ## Design decision
 
@@ -17,7 +17,7 @@ After generating the firmware tables, install Python Markdown and use Zig 0.14.1
 
 ## Listening test still open
 
-Software tests cover routing and gesture response. Two six-second four-track NoteFold takes on the FM-1 logged no new late renders or clipping. A solo take across USB stream startup logged one late render, 16 USB overruns and 9 missed packets. Large sample-to-sample jumps also occur with the drum part isolated in software. These findings cannot establish what caused popping at the analog output. Test sustained per-finger bends, Y movement and pressure with the same groove and with K1 off before release. No new measurement of end-to-end latency is available.
+Software tests cover routing and gesture response. On 0.5-lab, two six-second four-track NoteFold takes on the FM-1 logged no new late renders or clipping. A solo take across USB stream startup logged one late render, 16 USB overruns and 9 missed packets. Large sample-to-sample jumps also occur with the drum part isolated in software. These findings cannot establish what caused popping at the analog output. Test sustained per-finger bends, Y movement and pressure with the same groove and with K1 off before release. No new measurement of end-to-end latency is available.
 
 ## Public 0.4.3 reference
 

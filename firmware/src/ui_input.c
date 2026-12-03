@@ -1287,7 +1287,13 @@ UI_SMALL static void ui_input(void)
          * being edited. Every detent counts */
         uint32_t total, cur = preset_pos(&total);
 #if BEATBOX
-        if (is_drum(TSEL) && ui.home) {
+        if (ui.home && !ui.sound_edit) {
+            int count=(int)ENGINES[TSEL->eng_req]->npresets;
+            int pos=TSEL->user || TSEL->preset>=count ? (s>0 ? -1 : 0) : TSEL->preset;
+            apply_preset((unsigned)((pos+s%count+2*count)%count));
+            ui.edit_target=BB_LEAD; ui.edit_target_valid=1;
+            ui.force=1;
+        } else if (is_drum(TSEL) && ui.home) {
             drum_lane = (uint8_t)clamp((int32_t)drum_lane + s, 0, 7);
             audition_lane(drum_lane);
         } else
@@ -1321,7 +1327,7 @@ UI_SMALL static void ui_input(void)
     if (ui.home && !rec_wait && !ft_on && (s=panel_enc(EN_SELECT))) {
         if (!ui.sound_edit) {
             trk[BB_LEAD].p[P_LEVEL]=(int16_t)clamp(trk[BB_LEAD].p[P_LEVEL]+s,0,127);
-            char v[12]; fmt_int(v,trk[BB_LEAD].p[P_LEVEL]); ui_say("LEAD LEVEL ",v);
+            char v[12]; fmt_int(v,trk[BB_LEAD].p[P_LEVEL]); ui_say("MASHINE LEVEL ",v);
         } else if (ui.sound_edit==BB_SOUND_SCREEN && !is_drum(TSEL)) {
             bb_sound_bank=(uint8_t)clamp(bb_sound_bank+s,0,2); ui.force=1;
         } else if (ui.sound_edit==BB_SETUP_SCREEN) {

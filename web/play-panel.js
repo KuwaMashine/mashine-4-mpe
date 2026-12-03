@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-const $=id=>document.getElementById(id), names=['Bass','Chords','Lead','Drums'],modes=['Notes','Seq','Arp','Auto'],
+const $=id=>document.getElementById(id), names=['Bass','Chords','Mashine','Drums'],modes=['Notes','Seq','Arp','Auto'],
       notes='C C♯ D E♭ E F F♯ G A♭ A B♭ B'.split(' '), tone=n=>notes[n%12]+(Math.floor(n/12)-1),
       engine=['Attractor','NoteFold','MacroLab'], screens=['Player','Sound','Part','FX','Sets'],
       ctx=document.querySelector('canvas').getContext('2d'), frame=ctx.createImageData(240,240)
@@ -53,7 +53,16 @@ option('root',notes);option('method',modes);option('pitch',Array.from({length:12
 option('drum',['Kick','Snare','Clap','Closed hat','Open hat','Low tom','Rim','Cowbell'])
 option('shape',['Single','Minor triad','Major triad','Tie','Rest'])
 for(let i=0;preview.scaleName(i);i++)$('scale').add(new Option(stringAt(preview,preview.scaleName(i)),i))
-option('sound',Array.from({length:48},(_,i)=>engine[i>>4]+' / '+stringAt(preview,preview.presetName(i))))
+option('engine',engine)
+function sounds(group){
+  if($('sound').dataset.group==group)return
+  $('sound').replaceChildren()
+  $('sound').dataset.group=group
+  for(let k=0;k<16;k++){
+    let id=group*16+k
+    $('sound').add(new Option(('0'+(k+1)).slice(-2)+'  '+stringAt(preview,preview.presetName(id)),id))
+  }
+}
 option('factory',bank.map(s=>'F'+('0'+s.slot).slice(-2)+'  '+s.name+'  ·  '+s.style))
 $('factory').add(new Option('Choose factory set…',-1))
 $('factory').onchange=ev=>{if(+ev.target.value>=0&&confirm('Replace the working set? Export any edits first.')){stop();send('factory',+ev.target.value)} else update(state)}
@@ -159,7 +168,7 @@ for(let k of [3,0,1,2]){
   }
 }
 function changed(id,run){$(id).onchange=()=>run(+$(id).value)}
-changed('sound',v=>send('patch',part,v));changed('method',v=>send('method',part,v))
+changed('engine',v=>send('patch',part,v*16)); changed('sound',v=>send('patch',part,v));changed('method',v=>send('method',part,v))
 ;['root','scale','tempo'].forEach((id,i)=>changed(id,v=>send('param',i,v)))
 $('hold').onclick=()=>send('param',3,1-state.fields[8])
 $('enable').onclick=()=>send('gate',part,+!state.fields[2])
@@ -181,7 +190,7 @@ function keypress(e,down){
 }
 document.onkeydown=e=>keypress(e,true);document.onkeyup=e=>keypress(e,false)
 const guidance=[
-  'Play the selected part on the pads. MPE fingers play Lead regardless of edit focus.',
+  'Play the selected part on the pads. MPE fingers play Mashine regardless of edit focus.',
   'Turn this part on and press PLAY. Use the step editor to fill an empty pattern.',
   'Hold notes, or enable Latch. For backing parts, turn the part on and press PLAY. Drum Arp repeats held pads.',
   'Turn the part on and press PLAY. Auto generates a beat or a pitched part following the global key and scale.'
@@ -201,9 +210,9 @@ function update(s){
  panelButtons[10].classList.toggle('lit',!!running)
  $('current').textContent=[s.name||'Working set',notes[s.root]+' '+$('scale').options[scale]?.text,bpm+' BPM',screens[page]||'Menu'].join('   /   ')
  value('factory',factory>=0&&bank[factory]?.name===s.name?factory:-1)
- dialLabels[-1]('Volume');dialLabels[2](p===3?'Voice':'Sound','Browse voices on Sound or Player')
- dialLabels[1](page===4?'Bank':'Part',page===4?'Left for Factory. Right for User.':'Choose drums, bass, chords or lead')
- dialLabels[0](quick?'Confirm':['Lead mix',p===3?'Voice':'Bank','Mode','Space','Choose'][page]||'Page','Shift + turn for SAVE. G + turn for tempo.')
+ dialLabels[-1]('Volume');dialLabels[2](p===3?'Voice':'Sound',page===0?'16 sounds in this engine':'Browse all sounds, or select a drum voice')
+ dialLabels[1](page===4?'Bank':page===0?'Engine':'Part',page===0?'Track 4 engine. Starts at sound 01.':page===4?'Left for Factory. Right for User.':'Choose drums, bass, chords or lead')
+ dialLabels[0](quick?'Confirm':['MPE mix',p===3?'Voice':'Bank','Mode','Space','Choose'][page]||'Page','Shift + turn for SAVE. G + turn for tempo.')
  const k=[['Drums','Bass','Chords','X-MOD'],s.knobs,['Key','Scale','Player','Level'],['Drive','Chorus','Echo','Shimmer'],['—','—','—','—']][page]
  for(let i=0;i<4;i++)dialLabels[i+3](k?.[i]||'See LCD',page===0&&i<3?'Right on. Left off.':null)
  for(let i=0;i<4;i++){
@@ -211,8 +220,8 @@ function update(s){
    partButtons[i].classList.toggle('on',i===p)
  }
  if(p!==old){$('pitch').value=[36,60,67,36][p]+s.root;$('bar').value=0}
- value('root',s.root);value('scale',scale);value('tempo',bpm);value('method',method);value('sound',sound)
- $('sound').hidden=p===3;$('hold').hidden=p===3||method!==2;$('hold').classList.toggle('on',!!held)
+ value('root',s.root);value('scale',scale);value('tempo',bpm);value('method',method);value('engine',sound>>4);sounds(sound>>4);value('sound',sound)
+ $('engine').hidden=$('sound').hidden=p===3;$('hold').hidden=p===3||method!==2;$('hold').classList.toggle('on',!!held)
  $('enable').hidden=p===2||method===0;$('enable').textContent=enabled?'Turn part off':'Turn part on'
  $('modehelp').textContent=guidance[method]
  $('drum').hidden=p!==3;$('shape').hidden=$('pitch').hidden=p===3
@@ -230,8 +239,8 @@ function update(s){
 $('bar').onchange=$('drum').onchange=()=>update(state)
 document.querySelector('a[href="#guide"]').onclick=()=>$('guide').open=true
 $('instructions').innerHTML='<p>Drag a dial up or down, use its + and − buttons, or hover and scroll. Hold Shift for SAVE or G for GLO while turning SELECT. To play a chromatic octave type A W S E D F T V Y H U J K. Escape stops everything. Click MIDI input and choose your controller for per-note expression.</p>'+
- '<p><b>Build from INIT.</b> Stop and choose Clean INIT. Choose your key, scale and tempo. Pick Drums and toggle kick on steps 1 and 9, snare on 5 and 13. Choose Bass and write a low root on 1, then ties to sustain. Choose Chords, select a minor or major triad and click step 1. Choose a Lead sound and leave its player on Notes. Press HOME and PLAY. The three backing dials switch parts. K4 adds lead X-MOD.</p>'+
- '<p><b>On the FM-1</b> tap SEL for Part. Turn ALGORITHM to choose the part. K1 and K2 set global key and scale. K3 selects Notes, Seq, Arp or Auto. K4 mixes the part. Tap EDIT and turn SELECT for voice, tone and envelope controls. On Player, SELECT mixes the lead. On FX, SELECT changes both space sends. For tempo hold GLO and turn SELECT. MASTER is listening level.</p>'+
+ '<p><b>Build from INIT.</b> Stop and choose Clean INIT. Choose your key, scale and tempo. Pick Drums and toggle kick on steps 1 and 9, snare on 5 and 13. Choose Bass and write a low root on 1, then ties to sustain. Choose Chords, select a minor or major triad and click step 1. Choose a Mashine sound and leave its player on Notes. Press HOME and PLAY. The three backing dials switch parts. K4 adds lead X-MOD.</p>'+
+ '<p><b>On the FM-1</b> tap SEL for Part. Turn ALGORITHM to choose the part. K1 and K2 set global key and scale. K3 selects Notes, Seq, Arp or Auto. K4 mixes the part. Tap EDIT and turn SELECT for voice, tone and envelope controls. On Player, ALGORITHM changes the Mashine engine. PRESETS turns through its 16 sounds. SELECT mixes Mashine. On FX, SELECT changes both space sends. For tempo hold GLO and turn SELECT. MASTER is listening level.</p>'+
  '<p><b>Save or start over.</b> Stop first. Hold SAVE and turn SELECT right. Check the user slot shown. Pause a half second and turn right to save. Release to cancel. For INIT, turn left first, pause, then right. From a factory or resumed set, quick save looks for a free slot. Tap SAVE to choose a specific slot. On Sets, ALGORITHM left is Factory and right is User. SELECT highlights a row. SEL loads it.</p>'+
  '<p>These controls play this tab. Browser user slots live in local browser storage. Export a .bin copy to keep. MacroLab sets require 0.5-lab. USB set transfer is manual. The page cannot install firmware.</p>'+
  buttonNames.map((b,i)=>'<p><b>'+b+'</b> &nbsp;'+help[i]+'</p>').join('')

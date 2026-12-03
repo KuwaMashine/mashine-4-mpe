@@ -6,7 +6,7 @@
 #define assert(c) do { if (!(c)) __builtin_trap(); } while (0)
 #define FELUCCA_ARRANGER 1
 #define FELUCCA_FLASH 1
-#define FELUCCA_VERSION "Mashine 4 MPE 0.5-lab"
+#define FELUCCA_VERSION "Mashine 4 MPE 0.5.1-lab"
 #define MASHINE_PANEL 1
 static uint8_t nor[0x100000] __attribute__((aligned(4096)));
 #define SMP_USER_XIP(k) ((const uint8_t *)nor + SMP_USER_OFF((uint32_t)(k)))
@@ -64,7 +64,9 @@ API("method") void method(unsigned lane,int value) {
 }
 API("patch") void patch(unsigned lane,unsigned id) {
     if (lane>=NPART || id>=16*NENGINES) return;
-    part(lane); beatbox_open_edit(BB_SOUND_SCREEN);
+    if (ui.home && !ui.sound_edit && lane==BB_LEAD) {
+        ui.edit_target=BB_LEAD; ui.edit_target_valid=1;
+    } else { part(lane); beatbox_open_edit(BB_SOUND_SCREEN); }
     if (TSEL->eng_req!=id/16) set_engine(id/16);
     apply_preset(id%16); ui.force=1;
 }

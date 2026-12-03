@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* Included by ui_draw.c for the four-track Beatbox. All drawing uses the shared strip canvas. */
-static const char *const BB_ROLE[4] = {"BASS", "CHORDS", "LEAD", "DRUMS"};
+static const char *const BB_ROLE[4] = {"BASS", "CHORDS", "MASHINE", "DRUMS"};
 static const char *const BB_PLAYER[4] = {"NOTES", "SEQ", "ARP", "AUTO"};
 enum { BB_HOME_SCREEN, BB_SOUND_SCREEN, BB_SETUP_SCREEN, BB_FX_SCREEN, BB_SETS_SCREEN };
 static uint8_t bb_sound_bank;
@@ -70,8 +70,15 @@ UI_SMALL static void beatbox_open_edit(uint32_t page)
 
 UI_SMALL static void beatbox_track_turn(int32_t delta)
 {
-    if (ui.home && !ui.sound_edit)
-        beatbox_open_edit(BB_SOUND_SCREEN);
+    if (ui.home && !ui.sound_edit) {
+        int next = ((int)TSEL->eng_req + delta % (int)NENGINES + (int)NENGINES) % (int)NENGINES;
+        if (next != TSEL->eng_req) {
+            set_engine((unsigned)next);
+            ui.edit_target = BB_LEAD; ui.edit_target_valid = 1;
+            ui.force = 1;
+        }
+        return;
+    }
     int32_t visual = (int32_t)((song.sel + 1u) % NTRK);
     visual = (visual + delta % NTRK + NTRK) % NTRK;
     bb_sound_bank = 0;
@@ -252,6 +259,11 @@ UI_SMALL static void beatbox_draw(void)
         label_cache = sig;
         cv_begin(240, 24, C_BLACK);
         cv_text(4, 5, &FONT_S, sound, C_WHITE);
+        if (!drum && !TSEL->user && TSEL->preset < engine->npresets) {
+            unsigned pos=TSEL->preset+1u;
+            char index[] = {(char)('0'+pos/10u),(char)('0'+pos%10u),'/','1','6',0};
+            cv_text(78, 5, &FONT_S, index, colour);
+        }
         cv_text(236 - text_w(&FONT_S, patch), 5, &FONT_S, patch, TE_G4);
         cv_blit(0, 51);
         cv_begin(132, 54, C_BLACK);
@@ -262,7 +274,8 @@ UI_SMALL static void beatbox_draw(void)
             key_name[k++] = ' ';
             str_cpy(key_name + k, N_SCALE[scale], sizeof key_name - k);
             cv_text(3, 0, text_w(&FONT_L,key_name) <= 129 ? &FONT_L : &FONT_S, key_name, colour);
-            cv_text(4, 35, &FONT_S, "4  LIVE MPE", TE_G4);
+            cv_text(4, 26, &FONT_S, "ALGO ENGINE", C_WHITE);
+            cv_text(4, 40, &FONT_S, "PRESETS SOUND", TE_G4);
         } else {
             cv_text(3, 0, &FONT_L, BB_PLAYER[mode], colour);
             k = (uint32_t)cv_text(4, 35, &FONT_S, N_NOTE[root], C_WHITE);
@@ -364,7 +377,7 @@ UI_SMALL static void beatbox_draw(void)
         cv_text(82, 1, &FONT_S, ui.sound_edit == BB_SETUP_SCREEN ? "SEL > SETS" :
                 ui.sound_edit == BB_SOUND_SCREEN && !drum ?
                   (bb_sound_bank == 0 ? "EDIT > TONE" : bb_sound_bank == 1 ? "EDIT > ENV" : "EDIT > VOICE") :
-                ui.sound_edit ? "HOME > PLAYER" : "SEL MODE / EDIT", TE_G4);
+                ui.sound_edit ? "HOME > PLAYER" : "4 MPE  SEL > PART", TE_G4);
         for (k = 0; k < 16u; k++) {
             int32_t x = 3 + (int32_t)k * 15;
             uint16_t ink = ((matrix >> k) & 1u) ? ((hits >> k) & 1u) ? colour : TE_G2 : TE_G1;
