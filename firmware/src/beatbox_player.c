@@ -36,6 +36,7 @@ static void beatbox_set_mode(track_t *t, int value)
     if (mode == beatbox_mode(t)) return;
     fm1_irq_off();
     beatbox_modes = (uint8_t)((beatbox_modes & ~(3u << shift)) | (mode << shift));
+    t->p[P_AHOLD] = 0; /* an arp latch must not become keyboard hold */
     t->p[P_AMODE] = mode == BB_ARP && !is_drum(t) ? 1 : 0;
     if (ti == 2u) { /* the live lane has no backing switch on the Player screen */
         if (mode == BB_NOTES) beatbox_gates &= (uint8_t)~(1u << ti);

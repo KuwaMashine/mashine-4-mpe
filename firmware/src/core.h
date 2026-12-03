@@ -53,7 +53,7 @@ static inline int voice_poly(int m) { return m == V_POLY || m >= V_PUNI2; }   /*
 #define ENGI_JUNO 21u            /* Clipper 0.8: the Juno poly and its chorus (eng_juno.c, fx.c juno_chorus) */
 #define ENGI_VECTOR 22u          /*   vector synthesis: four waves, a joystick (eng_vector.c, after the Prophet VS) */
 #elif BEATBOX
-#define NENGINES 2               /* Attractor and NoteFold, each with a real lead X-Mod control */
+#define NENGINES 3               /* Stable project IDs: Attractor, NoteFold, MacroLab FM */
 #else
 #define NENGINES (13 + FELUCCA_SLICE)
 #endif

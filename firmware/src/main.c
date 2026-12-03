@@ -185,6 +185,7 @@ UI_SMALL static void felucca_init(void)
     song.master_q12 = 2048;
 #if BEATBOX
     beatbox_player_defaults();
+    bb_factory_load(0);
 #endif
     autosave_resume();                        /* the project as it was left (project.c) */
     song.g[G_SYNC] = (int16_t)lights_sync;    /* a setting of the FM-1 (panel.c) */

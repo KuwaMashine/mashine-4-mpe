@@ -20,6 +20,14 @@ static uint32_t cpu1_ticks(void) { return 0; }
 #include "voice.c"
 #include "slicer.c"
 #include "fx.c"
+#ifdef MASHINE_PANEL
+static void fm1_delay_ms(uint32_t ms) { (void)ms; }
+#include "usb.c"
+#include "midi_uart.c"
+#include "arranger.c"
+#include "seq.c"
+#include "../../web/panel-host.h"
+#else
 #define MQ 1024u
 static uint32_t midi_in_q[MQ], mi_r, mi_w;
 static uint8_t midi_in_lost;
@@ -28,6 +36,7 @@ static void midi_out_event(uint32_t pkt) { (void)pkt; }
 #define PROJ_HOST 1
 static uint32_t trk_def_engine(uint32_t k) { return k == 1; }
 #include "project.c"
+#endif
 
 #define API(name) __attribute__((export_name(name)))
 static project_t incoming;
@@ -92,11 +101,11 @@ API("leadValue") int web_lead_value(unsigned index) {
     return beatbox_mode(t);
 }
 API("presetName") const char *web_preset_name(unsigned id) {
-    if (id>=32) return "";
+    if (id>=16*NENGINES) return "";
     return ENGINES[id/16]->presets[id%16].name;
 }
 API("preset") void web_preset(unsigned id) {
-    if (id>=32) return;
+    if (id>=16*NENGINES) return;
     track_t *t=&trk[BB_LEAD];
     const engine_t *engine=ENGINES[id/16];
     const preset_t *patch=&engine->presets[id%16];

@@ -22,7 +22,7 @@
 #define ED_HDR2 0x4C
 #if BEATBOX
 enum { ED_FACTORY_LIST = 97, ED_FACTORY_LOAD, ED_USER_LIST, ED_USER_LOAD, ED_USER_SAVE,
-       ED_USER_NEW, ED_USER_READ, ED_USER_CLEAR };
+       ED_USER_NEW, ED_USER_READ, ED_USER_CLEAR, ED_AUDIO_STATS };
 #endif
 enum { ED_INFO = 1, ED_GET, ED_SET, ED_DUMP, ED_DESC, ED_STEP_GET, ED_STEP_SET, ED_PRESET, ED_PROJECT, ED_NAMES,
        ED_SMP_BEGIN, ED_SMP_WRITE, ED_SMP_END, ED_SMP_ERASE, ED_SMP_INFO,
@@ -785,6 +785,21 @@ UI_SMALL static void ed_handle(const uint8_t *f, uint32_t n)   /* f: the bytes b
 #endif
     switch (cmd) {
 #if BEATBOX
+    case ED_AUDIO_STATS: {
+        /* Read-only playtest counters. One little-endian 7-bit quintet
+         * per field. Never clear a counter while the ISR updates it. */
+        uint32_t values[] = {diag_late, diag_peak, song.cpu_q8, voice_kills, shed_count, vs_jobs,
+#if FELUCCA_UAC
+                             uac.underruns, uac.overruns, uac.missed,
+#else
+                             0, 0, 0,
+#endif
+                             !!song.playing, beatbox_gates, !!cpu1_on()};
+        for (i=0; i<NELEM(values); i++)
+            for (unsigned j=0; j<5; j++)
+                ed_b((values[i]>>(7u*j))&127u);
+        break;
+    }
     case ED_FACTORY_LIST:
     case ED_USER_LIST: {                                  /* [start, count]; (index [, state], name, 0) rows */
         uint32_t start = na ? a[0] : 0, count = na > 1u ? a[1] : BB_FACTORY_COUNT;

@@ -1,13 +1,13 @@
 # Mashine 4 MPE
 
-## Player's manual for the M-VAVE FM-1 · Version 0.4.3
+## Player’s manual · M-VAVE FM-1 · Private 0.5-lab
 
-Circuit 8 plays drums, Attractor or NoteFold plays bass and chords, and track 4 takes the LinnStrument. Tap **SAVE** on PLAYER to keep all four parts as a **set** (page 2). An **instrument preset** changes one part’s sound.
+Circuit 8 plays drums. Bass, chords and lead each have 48 presets across Attractor, NoteFold and MacroLab. Track 4 takes per-finger LinnStrument input. **SAVE** keeps the whole performance. **PRESETS** changes one sound.
 
 ### Play a set
 
-1. Tap **HOME**. Tap the small **SEL** button twice, first for **SETUP**, then for **SETS**. The large rotary control marked **SELECT** is a separate control.
-2. Turn **ALGORITHM left** for **FACTORY SETS**. Turn **SELECT** to **F03 SOUNDING LINE**. Tap **SEL** to load. The new set opens on PLAYER with the transport stopped.
+1. Tap **HOME**. Tap the small **SEL** button twice, first for **PART**, then for **SETS**. The large rotary control marked **SELECT** is a separate control.
+2. Turn **ALGORITHM left** for **FACTORY SETS**. Turn **SELECT** to **F01 UNDERTOW**. Tap **SEL** to load. The new set opens on PLAYER with the transport stopped.
 3. Press **PLAY/STOP** once. Play a low note on the LinnStrument and let it rise above the bass. Hold it with one finger, bend another, then turn **K4 / X-MOD** until you hear the lead pick up an edge.
 
 ### Four knobs on PLAYER
@@ -16,20 +16,20 @@ Circuit 8 plays drums, Attractor or NoteFold plays bass and chords, and track 4 
 | --- | --- | --- | --- |
 | Right brings the beat in. Left drops it. | Right brings the bass in. Left drops it. | Right brings the chords in. Left drops them. | Turn to change oscillator cross-modulation while playing. |
 
-With transport stopped, turning one backing knob right starts that part alone. Add the others one at a time. PLAY/STOP controls the whole backing. Turn **SELECT** on PLAYER to change tempo. The top of the screen shows the four player modes, the selected part, transport and BPM. The animation responds to the sound and its oscillator settings.
+With transport stopped, turning one backing knob right starts that part alone. Add the others one at a time. PLAY/STOP controls the whole backing. Turn **SELECT** on PLAYER to mix the lead. The top of the screen shows the four player modes, the selected part, transport and BPM. The animation responds to the sound and its oscillator settings.
 
-### Find your way around
+### What the big SELECT dial does
 
-| Pages | At the instrument |
+| Screen or held button | Turn SELECT |
 | --- | --- |
-| 2 | Factory sets, writable user slots, saving and recalling |
-| 3–4 | Build drums, bass, chords and a lead starting from EMPTY |
-| 5–6 | Playback modes, arpeggios, step editing and live recording |
-| 7–8 | Instrument controls, FX, LinnStrument expression and troubleshooting |
-| 9–10 | All 16 factory sets and 32 instrument presets |
-
-![Startup · Mashine 4 MPE](docs/beatbox-panel/mashine-4-mpe-startup.png)
-![PLAYER · performance controls](docs/beatbox-panel/beatbox-player.png)
+| PLAYER | Lead level. MASTER changes listening volume. |
+| PART | Change the highlighted part’s player. K3 also selects it. |
+| SOUND | Move between Voice, Tone and Env. On drums choose and audition a voice. |
+| FX | Change echo and shimmer together. |
+| SETS | Highlight a set. Tap the small SEL button to load. |
+| GLO held | Tempo. You can also tap GLO and use K1 on its first page. |
+| SAVE held | Choose a quick action, pause, then confirm it. |
+| Deeper pages | Usually page navigation. Follow the legend for takes, file commands and previews. |
 
 ---
 
@@ -43,6 +43,16 @@ With transport stopped, turning one backing knob right starts that part alone. A
 2. Tap **SAVE** in the list. An empty slot takes one tap. An occupied slot shows **SAVE again to replace**. Check its number and tap **SAVE** once more, or use **HOME** to leave. Turning **SELECT** also cancels the pending replacement.
 3. To recall a saved set, highlight its U number and tap **SEL**. It opens on PLAYER with transport stopped. Press **PLAY/STOP** to hear it. A set holds all four parts, patterns, sounds, FX, tempo, levels and player modes. The MIDI clock source stays with the instrument.
 
+### Quick save and dry INIT
+
+Stop playback. Hold **SAVE** and keep it down. Turn the large **SELECT** one click **right** to see the target U slot. Check the number, pause half a second and turn **right** again to write. Releasing SAVE before the second turn cancels. One continuous spin cannot confirm. In the user picker the target is the highlighted slot. Elsewhere it is the loaded user slot, or the first free slot for a factory or resumed set. If no slot is free, tap SAVE and choose an overwrite target yourself.
+
+For a dry start, hold **SAVE**, turn SELECT **left**, pause, then **right**. This discards working edits and loads 100 BPM, empty patterns, all four players in NOTES, no arp latch, dry effects and basic sub, electric piano and pipe sounds. It leaves saved slots intact. Quick actions work on normal pages. Finish a recording or dismiss a modal prompt first.
+
+### Restarting
+
+After editing, stop and release every note. Leave the instrument quiet for 25 seconds before switching off. Where flash space is available, the last working set resumes with the clock stopped. An immediate power-off or continuous playing can lose edits. A resumed performance has no overwrite target. Choose the original user slot explicitly with SAVE. Keep important sets in a user slot.
+
 ### Start or clear a user slot
 
 For a blank performance, stop playback, tap **SAVE**, choose **EMPTY**, then tap **SEL**. Drums, bass and chords start in SEQ and lead in NOTES. The slot stays EMPTY until you save. To erase a saved slot, stop, highlight it and tap **EDIT** twice, checking its number at the prompt.
@@ -55,19 +65,15 @@ For a blank performance, stop playback, tap **SAVE**, choose **EMPTY**, then tap
 | USER SETS · U01–U16 | Your own four-track sets. | Tap SAVE on PLAYER, or turn ALGORITHM right for USER in SETS. Highlight a slot and tap SAVE to store your edits. |
 | USER · sound slots | A single melodic instrument. | On SOUND choose the part. Tap SAVE, then GLO (files). Turn SELECT to USER. K1 chooses the slot, K2 loads and K4 saves. Turn the action knob clockwise twice. |
 
-![FACTORY · load the highlighted set](docs/beatbox-panel/beatbox-factory-sets.png)
-![USER SETS · four-track performances](docs/beatbox-panel/beatbox-user-sets.png)
-![USER · one instrument](docs/beatbox-panel/beatbox-user-sound.png)
-
 ---
 
 # From silence to a groove
 
-Use one EMPTY user slot for this exercise. The example is one bar of 4/4 in **E Dorian at 82 BPM**. The first half gives you a playable drum and bass loop.
+Start from dry INIT and reserve an empty user slot. This example builds one bar of 4/4 in **E Dorian at 82 BPM**.
 
 ### Set the key and tempo
 
-On PLAYER turn **SELECT** to 82. Tap **SEL** once for SETUP. Turn **K1 / ROOT** to **E** and **K2 / SCALE** to **DOR**. Turn **ALGORITHM** until DRUMS is underlined. For each part, **K3 / PLAYER** chooses its method and **K4 / LEVEL** balances it. Select SEQ for drums, bass and chords. Choose NOTES on lead.
+Tap **GLO**, turn **K1** to 82 and tap **HOME**. Tap **SEL** once for PART. Turn **K1 / ROOT** to **E** and **K2 / SCALE** to **DOR**. Turn **ALGORITHM** until DRUMS is underlined. For each part, **K3 / MODE** chooses its method and **K4 / LEVEL** balances it. Select SEQ for drums, bass and chords. Choose NOTES on lead.
 
 ### Track 1 · Place the drums
 
@@ -85,9 +91,7 @@ Tap a lit hit again to remove that drum from that step. Multiple drums can share
 
 Stop playback. Tap **EDIT**, select **BASS**, and turn **PRESETS** to **TAPE BASS** or **OCTAVE BASS**. Tap **SEQ** for NOTES. Use **K1** to move the cursor to step 1. From the normal playing octave, tap **OCT− twice**, play E2 on the FM-1 keyboard and release. Use the displayed pitch to check the register. Enter another E on step 9 and a short B on step 15. Leave the intervening steps empty.
 
-Return the cursor to the first E and turn **K3** to make it four steps long. Give the second E two steps. The short rest before the B helps the bass speak. Tap HOME, start the drums with K1, then turn K2 right. If the kit masks the line, open SETUP and trim DRUMS with K4 before raising BASS.
-
-![Circuit 8 · drum step grid](docs/beatbox-panel/beatbox-drum-grid.png)
+Return the cursor to the first E and turn **K3** to make it four steps long. Give the second E two steps. The short rest before the B helps the bass speak. Tap HOME, start the drums with K1, then turn K2 right. If the kit masks the line, open PART and trim DRUMS with K4 before raising BASS.
 
 ---
 
@@ -97,17 +101,17 @@ Return the cursor to the first E and turn **K3** to make it four steps long. Giv
 
 From HOME tap **EDIT**, turn **ALGORITHM** to **CHORDS**, then choose **PAPER ORGAN** or **ROSE KEYS** with PRESETS. Tap **SEQ**. On the NOTES screen, turn **K1** to step 3. The keyboard octave carries across tracks. Tap **OCT+ twice** to undo the bass octave shift. Press **E4, G4 and B4 together on the FM-1 keys**, then release them together. The display can show up to four notes per step on a polyphonic sound.
 
-Enter a second chord on step 11, using **D4, F-sharp4 and A4**. Leave the chords short. Under **FX**, add some **K3 / ECHO** to hear the offbeat answer across the rests. If you hear a moving generated progression, use SETUP with CHORDS underlined and choose **SEQ**. If a chord enters as one note, choose a polyphonic sound and re-enter the chord.
+Enter a second chord on step 11, using **D4, F-sharp4 and A4**. Leave the chords short. Under **FX**, add some **K3 / ECHO** to hear the offbeat answer across the rests. If you hear a moving generated progression, use PART with CHORDS underlined and choose **SEQ**. If a chord enters as one note, choose a polyphonic sound and re-enter the chord.
 
 ### Track 4 · Leave room to play
 
-From HOME tap **EDIT**, select **LEAD**, and choose **ROUND REED** with PRESETS. Tap **SEL** for SETUP and check that LEAD is underlined. Set **K3 / PLAYER = NOTES**. Tap HOME. With the transport stopped, bring in K1, then K2, then K3. All three backing tracks will now run while you play the LinnStrument.
+From HOME tap **EDIT**, select **LEAD**, and choose **ROUND REED** with PRESETS. Tap **SEL** for PART and check that LEAD is underlined. Set **K3 / MODE = NOTES**. Tap HOME. With the transport stopped, bring in K1, then K2, then K3. All three backing tracks will now run while you play the LinnStrument.
 
 Play E and B together. Keep the E still and slide the B. Move the B finger towards the far edge of the pad, then press a little harder. Turn K4 during the sustained note to blend stronger cross-modulation into your lead.
 
 ### Try the same set with an arp
 
-Release the pads. Go to SETUP, underline LEAD, set **K3 / PLAYER = ARP** and tap HOME. Hold E, G and B together on the LinnStrument. The lead cycles through your held pitches. Release all three to hear it fall silent with HOLD off. Switch back to NOTES to return to direct playing.
+Release the pads. Go to PART, underline LEAD, set **K3 / MODE = ARP** and tap HOME. Hold E, G and B together on the LinnStrument. The lead cycles through your held pitches. Release all three to hear it fall silent with HOLD off. Switch back to NOTES to return to direct playing.
 
 ### Keep your work
 
@@ -117,7 +121,7 @@ Stop playback. On PLAYER tap **SAVE**, turn **SELECT** to your original empty us
 
 # Choose how each track plays
 
-Tap **SEL** from PLAYER. In SETUP use **ALGORITHM** to underline a part, then **K3 / PLAYER** to choose NOTES, SEQ, ARP or AUTO. Choose the mode independently for each track. A backing lane needs its gate on as well as a running clock to play a timed part.
+Tap **SEL** from PLAYER. In PART use **ALGORITHM** to underline a part, then **K3 / MODE** to choose NOTES, SEQ, ARP or AUTO. Choose the mode independently for each track. A backing lane needs its gate on as well as a running clock to play a timed part. Tapping ARP or SEQ also switches the highlighted part to that player and opens its controls. Switching methods releases arp hold. To return to direct play, choose NOTES.
 
 | Track | NOTES | SEQ | ARP | AUTO |
 | --- | --- | --- | --- | --- |
@@ -128,13 +132,13 @@ Tap **SEL** from PLAYER. In SETUP use **ALGORITHM** to underline a part, then **
 
 ### An arp that follows your fingers
 
-Set LEAD to ARP in SETUP. Tap **ARP** and turn **K1** to **UP**, **K2** to **1/8**, **K3** to one octave and **K4** to a medium gate. Return HOME and hold two notes. **RATE** sets how often notes trigger. **OCT** extends the pattern. **GATE** sets how much of each step sounds. On **ARP 2**, HOLD latches notes and PROB controls the chance of a step playing.
+Set LEAD to ARP in PART. Tap **ARP** and turn **K1** to **UP**, **K2** to **1/8**, **K3** to one octave and **K4** to a medium gate. Return HOME and hold two notes. **RATE** sets how often notes trigger. **OCT** extends the pattern. **GATE** sets how much of each step sounds. On **ARP 2**, HOLD latches notes and PROB controls the chance of a step playing.
 
 The lead arp can run with the internal clock and the backing stopped. For externally clocked playback, choose the matching USB or TRS sync source and start the external clock and transport. Bass, chord and drum arps need the backing clock running and held input on their own track.
 
 ### Global scale
 
-ROOT and SCALE in SETUP apply across the four parts. Changing root transposes stored melodic steps. The selected scale guides sequenced, generated and arpeggiated pitches. Direct LinnStrument notes remain chromatic, so bends pass freely between pitches. AUTO calculates music during playback. Switch back to SEQ to hear your own pattern again.
+ROOT and SCALE in PART apply across the four parts. Changing root transposes stored melodic steps. The selected scale guides sequenced, generated and arpeggiated pitches. Direct LinnStrument notes remain chromatic, so bends pass freely between pitches. AUTO calculates music during playback. Switch back to SEQ to hear your own pattern again.
 
 Scale labels include CHR, MAJ, MIN, DOR, MIX, PEN and MPEN (major and minor pentatonic), HARM, PHRY, LYD, LOC, MEL (ascending melodic minor), BLUES, WHOLE, DIMHW and DIMWH (the two diminished scales).
 
@@ -155,11 +159,11 @@ Select the part under EDIT. Tap **SEQ**. On a melodic part, write a note or chor
 | PRESETS | Zoom the view to 8, 16, 32 or 64 steps. Pattern length is a separate setting. |
 | Tap EDIT | Delete the selected note. Other notes in the chord stay. Hold EDIT and tap OCT− to undo the last edit. |
 
-Hold **SEQ** with no step pressed to adjust the pattern: **K2** division, **K3** swing, **K4** length (1–64 steps). Each part can loop at a different length. For this manual's example use 16 steps at 1/16. From NOTES, hold **OCT+** to open the selected note's sheet. K1 selects a row such as MOVE or COPY, K2 changes its value, OCT+ applies an action and OCT− closes.
+Hold **SEQ** with no step pressed to adjust the pattern using **K2** division, **K3** swing, **K4** length (1–64 steps). Each part can loop at a different length. For this manual's example use 16 steps at 1/16. From NOTES, hold **OCT+** to open the selected note's sheet. K1 selects a row such as MOVE or COPY, K2 changes its value, OCT+ applies an action and OCT− closes.
 
 ### Record a phrase in time
 
-1. Choose **SEQ** in SETUP for the part you want to hear on playback. Select it in EDIT. Use the local keys for a backing part. Use the LinnStrument for the lead.
+1. Choose **SEQ** in PART for the part you want to hear on playback. Select it in EDIT. Use the local keys for a backing part. Use the LinnStrument for the lead.
 2. Stop the transport and tap **REC** briefly. On the armed screen of an empty set, choose **TEMPO** with K1. K2 selects one, two or four bars. K3 selects a first-note start or count-in. K4 turns timing quantisation on or off.
 3. For a first take select a one-bar length, first-note start and quantisation on. Play the phrase. Tap **REC** again to leave record mode. Press PLAY/STOP as needed and listen to the loop. To overdub a running pattern, select the part and tap REC while it plays.
 4. Use NOTES or the drum grid to correct the take. For an undo hold EDIT and tap OCT−. Save the whole set to a user slot. Live per-finger gestures shape the performance. Recorded step data retains the notes and rhythm.
@@ -168,13 +172,16 @@ Hold **SEQ** with no step pressed to adjust the pattern: **K2** division, **K3**
 
 # Shape the instruments and effects
 
-Tap **EDIT** to open SOUND. Turn **ALGORITHM** until the intended part is underlined. **PRESETS** steps through the 32 factory synth sounds on bass, chords or lead. On DRUMS, PRESETS selects and auditions a Circuit 8 lane. The four SOUND knobs shape the currently selected instrument. Saving a musical set keeps that part’s edited sound with the other three parts. To keep the sound on its own, use the USER sound page under GLO (files), as shown on page 2.
+Tap **EDIT** to open SOUND. Turn **ALGORITHM** until the intended part is underlined. **PRESETS** steps through the 48 factory synth sounds on bass, chords or lead. On DRUMS, PRESETS selects and auditions a Circuit 8 lane. The four SOUND knobs shape the currently selected instrument. Saving a musical set keeps that part’s edited sound with the other three parts. To keep the sound on its own, use the USER sound page under GLO (files), under Save and recall.
 
 | Engine | K1 | K2 | K3 | K4 |
 | --- | --- | --- | --- | --- |
 | Attractor | MIX · oscillator blend | RATIO · tuning between oscillators | CHAOS · feedback interaction | FOLD · harmonics |
 | NoteFold | PAIR · interaction in a pair of voices | GROUP · interaction across pairs | ENERG · strength of interaction | FOLD · harmonic edge |
+| MacroLab | RATIO · modulation pitch | INDEX · modulation depth | FOLD · harmonics | RING · metallic tone |
 | Circuit 8 | TUNE · kit pitch | DECAY · hit length | TONE · brightness | DRIVE · saturation |
+
+Tap EDIT again or turn SELECT to reach **TONE 2/3**. Attractor has tone, resonance, bite and X-MOD. NoteFold has oscillator mix, ratio, tone and X-MOD. MacroLab has strike, drift, tone and X-MOD. **ENV 3/3** gives attack, decay, sustain and release on all three melodic engines. MacroLab uses its folded FM model. Try HANG DING or PAN HALO for struck metal and LOW FOG or STEEL VEIL for a texture.
 
 For a warm bass, try OCTAVE BASS and move MIX slowly while repeating the lowest note in your line. For NoteFold, try PAIR DRIFT with two fingers held and turn PAIR. For a pad, try CHOIR LOOM with a held triad. The eight available melodic voices are shared across bass, chords and lead. Shorter releases free voices sooner.
 
@@ -184,13 +191,11 @@ With the intended part underlined, tap **FX**. **K1 / DIST** adds drive, **K2 / 
 
 ### Balance the band
 
-Tap **SEL** for SETUP. Choose each part with ALGORITHM and adjust **K4 / LEVEL** from 0 to 127. Play the lowest sustained bass note in the pattern and add the kit against it. Bring chords up until you hear the offbeats without losing the bass attacks. Finally play the lead with both a light and a firm touch before settling its level.
+Tap **SEL** for PART. Choose each part with ALGORITHM and adjust **K4 / LEVEL** from 0 to 127. Play the lowest sustained bass note in the pattern and add the kit against it. Bring chords up until you hear the offbeats without losing the bass attacks. Finally play the lead with both a light and a firm touch before settling its level.
 
 ### Two different fourth-knob gestures
 
-On PLAYER, **K4** is always lead X-MOD. On SOUND it is FOLD or drum DRIVE, on SETUP it is track LEVEL, and on FX it is SHIMMER. Check the page title before changing the knob.
-
-![FX · four controls for the selected track](docs/beatbox-panel/beatbox-fx.png)
+On PLAYER, **K4** is always lead X-MOD. On PART it is level. On SOUND it follows the active bank. On FX it is shimmer. Check the title and labels before turning.
 
 ---
 
@@ -209,7 +214,7 @@ The FM-1 takes lead notes from members 2–16. Each held touch has its own pitch
 | What you hear | What to check on the instrument |
 | --- | --- |
 | Silence after loading | Press PLAY/STOP. Check internal clock or the incoming USB/TRS clock. On USER EMPTY the backing steps are blank. Use AUTO to hear a generated part immediately. |
-| One backing part is quiet | Turn its PLAYER knob right. In SETUP check its LEVEL and PLAYER. SEQ needs steps and ARP needs held notes. |
+| One backing part is quiet | Turn its PLAYER knob right. In PART check its LEVEL and PLAYER. SEQ needs steps and ARP needs held notes. |
 | Arp only sounds one pitch | Hold two or three pads together. Check LEAD says ARP, the ARP page says UP, RATE is audible and PROB is high. For external sync start the clock source. |
 | Drum sounds when playing lead | Check ChPerNote on the playing split. Preserve members 2–16 through the MIDI route. The FM-1 keys audition whichever part is selected. Tap HOME for lead. |
 | Notes keep sounding | Release sustain and all pads. On ARP 2 set HOLD off. On LinnStrument press Global Settings, tap Notes Off in column 16 / Actions, then exit Global Settings. |
@@ -222,56 +227,68 @@ The FM-1's USB audio can be recorded in stereo for comparison. To preserve a per
 
 # The 16 factory sets
 
-In SETS turn ALGORITHM left for FACTORY, then turn SELECT to the number shown. F01 keeps the stronger-bass jam and its two-octave lead arp. F03 is the deep dub replacement for Neon Relay. F04 is the ambient set.
+All 16 factory sets use four bars of straight 4/4. Press PLAY for three prepared sequences. Play Lead in NOTES. To change sets, tap HOME, SEL twice, turn ALGORITHM left, choose a row with SELECT, then tap SEL.
 
 | Set | Tempo and key | Feel | Lead |
 | --- | --- | --- | --- |
-| F01 · Bass and Arp | 100 · C minor | Bass and arp | RUBBER BASS · ARP |
-| F02 · Dock Pocket | 99 · D Dorian | Swung organ pocket | RIBBON LEAD · NOTES |
-| F03 · Sounding Line | 78 · E Dorian | Spacious dub | ROUND REED · NOTES |
-| F04 · Tide Room | 70 · E minor | Ambient | COPPER BELL · NOTES |
-| F05 · Broken Steps | 133 · G minor | Broken beat | BOWED WIRE · NOTES |
-| F06 · Glass Orchard | 92 · F major | Chamber waltz | SILK STRING · NOTES |
-| F07 · Palm Wire | 114 · A Dorian | Interlocking highlife | BRASS SWELL · NOTES |
-| F08 · Night Tram | 121 · D minor | Electro | RIBBON LEAD · NOTES |
-| F09 · Wool and Wire | 62 · A minor | Slow chamber ambient | FLUTE AIR · NOTES |
-| F10 · Odd Meridian | 108 · E Mixolydian | Seven-eight | DUET LEAD · NOTES |
-| F11 · Lantern Arp | 103 · C major | Motorik arpeggio | ICE CHIMES · ARP |
-| F12 · Ember Wheels | 118 · F Dorian | Organ house | ROUND REED · NOTES |
-| F13 · Chalk Circuit | 149 · B minor | Half-time breaks | BOWED WIRE · NOTES |
-| F14 · Rain on Copper | 84 · G Dorian | Three-bar trip-hop | LUNAR GONG · NOTES |
-| F15 · Half Moon Samba | 115 · C Mixolydian | Samba-funk | FLUTE AIR · NOTES |
-| F16 · Last Light | 88 · A major | Slow melodic electronica | REED BREATH · NOTES |
+| F01 · Undertow | 76 · D minor | Deep dub | HANG DING |
+| F02 · Basement Air | 84 · F minor | Half-time | THROAT |
+| F03 · After Pressure | 80 · E Dorian | Dub | HOLLOW PIPE |
+| F04 · Slab | 68 · C minor | Dirge | BOWED IRON |
+| F05 · First Light | 124 · E minor | Uplift | CINDER |
+| F06 · Lift Shaft | 127 · D Dorian | Pumping house | DARK BRASS |
+| F07 · Slipstream | 120 · F minor | Deep house | GLASS BOW |
+| F08 · Headroom | 128 · G minor | Driving house | RIBBON LEAD |
+| F09 · Cut Through | 134 · E minor | Breakbeat | CINDER |
+| F10 · Gravel | 110 · D minor | Broken beat | HANG DING |
+| F11 · Night Bus | 164 · F minor | Rolling breaks | FLUTE AIR |
+| F12 · Needle Drop | 88 · D Dorian | Chill-hop | FELT TINE |
+| F13 · Soft Focus | 82 · E minor | Chill-hop | PAN HALO |
+| F14 · Long Shadow | 62 · C minor | Dark ambient | HOLLOW PIPE |
+| F15 · Warm Stone | 70 · D minor | Ambient handpan | HANG DING |
+| F16 · Below Sea | 66 · F Dorian | Drone | WET TAPE |
 
 ---
 
-# The 32 instrument presets
+# The 48 instrument presets
 
-On SOUND choose BASS, CHORDS or LEAD with ALGORITHM and turn PRESETS until the name appears. The list below groups sounds by engine. Recent sounds are in the lower half of each column.
+On SOUND choose Bass, Chords or Lead with ALGORITHM. Turn PRESETS until the name appears.
 
-| Attractor | NoteFold |
-| --- | --- |
-| SOFT GLASS | PAIR DRIFT |
-| REED BREATH | GROUP HUM |
-| TORN WIRE | EDGE FOLD |
-| RUBBER BASS | WIRE PLUCK |
-| TINE KEYS | SLOW AIR PAD |
-| RIBBON LEAD | DUET LEAD |
-| OCTAVE BASS | PICK BASS |
-| COPPER BELL | PAPER ORGAN |
-| GROWL BASS | TAPE BASS |
-| ROUND REED | KORA PLUCK |
-| BOWED WIRE | CHOIR LOOM |
-| ROSE KEYS | BAMBOO HIT |
-| WOOD MALLET | SILK STRING |
-| FLUTE AIR | RELAY CLAV |
-| BRASS SWELL | ICE CHIMES |
-| LUNAR GONG | ORBIT PAD |
+| Attractor | NoteFold | MacroLab |
+| --- | --- | --- |
+| SOFT GLASS | PAIR DRIFT | HANG DING |
+| REED BREATH | GROUP HUM | PAN HALO |
+| TORN WIRE | EDGE FOLD | SUB FLOOR |
+| RUBBER BASS | WIRE PLUCK | PULSE BASS |
+| TINE KEYS | SLOW AIR PAD | WORN EP |
+| RIBBON LEAD | DUET LEAD | DUB STAB |
+| OCTAVE BASS | PICK BASS | THROAT |
+| COPPER BELL | PAPER ORGAN | CINDER |
+| GROWL BASS | TAPE BASS | LOW FOG |
+| ROUND REED | KORA PLUCK | WET TAPE |
+| BOWED WIRE | CHOIR LOOM | STEEL VEIL |
+| ROSE KEYS | BAMBOO HIT | GLASS BOW |
+| WOOD MALLET | SILK STRING | HOLLOW PIPE |
+| FLUTE AIR | RELAY CLAV | DARK BRASS |
+| BRASS SWELL | ICE CHIMES | FELT TINE |
+| LUNAR GONG | ORBIT PAD | BOWED IRON |
 
 ### Circuit 8 percussion
 
 Kick, snare, clap, closed hat, open hat, low tom, rim and cowbell. Select each lane on the drum grid. Up to six percussion voices can sound together.
 
+### Play and edit on the PC
+
+Open the offline HTML in Chrome or Edge and enable audio. Press PLAY to hear the browser’s copy. Click MIDI input, allow access and choose the LinnStrument. The panel buttons and seven rotary encoders use the firmware controls. Drag a dial vertically, scroll or click its arrows. Hold Shift for SAVE or G for GLO. Open the step editor to paint drums, notes, chords, ties and rests.
+
+The browser has its own 16 user slots. It starts on Undertow when reopened. Browser storage can be cleared, so export important work as a native .bin set. Open .bin to recall the music. MacroLab projects need 0.5-lab. The earlier firmware cannot play those files.
+
+**USB set transfer** requires exactly one connected FM-1 identified as Mashine 4 MPE 0.5-lab and browser permission for MIDI system messages. Stop both players, release notes and keep hands off both panels during transfer. **Read** replaces the browser performance. **Send** checks the version, saves one previous FM-1 working set locally, replaces the device performance and verifies it. Download the pre-send backup before sending again. Save on the unit to keep a numbered copy. A failed readback leaves the status uncertain. Check the instrument before saving.
+
+### Listening and feedback
+
+NoteFold crackle remains under investigation. For a useful report include firmware, set, part and sound, output, number of fingers, gesture and whether the issue repeats with drums off. Report live MPE feel, held notes, bugs and feature ideas. Refine a set you enjoy, export the working .bin and include its key, tempo, version and how to play it.
+
 ### Credits
 
-Mashine 4 MPE uses Kuwa Mashine’s Attractor and NoteFold adaptations and Circuit 8 percussion. The FM-1 firmware builds on Clipper by 3dSam, SLOOP and Felucca. Original credits and licences are included with the source.
+Mashine 4 MPE uses Kuwa Mashine’s Attractor, NoteFold and MacroLab adaptations and Circuit 8 percussion. The FM-1 firmware builds on Clipper by 3dSam, SLOOP and Felucca. Original credits and licences are included with the source.

@@ -52,7 +52,7 @@ def generate(manifest, destination):
         digest = hashlib.sha256(data).hexdigest()
         if digest != item["sha256"] or digest in hashes:
             raise ValueError(f"F{i:02}: changed or duplicate project")
-        if len(data) != 3840 or data[:8] != b"LBB1" + struct.pack("<I", len(data)):
+        if len(data) != 3840 or data[:4] not in (b"LBB1", b"LBB2") or data[4:8] != struct.pack("<I", len(data)):
             raise ValueError(f"F{i:02}: invalid native Beatbox project header")
         checksum = 2166136261
         for byte in data[:-4]:

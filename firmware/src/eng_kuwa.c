@@ -111,25 +111,36 @@ static void nf_render(track_t *t, voice_t *v, int32_t *out, uint32_t n, const vm
     int32_t lag = v->s[0], z = v->s[1], lp1 = v->s[2], lp2 = v->s[3];
     tsvf_t filter;
     tsvf_coef(&filter, (t->p[P_E6] << 8) + m->cutoff, 16);
+    /* Fade the solo oscillator across 256 samples when a new neighbour
+     * takes over. Its own envelope already fades the new partner in.
+     * Reuse B for the timbre mix, and interpolate CC74 fold within blocks. */
+    int32_t solo = v->s[7] ? v->s[4] : 256;
+    int32_t fold_q8 = v->s[7] ? v->s[5] : fold << 8;
+    int32_t df = clamp(((fold << 8) - fold_q8) >> 5, -12, 12);
     for (i = 0; i < n; ++i) {
         int32_t cross = 0;
-        if (i < s->length[src][pair])
+        unsigned paired = i < s->length[src][pair], grouped = i < s->length[src][group];
+        if (paired)
             cross += (s->signal[src][pair][i] * pair_gain) >> 14;
-        if (i < s->length[src][group])
+        if (grouped)
             cross += (s->signal[src][group][i] * group_gain) >> 14;
-        /* One played lead note still has a modulator. With a partner or group
-         * lane sounding, its actual signal takes over from oscillator B. */
-        if (i >= s->length[src][pair] && i >= s->length[src][group])
-            cross = (osc_sine(b) * energy) >> 9;
+        int32_t other = osc_sine(b);
+        if (paired || grouped) solo -= solo > 0;
+        else solo += solo < 256;
+        cross += (((other * energy) >> 9) * solo) >> 8;
         cross = (cross * xmod) >> 7;
+        fold_q8 += df;
         a += inc + (uint32_t)((int32_t)(inc >> 15) * clamp(cross, -26214, 26214));
         b += b_inc;
         z = ku_feedback(a, b, 38, rate, &lag, z);
         int32_t carrier = osc_sine(a + ((uint32_t)z << 12));
-        int32_t y = ku_fold(carrier + (((osc_sine(b) - carrier) * blend) >> 7), fold);
+        int32_t y = carrier + (((other - carrier) * blend) >> 7);
+        int32_t driven = y + (((y * fold_q8) >> 15) * 5);
+        y = ku_fold(driven, 0);
         out[i] += voice_amp(tsvf_lp(&filter, y / 2, &lp1, &lp2) * 2, m, i);
         s->signal[dst][lane][i] = (int16_t)mulq15(z, amp_at(m, i));
     }
+    v->s[4] = solo; v->s[5] = fold_q8;
     s->length[dst][lane] = (uint8_t)n;
     v->ph[0] = a; v->ph[1] = b;
     v->s[0] = lag; v->s[1] = z; v->s[2] = lp1; v->s[3] = lp2; v->s[7] = 1;

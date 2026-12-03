@@ -56,10 +56,17 @@ static uint32_t st_crc32(const void *p, uint32_t n)   /* zlib CRC-32, 4 bits per
     return ~c;
 }
 
+#if BEATBOX
+static uint32_t bb_resume_base;
+#endif
 static uint32_t st_sector(uint32_t obj, uint32_t copy)  /* flash offset of copy A (0) / B (1) */
 {
     if (obj == OBJ_SETTINGS)
         return 0xFC000u + copy * ST_SECTOR;
+#if BEATBOX
+    if (obj == OBJ_AUTOSAVE && bb_resume_base)
+        return bb_resume_base + copy * ST_SECTOR;
+#endif
     if (obj == OBJ_AUTOSAVE)
         return copy ? 0xFE000u : 0x9F000u;
     if (obj == OBJ_FM6BANK)
@@ -264,4 +271,24 @@ static int st_save2(uint32_t obj, const void *src, uint32_t len, const void *src
 static int st_save(uint32_t obj, const void *src, uint32_t len) { return st_save2(obj, src, len, 0, 0); }
 #if BEATBOX
 #include "beatbox_user_store.c"
+
+/* Original autosave sectors can belong to another firmware. On units
+ * with an existing Mashine U01-U08 region, use two spare sectors in
+ * that owned region. Do not claim sample space merely by playing. */
+static int bb_resume_storage(void)
+{
+    if (beatbox_storage_writable(OBJ_AUTOSAVE)) return 1;
+    if (bb_resume_base || bb_store_state[OBJ_AUTOSAVE] != 2u) return 0;
+    if (bb_scan_regions()) return 0;
+    int owned = -1;
+    for (unsigned i = 0; i < BB_USER_REGIONS; i++)
+        if (bb_region_state[i] == BB_OWNED) {
+            if (owned >= 0) return 0;
+            owned = (int)i;
+        }
+    if (owned < 0) return 0;
+    bb_resume_base = bb_region_base((uint32_t)owned) + 17u * ST_SECTOR;
+    bb_store_state[OBJ_AUTOSAVE] = 0;
+    return beatbox_storage_writable(OBJ_AUTOSAVE);
+}
 #endif

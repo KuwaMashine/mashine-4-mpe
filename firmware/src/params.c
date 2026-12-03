@@ -59,7 +59,7 @@ static const char *const N_MDST[] = {"OFF", "PITCH", "CUT", "SHAPE", "AMP", "PAN
 static const char *const N_ROLL[] = {"1/8", "1/16", "1/32", "32T", "1/64"};   /* seq.c ROLL_DEN */
 static const char *const N_ENGNAME[] = {
 #if BEATBOX
-                                        "ATTRACTOR", "NOTEFOLD",
+                                        "ATTRACTOR", "NOTEFOLD", "MACROLAB",
 #else
                                         "ANALOG", "DIGITAL",
                                         "PHASE", "LOFI", "SAMPLE", "VOICE", "TRIO", "WHEEL", "GRAIN",

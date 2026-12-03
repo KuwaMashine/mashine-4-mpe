@@ -324,8 +324,8 @@ def main():
     ap.add_argument("--release", metavar="X.Y", help="release build: identity FM-1_9XY, version string X.Y")
     ap.add_argument("--sdk", type=Path, help="JieLi AC79 SDK checkout (default: $AC79_SDK)")
     a = ap.parse_args()
-    name = "mashine-4-mpe-0.4.3.fwsc"
-    VERSION = "Mashine 4 MPE 0.4.3"
+    name = "mashine-4-mpe-lab-0.5.fwsc"
+    VERSION = "Mashine 4 MPE 0.5-lab"
     if a.release:                   # one digit each: the identity has room for two
         m = re.fullmatch(r"(\d)\.(\d)(-[A-Za-z0-9]+)?", a.release)
         if not m:

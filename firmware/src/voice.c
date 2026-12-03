@@ -1269,7 +1269,7 @@ static uint32_t mx_l2rate(const int16_t *p, const mx_t *x, const int32_t *sv)
 #endif
 
 /* render one block of a part into out (cleared here); returns the voices rendered */
-#if CLIPPER_SYNTH
+#if CLIPPER_SYNTH || BEATBOX
 /* 0.7, the voices on both cores. The second core of the FM-1 (cpu1.c, after SLOOP 2.7 and X0X) takes some of a part's
  * voices: track_render works out every voice's modulation here as before, keeps the render calls of an engine that
  * may split (vs_ok: its render touches its voice, its output and what it only reads), hands the second half to core
@@ -1326,9 +1326,15 @@ static void vs_job(uint32_t arg)                    /* on core 1 */
 }
 static int vs_ok(const engine_t *e)                 /* its render may run on two cores at once, for two voices */
 {
+#if BEATBOX
+    /* nf_block claims the arena before dispatch. Each worker writes its own
+     * lane and only reads the opposite (previous-block) bank. */
+    return e == &ENG_ATTRACTOR || e == &ENG_NOTEFOLD || e == &ENG_MACROLAB;
+#else
     return e == &ENG_HYBRID || e == &ENG_FMX || e == &ENG_WAVE || e == &ENG_ANALOG || e == &ENG_FM6 || e == &ENG_VPS ||
            e == &ENG_TERRAIN || e == &ENG_WSEQ || e == &ENG_MACRO || e == &ENG_STRINGS || e == &ENG_TRIO ||
            e == &ENG_PHASE || e == &ENG_DIGITAL || e == &ENG_LOFI || e == &ENG_ACID || e == &ENG_JUNO || e == &ENG_VECTOR;
+#endif
 }
 static void vs_finish(track_t *t, const engine_t *e, int32_t *out, uint32_t n)
 {
@@ -1419,9 +1425,11 @@ static uint32_t track_render(track_t *t, int32_t *out, uint32_t n)
     int32_t tune_fine = (song.g[G_TUNE] * 16 - tune * 100) * 2367 / 16000;   /* rest, in 1/4096 (1 ct = 2.367) */
     uint32_t nr = 0, fade = t->xf_on && t->xf;
     int16_t pe_new[8];
-#if CLIPPER_SYNTH
+#if CLIPPER_SYNTH || BEATBOX
     int split = vs_ok(e) && cpu1_units != 0 && cpu1_on();   /* (0.7) the voices on both cores */
     vs_n = vsl_n = 0;
+#endif
+#if CLIPPER_SYNTH
     part_side_on = (uint8_t)sided;
     if (sided)
         for (i = 0; i < n; i++)
@@ -1752,10 +1760,18 @@ static uint32_t track_render(track_t *t, int32_t *out, uint32_t n)
         nr++;
         continue;
 #endif
+#if BEATBOX
+        if (split) {
+            vs_v[vs_n] = v;
+            vs_m[vs_n++] = m;
+            nr++;
+            continue;
+        }
+#endif
         e->render(t, v, out, n, &m);
         nr++;
     }
-#if CLIPPER_SYNTH
+#if CLIPPER_SYNTH || BEATBOX
     if (split)
         vs_finish(t, e, out, n);
 #endif

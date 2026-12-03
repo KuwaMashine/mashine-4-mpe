@@ -3,6 +3,7 @@
 static const char *const BB_ROLE[4] = {"BASS", "CHORDS", "LEAD", "DRUMS"};
 static const char *const BB_PLAYER[4] = {"NOTES", "SEQ", "ARP", "AUTO"};
 enum { BB_HOME_SCREEN, BB_SOUND_SCREEN, BB_SETUP_SCREEN, BB_FX_SCREEN, BB_SETS_SCREEN };
+static uint8_t bb_sound_bank;
 static uint8_t bb_picker_down, bb_picker_confirm, bb_picker_error, bb_picker_from_player;
 static void bb_picker_clear_prompt(void) { bb_picker_confirm = bb_picker_error = 0; }
 
@@ -56,6 +57,10 @@ UI_SMALL static void beatbox_open_edit(uint32_t page)
 {
     if (page != BB_SETS_SCREEN && ui.home && !ui.sound_edit && ui.edit_target_valid)
         track_select(ui.edit_target);
+    if (page == BB_SOUND_SCREEN) {
+        bb_sound_bank = ui.home && ui.sound_edit == page && !is_drum(TSEL)
+                      ? (uint8_t)((bb_sound_bank + 1u) % 3u) : 0;
+    } else bb_sound_bank = 0;
     ui.home = 1;
     ui.sound_edit = (uint8_t)page;
     song.seq_mode = 0;
@@ -69,6 +74,7 @@ UI_SMALL static void beatbox_track_turn(int32_t delta)
         beatbox_open_edit(BB_SOUND_SCREEN);
     int32_t visual = (int32_t)((song.sel + 1u) % NTRK);
     visual = (visual + delta % NTRK + NTRK) % NTRK;
+    bb_sound_bank = 0;
     track_select(((uint32_t)visual + TRK_DRUM) % NTRK);
 }
 
@@ -77,6 +83,14 @@ UI_SMALL static const param_desc_t *beatbox_sound_control(uint32_t k, int16_t **
     if (is_drum(TSEL)) {
         *value = &TDRUM->p[P_E1 + k];
         return &BB_DRUM[k];
+    }
+    if (ui.sound_edit == BB_SOUND_SCREEN && bb_sound_bank == 1) {
+        *value = &TSEL->p[P_E4 + k];
+        return &ENGINES[TSEL->eng_req % NENGINES]->edit[4 + k];
+    }
+    if (ui.sound_edit == BB_SOUND_SCREEN && bb_sound_bank == 2) {
+        *value = &TSEL->p[P_ATK + k];
+        return &TP[P_ATK + k];
     }
     return home_param(k, value);
 }
@@ -109,7 +123,7 @@ UI_SMALL static void beatbox_knob(uint32_t k, int32_t delta)
             d = &TP[P_LEVEL], value = &TSEL->p[P_LEVEL];
         *value = (int16_t)clamp(*value + accel(EN_K1 + k, delta, d->names ? 0 : d->max - d->min), d->min, d->max);
         if (ui.sound_edit == BB_SOUND_SCREEN && !is_drum(TSEL))
-            ui.lock_par = ENGINES[TSEL->eng_req % NENGINES]->macro[k];
+            ui.lock_par = (uint8_t)(value - TSEL->p);
     } else if (k == 0u) {
         beatbox_set_root(clamp((int32_t)beatbox_root() + delta, 0, 11));
     } else if (k == 1u) {
@@ -125,6 +139,32 @@ UI_SMALL static void beatbox_creatures(uint32_t energy, uint32_t shape, uint32_t
 {
     int32_t x, last = 24, open = (int32_t)energy, lift = open / 2;
     cv_begin(102, 52, C_BLACK);
+    if (!is_drum(TSEL) && TSEL->eng_req == 2u) {
+        /* Resonant rings for the MacroLab pan. */
+        for (int r = 23; r > 4; r -= 6) {
+            te_disc(52, 26, r, colour);
+            te_disc(52, 26, r-1, C_BLACK);
+        }
+        te_disc(52, 26, 3+lift, colour);
+        for (int i = 0; i < 8; ++i) {
+            unsigned a = (i*128u + depth*7u) & 1023u;
+            te_disc(52 + ((SINE[a]*36)>>15), 26 + ((SINE[(a+256)&1023]*18)>>15),
+                    1+((i+(int)shape)%3==0 ? lift : 0), colour);
+        }
+        cv_blit(134, 76);
+        return;
+    }
+    if (!is_drum(TSEL) && TSEL->eng_req == 1u) {
+        /* Two linked strands fold around the held notes. */
+        for (x=2; x<100; ++x) {
+            unsigned a = (unsigned)x*(12u+shape);
+            int y = (SINE[a&1023u]*(int)(5u+energy+depth)) >> 15;
+            cv_rect(x,25+y,2,2,colour);
+            cv_rect(x,25-y,2,2,C_WHITE);
+        }
+        cv_blit(134,76);
+        return;
+    }
     for (x = 22; x <= 79; x++) {
         uint32_t angle = (uint32_t)(x - 22) * (2u + shape) * 1024u / 57u;
         int32_t y = 24 + ((SINE[angle & 1023u] * (int32_t)(2u + depth + energy / 2u)) >> 15);
@@ -152,10 +192,10 @@ UI_SMALL static void beatbox_draw(void)
         return;
     }
     static uint32_t header_cache, label_cache, play_cache, art_cache, dials_cache;
-    static const char *const setup_label[4] = {"ROOT", "SCALE", "PLAYER", "LEVEL"};
+    static const char *const setup_label[4] = {"ROOT", "SCALE", "MODE", "LEVEL"};
     static const char *const perform_label[4] = {"DRUMS", "BASS", "CHORDS", "X-MOD"};
     static const char *const fx_label[4] = {"DIST", "CHORUS", "ECHO", "SHIMMER"};
-    static const char *const titles[4] = {"PLAYER", "SOUND", "SETUP", "FX"};
+    static const char *const titles[4] = {"PLAYER", "SOUND", "PART", "FX"};
     const uint32_t part = song.sel % NTRK, mode = (uint32_t)beatbox_mode(TSEL) & 3u;
     const uint32_t root = (uint32_t)beatbox_root() % 12u, scale = (uint32_t)beatbox_scale() % NSCALES;
     const int drum = is_drum(TSEL);
@@ -187,7 +227,10 @@ UI_SMALL static void beatbox_draw(void)
     if (ui.force || sig != header_cache) {
         header_cache = sig;
         cv_begin(240, 51, C_BLACK);
-        cv_text(4, 1, &FONT_S, titles[ui.sound_edit], C_WHITE);
+        const char *title = titles[ui.sound_edit];
+        if (ui.sound_edit == BB_SOUND_SCREEN && !drum)
+            title = bb_sound_bank == 2 ? "ENV 3/3" : bb_sound_bank ? "TONE 2/3" : "VOICE 1/3";
+        cv_text(4, 1, &FONT_S, title, C_WHITE);
         te_play_icon(95, 2, song.playing);
         cv_text(112, 1, &FONT_S, song.playing ? "PLAY" : "STOP", TE_G4);
         fmt_int(number, song.g[G_BPM]);
@@ -218,8 +261,8 @@ UI_SMALL static void beatbox_draw(void)
             k = str_len(key_name);
             key_name[k++] = ' ';
             str_cpy(key_name + k, N_SCALE[scale], sizeof key_name - k);
-            cv_text(3, 0, &FONT_L, key_name, colour);
-            cv_text(4, 35, &FONT_S, "LEAD 4", TE_G4);
+            cv_text(3, 0, text_w(&FONT_L,key_name) <= 129 ? &FONT_L : &FONT_S, key_name, colour);
+            cv_text(4, 35, &FONT_S, "4  LIVE MPE", TE_G4);
         } else {
             cv_text(3, 0, &FONT_L, BB_PLAYER[mode], colour);
             k = (uint32_t)cv_text(4, 35, &FONT_S, N_NOTE[root], C_WHITE);
@@ -277,8 +320,28 @@ UI_SMALL static void beatbox_draw(void)
         uint32_t depth = !ui.sound_edit ? (uint32_t)clamp(trk[2].p[P_E7] / 14, 0, 9) :
                                          (uint32_t)clamp(sound_ratio[3] / 110, 0, 9);
         sig = ((part * 8u + energy) * 7u + shape) * 10u + depth;
-        if (ui.force || sig != art_cache) {
+        static uint32_t painted;
+        if (ui.sound_edit == BB_SETUP_SCREEN) {
+            sig = ((mode*4u + part)*2u + beatbox_running(TSEL))*2u + !!song.playing;
+            if (ui.force || sig != art_cache) {
+                art_cache = sig;
+                cv_begin(102,52,C_BLACK);
+                cv_text(0,1,&FONT_S,
+                    mode==BB_ARP ? (drum?"HOLD PADS":"HOLD NOTES") :
+                    mode==BB_SEQ ? (drum?"SEQ: GRID":"SEQ: STEPS") :
+                    mode==BB_AUTO ? (drum?"AUTO BEAT":"IN KEY") :
+                    part==BB_LEAD?"PLAY MPE":"PLAY KEYS",colour);
+                cv_text(0,19,&FONT_S,
+                    mode==BB_NOTES ? "LIVE" :
+                    !beatbox_running(TSEL) ? "PART OFF" :
+                    song.playing ? "RUNNING" :
+                    mode==BB_ARP && part==BB_LEAD ? "LIVE ARP" : "PRESS PLAY",TE_G4);
+                cv_text(0,36,&FONT_S,"K3: MODE",TE_G4);
+                cv_blit(134,76);
+            }
+        } else if (ui.force || (sig != art_cache && fm1_ms - painted >= 80u && song.cpu_q8 < 192u)) {
             art_cache = sig;
+            painted = fm1_ms;
             beatbox_creatures(energy, shape, depth, colour);
         }
     }
@@ -299,7 +362,9 @@ UI_SMALL static void beatbox_draw(void)
         fmt_int(number, song.playing ? (int32_t)idx + 1 : 0);
         cv_text(45, 1, &FONT_S, song.playing ? number : "--", C_WHITE);
         cv_text(82, 1, &FONT_S, ui.sound_edit == BB_SETUP_SCREEN ? "SEL > SETS" :
-                ui.sound_edit ? "HOME > PLAYER" : "EDIT / SEL / FX", TE_G4);
+                ui.sound_edit == BB_SOUND_SCREEN && !drum ?
+                  (bb_sound_bank == 0 ? "EDIT > TONE" : bb_sound_bank == 1 ? "EDIT > ENV" : "EDIT > VOICE") :
+                ui.sound_edit ? "HOME > PLAYER" : "SEL MODE / EDIT", TE_G4);
         for (k = 0; k < 16u; k++) {
             int32_t x = 3 + (int32_t)k * 15;
             uint16_t ink = ((matrix >> k) & 1u) ? ((hits >> k) & 1u) ? colour : TE_G2 : TE_G1;

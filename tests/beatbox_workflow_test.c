@@ -134,7 +134,7 @@ static void check_direct_save(void)
     assert(!memcmp(&before,&stored,sizeof before));
     for (unsigned i=0; i<15; i++) assert(bb_user_state(i) == 0);
 
-    tap_button(B_HOME); turn(EN_SELECT,1);
+    tap_button(B_HOME); tap_button(B_GLO); turn(EN_K1,1); tap_button(B_HOME);
     assert(song.g[G_BPM] != stored.g[G_BPM]);
     proj_capture(&after);
     tap_button(B_SAVE); tap_button(B_SAVE);      /* occupied target prompts on the second tap */
@@ -177,12 +177,12 @@ static void check_direct_save(void)
     assert(song.sel==2 && ui.edit_target_valid && ui.edit_target==0);
     tap_button(B_SAVE); tap_button(B_HOME);
     assert(song.sel==2 && ui.edit_target_valid && ui.edit_target==0);
-    unsigned bit=1u<<panel.btn[B_SAVE];           /* the held SONG layer remains accessible */
+    unsigned bit=1u<<panel.btn[B_SAVE];           /* a hold shows quick actions without opening the short-tap picker */
     edges_btn |= bit; fm1_in.buttons |= bit; wait_frames(TAP_MS/16u+4u);
-    assert(ui.layer == LY_SONG && ui.sound_edit != BB_SETS_SCREEN);
+    assert(bb_quick == Q_CHOOSE && ui.sound_edit != BB_SETS_SCREEN);
     fm1_in.buttons &= ~bit; wait_frames(18);
     assert(ui.sound_edit != BB_SETS_SCREEN);
-    puts("PASS: SAVE browses U01-U16 without writing or stopping, confirms U16 overwrite; GLO retains individual instrument save/load, alongside the held SONG layer.");
+    puts("PASS: SAVE browses U01-U16 without writing or stopping, confirms U16 overwrite; GLO retains individual instrument save/load, alongside the held SAVE prompt.");
 }
 
 static void check_all_set_slots(void)
@@ -232,7 +232,7 @@ int main(void)
             else assert(!trk[i].step[s].n);
         }
     }
-    turn(EN_SELECT,82-song.g[G_BPM]); assert(song.g[G_BPM]==82);
+    tap_button(B_GLO); turn(EN_K1,82-song.g[G_BPM]); tap_button(B_HOME); assert(song.g[G_BPM]==82);
     tap_button(B_SCL); turn(EN_K1,4); turn(EN_K2,1); pick_role(TRK_DRUM);
     assert(beatbox_root()==4 && beatbox_scale()==3);
     tap_button(B_HOME); tap_button(B_EDIT); pick_role(TRK_DRUM); tap_button(B_SEQ);
@@ -278,7 +278,7 @@ int main(void)
     tap_button(B_PLAY); wait_frames(3);
     open_picker(1,user); tap_button(B_SAVE); assert(bb_user_state(user)==1);
     /* Recall a different firmware factory set, then our saved user project. */
-    tap_button(B_HOME); open_picker(0,2); tap_button(B_SCL); wait_frames(4); assert(song.g[G_BPM]==78);
+    tap_button(B_HOME); open_picker(0,2); tap_button(B_SCL); wait_frames(4); assert(song.g[G_BPM]==80);
     open_picker(1,user); tap_button(B_SCL); wait_frames(4);
     assert(song.g[G_BPM]==82 && beatbox_root()==4 && beatbox_scale()==3);
     assert(beatbox_mode(&trk[2])==BB_ARP && trk[2].eng_req==0 && trk[2].preset==9);

@@ -757,6 +757,15 @@ UI_SMALL static void layer_tap(uint32_t layer)
         beatbox_open_edit(layer == LY_SCALE ? 2u : 1u);
         return;
     }
+    if (layer == LY_STEP || layer == LY_ROLL) {
+        /* A tap selects the matching player as well as its editor.
+         * Holds still reach transient step / roll controls. */
+        beatbox_set_mode(TSEL, layer == LY_STEP ? BB_SEQ : BB_ARP);
+        if (layer == LY_ROLL && is_drum(TSEL)) {
+            beatbox_open_edit(BB_SETUP_SCREEN);
+            return;
+        }
+    }
     if (layer == LY_STEP && ui.home && is_drum(TSEL)) {
         drum_page = 0;
         studio_open(SC_DRUM);
@@ -911,6 +920,16 @@ UI_SMALL static int layers_input(uint32_t note_edges, uint32_t *pressed, uint32_
         ui.step_sess = 0;
         return 0;
     }
+#if BEATBOX
+    if (held==LY_MIX) {
+        int32_t delta = panel_enc(EN_SELECT);
+        if (delta) {
+            used[held]=1;
+            song.g[G_BPM]=(int16_t)clamp(song.g[G_BPM]+delta,GP[G_BPM].min,GP[G_BPM].max);
+            char bpm[12]; fmt_int(bpm,song.g[G_BPM]); ui_say("TEMPO ",bpm);
+        }
+    }
+#endif
     ui.layer_used = used[held];
     while (lk_r != lk_w) {                                /* the keys of SEQ, SEL, GLO (seq.c) */
         uint32_t e = lk_q[lk_r % LKQ];
@@ -1051,6 +1070,9 @@ UI_SMALL static void holds_input(uint32_t pressed, uint32_t now_ms)
     (void)sb, (void)save_down, (void)save_on, (void)save_t0;   /* (SAVE is a layer now: ui_layers.c) */
 }
 
+#if BEATBOX
+#include "beatbox_quick.c"
+#endif
 UI_SMALL static void ui_input(void)
 {
     uint32_t pressed = fm1_input_edges(0), notes = fm1_input_note_edges(), now = fm1_ticks(), id, b, k;
@@ -1067,6 +1089,7 @@ UI_SMALL static void ui_input(void)
         ui_input_ms = fm1_ms;
     fm6_poll();                                         /* FM6: PTCH turned -> its patch */
 #if BEATBOX
+    if (bb_quick_input()) return;
     if (ui.home && ui.sound_edit == BB_SETS_SCREEN) {
         uint32_t down = ((fm1_in.buttons >> panel.btn[B_SCL]) & 1u) |
                         (((fm1_in.buttons >> panel.btn[B_SAVE]) & 1u) << 1) |
@@ -1294,6 +1317,22 @@ UI_SMALL static void ui_input(void)
         for (k = 0; k < 4u; k++)
             panel_enc(EN_K1 + k);
     }
+#if BEATBOX
+    if (ui.home && !rec_wait && !ft_on && (s=panel_enc(EN_SELECT))) {
+        if (!ui.sound_edit) {
+            trk[BB_LEAD].p[P_LEVEL]=(int16_t)clamp(trk[BB_LEAD].p[P_LEVEL]+s,0,127);
+            char v[12]; fmt_int(v,trk[BB_LEAD].p[P_LEVEL]); ui_say("LEAD LEVEL ",v);
+        } else if (ui.sound_edit==BB_SOUND_SCREEN && !is_drum(TSEL)) {
+            bb_sound_bank=(uint8_t)clamp(bb_sound_bank+s,0,2); ui.force=1;
+        } else if (ui.sound_edit==BB_SETUP_SCREEN) {
+            beatbox_knob(2,s);
+        } else if (ui.sound_edit==BB_FX_SCREEN) {
+            beatbox_knob(2,s); beatbox_knob(3,s);
+        } else if (is_drum(TSEL)) {
+            drum_lane=(uint8_t)clamp((int)drum_lane+s,0,7); audition_lane(drum_lane);
+        }
+    }
+#endif
     if ((s = panel_enc(EN_SELECT)) != 0 && (rec_wait || ft_on || !page_walk(s))) {   /* SELECT: the pages of the
                                                      * family shown, else (and on the REC screen) the tempo */
         song.g[G_BPM] = (int16_t)clamp(song.g[G_BPM] + accel(EN_SELECT, s, 200), GP[G_BPM].min, GP[G_BPM].max);

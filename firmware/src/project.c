@@ -22,6 +22,7 @@
 #define UI_SMALL                                   /* (gfx.c: minsize on the device; a test alone: nothing) */
 #endif
 #if BEATBOX
+#define PROJ_MACROLAB 0x3242424Cu             /* LBB2: protects new voices from old readers */
 #define PROJ_MAGIC 0x3142424Cu                 /* LBB1, Beatbox instrument IDs and player modes */
 #else
 #define PROJ_MAGIC 0x46554E35u                 /* FUN5, SLOOP format 5 */
@@ -336,7 +337,17 @@ UI_SMALL static uint32_t proj_hash(const void *p, uint32_t n)   /* FNV-1a over n
     return s;
 }
 UI_SMALL static uint32_t proj_sum(const project_t *p) { return proj_hash(p, sizeof *p - 4u); }
-UI_SMALL static int proj_ok(const project_t *q) { return q->magic == PROJ_MAGIC && q->size == sizeof *q && q->sum == proj_sum(q); }
+UI_SMALL static int proj_ok(const project_t *q)
+{
+#if BEATBOX
+    if (q->magic != PROJ_MAGIC && q->magic != PROJ_MACROLAB) return 0;
+    for (uint32_t k = 0; k < NPART; ++k)
+        if (q->t[k].engine >= (q->magic == PROJ_MAGIC ? 2u : NENGINES)) return 0;
+#else
+    if (q->magic != PROJ_MAGIC) return 0;
+#endif
+    return q->size == sizeof *q && q->sum == proj_sum(q);
+}
 
 /* ---- old formats -> format 5 */
 /* an old step into a synth step (no level, no ratchet) */
@@ -656,6 +667,8 @@ UI_SMALL static void proj_capture(project_t *p)        /* what is playing now, a
     p->sel = song.sel;
     p->drdly = (uint8_t)song.g[G_DRDLY];
 #if BEATBOX
+    for (i = 0; i < NPART; i++)
+        if (trk[i].eng_req >= 2u) p->magic = PROJ_MACROLAB;
     p->rsv[0] = beatbox_modes;
     p->rsv[1] = beatbox_gates;
 #else
@@ -867,6 +880,7 @@ UI_SMALL static void project_apply(const project_t *p)
 {
     uint32_t k;
 #if BEATBOX
+    bb_active_user = 16;
     bb_work_name[0] = 0;
 #endif
     transport_req = 2;
@@ -983,7 +997,7 @@ static const char *bb_user_title(uint32_t index)
 static void bb_user_focus(uint32_t index, const char *name)
 {
     if (name) str_cpy(bb_work_name, name, sizeof bb_work_name);
-    bb_user_cursor = (uint8_t)index;
+    bb_user_cursor = bb_active_user = (uint8_t)index;
     bb_picker_user = 1;
     go_home();
 }
@@ -1047,7 +1061,7 @@ static uint32_t bb_set_save(uint32_t index, int replace, const char *name)
     int rc = bb_user_save(index, label, &autosave_buf);
     if (rc) return rc == -8 ? 7u : 4u;
     str_cpy(bb_work_name, label, sizeof bb_work_name);
-    bb_user_cursor = (uint8_t)index;
+    bb_user_cursor = bb_active_user = (uint8_t)index;
     bb_picker_user = 1;
     return 0;
 #else
@@ -1063,6 +1077,7 @@ static uint32_t bb_set_clear(uint32_t index)
     if (state != 1u) return state ? 7u : 6u;
 #if FELUCCA_FLASH
     int rc = bb_user_clear(index);
+    if (!rc && bb_active_user == index) bb_active_user = 16;
     return rc == 0 ? 0u : rc == -8 ? 7u : 4u;
 #else
     return 7;
@@ -1155,7 +1170,7 @@ UI_SMALL static void autosave_tick(void)                /* main loop */
         return;
     autosave_checked = now;
 #if BEATBOX
-    if (!beatbox_storage_writable(OBJ_AUTOSAVE)) return;
+    if (!bb_resume_storage()) return;
 #endif
     proj_capture(&autosave_buf);
     h = proj_sig(&autosave_buf);
@@ -1174,11 +1189,18 @@ UI_SMALL static void autosave_resume(void)              /* power-on: the project
     int n;
     if (!flash_ok)
         return;
+#if BEATBOX
+    if (!bb_resume_storage()) return;
+#endif
     n = st_load(OBJ_AUTOSAVE, &proj_tmp, sizeof proj_tmp);
     if (!proj_import(q, &proj_tmp, n))
         return;
     proj_x10_load(OBJ_AUTOSAVE, q);                    /* (after Clipper 1.2) its 1.0 block */
     autosave_hash = proj_sig(q);
+#if BEATBOX
+    bb_work_name[0] = 0;
+    bb_active_user = 16;
+#endif
     proj_apply(q, 1);
     song.sel = (uint8_t)(q->sel < NTRK && !CLIPPER_SYNTH ? q->sel : 0u);
     for (n = 0; n < NPART; n++)

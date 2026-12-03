@@ -1,258 +1,258 @@
 {
   "sets": [
     {
-      "name": "Bass and Arp",
-      "file": "01-bass-and-arp.bin",
-      "sha256": "9c0f9219b34fc92cbe46b068870bf5bb2fc4e8a2725f184ec840cd4adf46fcb8",
+      "name": "Undertow",
+      "file": "01-undertow.bin",
+      "sha256": "0899cbab2739540bf876807ee5e6153fefcb32e941589f31944c8990db73ec88",
       "slot": 1,
-      "key": "C minor",
-      "style": "Bass and arp",
-      "play": "Hold C and G on the LinnStrument for Ace's two-octave eighth-note arp.",
-      "bpm": 100,
-      "sounds": [
-        "OCTAVE BASS",
-        "TORN WIRE",
-        "RUBBER BASS"
-      ],
-      "lead_mode": "ARP"
-    },
-    {
-      "name": "Dock Pocket",
-      "file": "02-dock-pocket.bin",
-      "sha256": "704f83e8fdc97f5a68d0f56d7fe61adc2598766c168522d135b8a225f74048a7",
-      "slot": 2,
-      "key": "D Dorian",
-      "style": "Swung organ pocket",
-      "play": "Answer the two-bar bass line on RIBBON LEAD between organ stabs.",
-      "bpm": 99,
-      "sounds": [
-        "RUBBER BASS",
-        "PAPER ORGAN",
-        "RIBBON LEAD"
-      ],
-      "lead_mode": "NOTES"
-    },
-    {
-      "name": "Sounding Line",
-      "file": "03-sounding-line.bin",
-      "sha256": "2520880fd096c99d6ecdf85083410f68576a9b8ad89fdadc55957a355ad2ff35",
-      "slot": 3,
-      "key": "E Dorian",
-      "style": "Spacious dub",
-      "play": "Drop the kit with K1, let the offbeat organ repeats ring, then answer the deep bass on ROUND REED.",
-      "bpm": 78,
-      "sounds": [
-        "TAPE BASS",
-        "PAPER ORGAN",
-        "ROUND REED"
-      ],
-      "lead_mode": "NOTES"
-    },
-    {
-      "name": "Tide Room",
-      "file": "04-tide-room.bin",
-      "sha256": "dd53795d4d2cb46cd3bdb04cd1319f504ec4558d2a4df43713c2be4ccd09c981",
-      "slot": 4,
-      "key": "E minor",
-      "style": "Ambient",
-      "play": "Let a single high COPPER BELL note ring against the string-like pad.",
-      "bpm": 70,
-      "sounds": [
-        "OCTAVE BASS",
-        "SLOW AIR PAD",
-        "COPPER BELL"
-      ],
-      "lead_mode": "NOTES"
-    },
-    {
-      "name": "Broken Steps",
-      "file": "05-broken-steps.bin",
-      "sha256": "afbcc0214d052fc4f98d2f7d37d16257aef0f104adc8a64bb4d1c0fa7ab71356",
-      "slot": 5,
-      "key": "G minor",
-      "style": "Broken beat",
-      "play": "Bow a sustained note over the syncopation. The second bar moves the kick away from beat three.",
-      "bpm": 133,
-      "sounds": [
-        "PICK BASS",
-        "RELAY CLAV",
-        "BOWED WIRE"
-      ],
-      "lead_mode": "NOTES"
-    },
-    {
-      "name": "Glass Orchard",
-      "file": "06-glass-orchard.bin",
-      "sha256": "b7b73cf6167c6e526ddd970ede398b1cfdf6d34ea03fd5a33f8fd156e4474991",
-      "slot": 6,
-      "key": "F major",
-      "style": "Chamber waltz",
-      "play": "A two-bar waltz. Sustain the string lead across the mallet's short answers.",
-      "bpm": 92,
-      "sounds": [
-        "OCTAVE BASS",
-        "WOOD MALLET",
-        "SILK STRING"
-      ],
-      "lead_mode": "NOTES"
-    },
-    {
-      "name": "Palm Wire",
-      "file": "07-palm-wire.bin",
-      "sha256": "5c4607701ad2891f86f5ef58cb50347892281cbaddd19326a66177579e82ad9f",
-      "slot": 7,
-      "key": "A Dorian",
-      "style": "Interlocking highlife",
-      "play": "Phrase the brass in the gaps between the plucked double-stops and rim accents.",
-      "bpm": 114,
-      "sounds": [
-        "TAPE BASS",
-        "KORA PLUCK",
-        "BRASS SWELL"
-      ],
-      "lead_mode": "NOTES"
-    },
-    {
-      "name": "Night Tram",
-      "file": "08-night-tram.bin",
-      "sha256": "c31ed09e489214e1f39be263870c7813589a69ce6229cd1897074c7c05117842",
-      "slot": 8,
       "key": "D minor",
-      "style": "Electro",
-      "play": "Hold the ribbon lead, then push Y upward against the short alternating bass notes.",
-      "bpm": 121,
+      "style": "Deep dub",
+      "play": "Play HANG DING on track 4.",
+      "bpm": 76,
       "sounds": [
-        "GROWL BASS",
-        "PAPER ORGAN",
-        "RIBBON LEAD"
+        "SUB FLOOR",
+        "DUB STAB",
+        "HANG DING"
       ],
       "lead_mode": "NOTES"
     },
     {
-      "name": "Wool and Wire",
-      "file": "09-wool-and-wire.bin",
-      "sha256": "2ec31b66a93d5c8e96b81078d36f62974de22a3c831e44da8978e3f4948bee10",
-      "slot": 9,
-      "key": "A minor",
-      "style": "Slow chamber ambient",
-      "play": "Play a single long flute note over the choir's three-bar swell. K1 removes the percussion.",
-      "bpm": 62,
-      "sounds": [
-        "OCTAVE BASS",
-        "CHOIR LOOM",
-        "FLUTE AIR"
-      ],
-      "lead_mode": "NOTES"
-    },
-    {
-      "name": "Odd Meridian",
-      "file": "10-odd-meridian.bin",
-      "sha256": "92559a499f036bdad9d91d6b1260c2b37e94e77d1375866dc4fee8a7927ec14a",
-      "slot": 10,
-      "key": "E Mixolydian",
-      "style": "Seven-eight",
-      "play": "Count 3+2+2 in eighths. Hold two fingers for the coupled NoteFold lead.",
-      "bpm": 108,
-      "sounds": [
-        "RUBBER BASS",
-        "ROSE KEYS",
-        "DUET LEAD"
-      ],
-      "lead_mode": "NOTES"
-    },
-    {
-      "name": "Lantern Arp",
-      "file": "11-lantern-arp.bin",
-      "sha256": "0a8d35690ec7e79159ecd83db997b688f325d9de9031faa1e141caa385f75034",
-      "slot": 11,
-      "key": "C major",
-      "style": "Motorik arpeggio",
-      "play": "Hold C, E and G on track 4 for an up/down sixteenth-note arp. One finger plays a repeated figure.",
-      "bpm": 103,
-      "sounds": [
-        "TAPE BASS",
-        "ORBIT PAD",
-        "ICE CHIMES"
-      ],
-      "lead_mode": "ARP"
-    },
-    {
-      "name": "Ember Wheels",
-      "file": "12-ember-wheels.bin",
-      "sha256": "a00f9f8ad90ae8f059308c2de930c8c7b6031e739a0123a4de3a98ce289b5e4f",
-      "slot": 12,
-      "key": "F Dorian",
-      "style": "Organ house",
-      "play": "The organ moves from Fm9 to Bb13. Let the reed solo breathe above its offbeat stabs.",
-      "bpm": 118,
-      "sounds": [
-        "PICK BASS",
-        "PAPER ORGAN",
-        "ROUND REED"
-      ],
-      "lead_mode": "NOTES"
-    },
-    {
-      "name": "Chalk Circuit",
-      "file": "13-chalk-circuit.bin",
-      "sha256": "504348d3f3ab2fdba886143884523e4bb502ca8a4b853e7f39aac3ff097f2b6a",
-      "slot": 13,
-      "key": "B minor",
-      "style": "Half-time breaks",
-      "play": "Place the lead across the long half-time snare; its bow attack can carry across a bar line.",
-      "bpm": 149,
-      "sounds": [
-        "GROWL BASS",
-        "BAMBOO HIT",
-        "BOWED WIRE"
-      ],
-      "lead_mode": "NOTES"
-    },
-    {
-      "name": "Rain on Copper",
-      "file": "14-rain-on-copper.bin",
-      "sha256": "dabc9ed5c2558e0f0048abaacaf5fdf63e644d9ed21a6c08a7a180ce6f9ee7a6",
-      "slot": 14,
-      "key": "G Dorian",
-      "style": "Three-bar trip-hop",
-      "play": "Let a struck gong decay over the electric piano. The third bar answers the first two instead of repeating them.",
+      "name": "Basement Air",
+      "file": "02-basement-air.bin",
+      "sha256": "b09755caae8ac0a8a072c2c88f5497c35ae67f4b8dc4b85e837adf3718bf1e0b",
+      "slot": 2,
+      "key": "F minor",
+      "style": "Half-time",
+      "play": "Play THROAT on track 4.",
       "bpm": 84,
       "sounds": [
         "OCTAVE BASS",
-        "ROSE KEYS",
-        "LUNAR GONG"
+        "WET TAPE",
+        "THROAT"
       ],
       "lead_mode": "NOTES"
     },
     {
-      "name": "Half Moon Samba",
-      "file": "15-half-moon-samba.bin",
-      "sha256": "1ee276092f0aadefe29ed0c360446ff50de47b9c6f655950cc9e337468897c75",
-      "slot": 15,
-      "key": "C Mixolydian",
-      "style": "Samba-funk",
-      "play": "Play the flute over the clavinet's clipped double-stops and the rim's two-bar answer.",
-      "bpm": 115,
+      "name": "After Pressure",
+      "file": "03-after-pressure.bin",
+      "sha256": "a905168760123305fc877e774237042082ccabb9b8344abf2a294bdf33f17365",
+      "slot": 3,
+      "key": "E Dorian",
+      "style": "Dub",
+      "play": "Play HOLLOW PIPE on track 4.",
+      "bpm": 80,
       "sounds": [
-        "PICK BASS",
-        "RELAY CLAV",
+        "SUB FLOOR",
+        "WORN EP",
+        "HOLLOW PIPE"
+      ],
+      "lead_mode": "NOTES"
+    },
+    {
+      "name": "Slab",
+      "file": "04-slab.bin",
+      "sha256": "558f1774df73350bcd49f20fe44140867c2f70ae024f7cb591466ffa01855770",
+      "slot": 4,
+      "key": "C minor",
+      "style": "Dirge",
+      "play": "Play BOWED IRON on track 4.",
+      "bpm": 68,
+      "sounds": [
+        "GROWL BASS",
+        "LOW FOG",
+        "BOWED IRON"
+      ],
+      "lead_mode": "NOTES"
+    },
+    {
+      "name": "First Light",
+      "file": "05-first-light.bin",
+      "sha256": "abfaa1679c77437ad285d90333eb55a0164ea7a7a0e3453c20dd1e08e7dfaaac",
+      "slot": 5,
+      "key": "E minor",
+      "style": "Uplift",
+      "play": "Play CINDER on track 4.",
+      "bpm": 124,
+      "sounds": [
+        "PULSE BASS",
+        "WET TAPE",
+        "CINDER"
+      ],
+      "lead_mode": "NOTES"
+    },
+    {
+      "name": "Lift Shaft",
+      "file": "06-lift-shaft.bin",
+      "sha256": "45876fefdc6471d4ca52c9e4e86751ff8d4387186dd207fe172a8c5811317a85",
+      "slot": 6,
+      "key": "D Dorian",
+      "style": "Pumping house",
+      "play": "Play DARK BRASS on track 4.",
+      "bpm": 127,
+      "sounds": [
+        "OCTAVE BASS",
+        "DUB STAB",
+        "DARK BRASS"
+      ],
+      "lead_mode": "NOTES"
+    },
+    {
+      "name": "Slipstream",
+      "file": "07-slipstream.bin",
+      "sha256": "813c091a9ffa2d084c1f50f3abc48654d7b490d33f18b7fb8890b7f842bbf92e",
+      "slot": 7,
+      "key": "F minor",
+      "style": "Deep house",
+      "play": "Play GLASS BOW on track 4.",
+      "bpm": 120,
+      "sounds": [
+        "SUB FLOOR",
+        "WORN EP",
+        "GLASS BOW"
+      ],
+      "lead_mode": "NOTES"
+    },
+    {
+      "name": "Headroom",
+      "file": "08-headroom.bin",
+      "sha256": "8cb0c3c19025f8438669d77dfe4cbce16e6c47a8aa8a0e14aa7d2c038d26740e",
+      "slot": 8,
+      "key": "G minor",
+      "style": "Driving house",
+      "play": "Play RIBBON LEAD on track 4.",
+      "bpm": 128,
+      "sounds": [
+        "PULSE BASS",
+        "LOW FOG",
+        "RIBBON LEAD"
+      ],
+      "lead_mode": "NOTES"
+    },
+    {
+      "name": "Cut Through",
+      "file": "09-cut-through.bin",
+      "sha256": "1866b105a65956cee96f2e467ccb8d69cc090de98a529d0eaa06bbe22a43f7a6",
+      "slot": 9,
+      "key": "E minor",
+      "style": "Breakbeat",
+      "play": "Play CINDER on track 4.",
+      "bpm": 134,
+      "sounds": [
+        "PULSE BASS",
+        "ROSE KEYS",
+        "CINDER"
+      ],
+      "lead_mode": "NOTES"
+    },
+    {
+      "name": "Gravel",
+      "file": "10-gravel.bin",
+      "sha256": "1c759a86b227418c8832673d806b4b938e9915e330a9e2a542dfec0115953a17",
+      "slot": 10,
+      "key": "D minor",
+      "style": "Broken beat",
+      "play": "Play HANG DING on track 4.",
+      "bpm": 110,
+      "sounds": [
+        "GROWL BASS",
+        "DUB STAB",
+        "HANG DING"
+      ],
+      "lead_mode": "NOTES"
+    },
+    {
+      "name": "Night Bus",
+      "file": "11-night-bus.bin",
+      "sha256": "28ca09589f9e4e379ee2bba59349c74a5a8948af4fc60a28fd98f0ba046664a8",
+      "slot": 11,
+      "key": "F minor",
+      "style": "Rolling breaks",
+      "play": "Play FLUTE AIR on track 4.",
+      "bpm": 164,
+      "sounds": [
+        "SUB FLOOR",
+        "WET TAPE",
         "FLUTE AIR"
       ],
       "lead_mode": "NOTES"
     },
     {
-      "name": "Last Light",
-      "file": "16-last-light.bin",
-      "sha256": "f47d7ce04a48390928060cd0c3155906d5036dd1a7e919a88e50987ba83a8531",
-      "slot": 16,
-      "key": "A major",
-      "style": "Slow melodic electronica",
-      "play": "The bass falls A\u2013F-sharp\u2013D\u2013E over four bars. Bend into long reed notes as the strings change.",
+      "name": "Needle Drop",
+      "file": "12-needle-drop.bin",
+      "sha256": "21a64d25859d7257a9b0aaaa978b0da587fe4c93cbb962dcfc7c178d3a64fbef",
+      "slot": 12,
+      "key": "D Dorian",
+      "style": "Chill-hop",
+      "play": "Play FELT TINE on track 4.",
       "bpm": 88,
       "sounds": [
-        "TAPE BASS",
-        "SILK STRING",
-        "REED BREATH"
+        "SUB FLOOR",
+        "WORN EP",
+        "FELT TINE"
+      ],
+      "lead_mode": "NOTES"
+    },
+    {
+      "name": "Soft Focus",
+      "file": "13-soft-focus.bin",
+      "sha256": "7aad849e0168a6c5c7e7b9f4e4792ac0505f711a6bbf4e5e699b6310102fdd2f",
+      "slot": 13,
+      "key": "E minor",
+      "style": "Chill-hop",
+      "play": "Play PAN HALO on track 4.",
+      "bpm": 82,
+      "sounds": [
+        "OCTAVE BASS",
+        "ROSE KEYS",
+        "PAN HALO"
+      ],
+      "lead_mode": "NOTES"
+    },
+    {
+      "name": "Long Shadow",
+      "file": "14-long-shadow.bin",
+      "sha256": "206dc8cd4dbf2fd816acf5bb37dd2d690624e4aafcbc73ad927caa327a926c2f",
+      "slot": 14,
+      "key": "C minor",
+      "style": "Dark ambient",
+      "play": "Play HOLLOW PIPE on track 4.",
+      "bpm": 62,
+      "sounds": [
+        "SUB FLOOR",
+        "STEEL VEIL",
+        "HOLLOW PIPE"
+      ],
+      "lead_mode": "NOTES"
+    },
+    {
+      "name": "Warm Stone",
+      "file": "15-warm-stone.bin",
+      "sha256": "ece8993adc3e20b9f6428e579e332c07b19a86d569f3d0e44440a2df268733a1",
+      "slot": 15,
+      "key": "D minor",
+      "style": "Ambient handpan",
+      "play": "Play HANG DING on track 4.",
+      "bpm": 70,
+      "sounds": [
+        "SUB FLOOR",
+        "LOW FOG",
+        "HANG DING"
+      ],
+      "lead_mode": "NOTES"
+    },
+    {
+      "name": "Below Sea",
+      "file": "16-below-sea.bin",
+      "sha256": "35539d15d3b16b8da324d2e670f1f529a1f3c8655752bc084f1b73abe3c0aa19",
+      "slot": 16,
+      "key": "F Dorian",
+      "style": "Drone",
+      "play": "Play WET TAPE on track 4.",
+      "bpm": 66,
+      "sounds": [
+        "SUB FLOOR",
+        "GLASS BOW",
+        "WET TAPE"
       ],
       "lead_mode": "NOTES"
     }

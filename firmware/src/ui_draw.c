@@ -1151,6 +1151,28 @@ static uint8_t vis_on, vis_shown_last, vis_name_t;   /* the visualiser (ui_vis.c
 UI_SMALL static void ui_draw(void)
 {
     ui.frame++;
+#if BEATBOX
+    if (bb_quick > Q_IDLE && bb_quick < Q_DONE) {
+        if (!ui.force) return;
+        char slot[6]={'U',(char)('0'+(bb_quick_slot+1)/10),(char)('0'+(bb_quick_slot+1)%10),0};
+        int init = bb_quick==Q_INIT, choose=bb_quick==Q_CHOOSE;
+        int replace = !init && !choose && bb_user_state(bb_quick_slot)==1;
+        lcd_fill(0,0,240,240,C_BLACK);
+        cv_begin(240,54,C_BLACK);
+        cv_text(8,0,&FONT_S,"HOLD SAVE + SELECT",C_WHITE);
+        cv_text(8,22,&FONT_L,choose?"QUICK":init?"INIT?":replace?"OVERWRITE?":"SAVE?",C_HI);
+        cv_blit(0,12);
+        cv_begin(240,52,C_BLACK);
+        cv_text(8,3,&FONT_S,choose?"LEFT   INIT SET":init?"LOSE WORKING EDITS":slot,C_WHITE);
+        cv_text(8,25,&FONT_S,choose?"RIGHT  SAVE SET":init?"EMPTY STEPS / DRY FX":bb_user_title(bb_quick_slot),TE_G4);
+        cv_blit(0,88);
+        cv_begin(240,48,C_BLACK);
+        if (!choose) cv_text(8,0,&FONT_S,"PAUSE, RIGHT TO CONFIRM",C_HI);
+        cv_text(8,25,&FONT_S,"RELEASE TO CANCEL",C_WHITE);
+        cv_blit(0,174); ui.force=0;
+        return;
+    }
+#endif
     if (!ui.home && page_hidden(ui.page)) {            /* (0.6: the sound left FMX on one of its pages) */
         ui.page = (uint8_t)page_first(PAGES[ui.page].fam);
         page_entered();

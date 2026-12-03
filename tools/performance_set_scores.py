@@ -1,99 +1,102 @@
-"""Hand-authored FM-1 factory scores. Positions and lengths are sixteenths, numbered from one.
-
-Pitched cells use step:length:velocity:note[,note...]. Drums list step numbers,
-with ! for an accent, s for a soft hit and g for a ghost. Tracks are bass/chords/live lead.
-Each named factory sound supplies its native oscillator settings and envelopes.
+"""Four-bar, 4/4 scores for the Mashine playtest. The live part is always open.
+Pitched cells are semitone offsets from the tonic. Two-note voicings leave
+space for MPE polyphony. Rhythm positions below are counted from 1.
 """
+GROOVES = {
+    # kick, snare, closed hat, open hat, last-bar ghost snare
+    "dub":   ("1 11", "9s", "3g 5s 7g 11s 15g", "", "15g"),
+    "low":   ("1 7s 12", "9", "3s 5g 7s 11s 13g 15s", "", "16g"),
+    "house": ("1 5 9 13", "5s 13", "3s 7s 11s", "15s", "16g"),
+    "push":  ("1 5 9 13", "5 13", "2g 4g 6g 8g 10g 12g 14g 16g", "3s 7s 11s 15s", "12g"),
+    "break": ("1 7 11", "5 13 16g", "1g 3s 4g 7s 9g 11s 12g", "15s", "10g"),
+    "roll":  ("1 10 11s", "5 8g 13", "1g 3s 6g 7s 9g 11s 14g 15s", "", "16g"),
+    "hop":   ("1 4s 11", "5s 13", "1g 3s 5g 7s 9g 11s 13g 15s", "", "12g"),
+    "tape":  ("1 7s 10", "5 13s", "3s 7g 11s 14g 15s", "", "8g"),
+    "hush":  ("1s", "", "", "", ""),
+    "slow":  ("1 12s", "9g", "7g 15g", "", "")
+}
+BASS = {
+    # start, length, semitones above chord root
+    "weight": [(1,7,0),(11,5,0)],
+    "dub":    [(1,4,0),(7,2,7),(11,4,0)],
+    "off":    [(3,2,0),(7,2,0),(11,2,0),(15,2,0)],
+    "lift":   [(3,2,0),(7,2,0),(11,2,12),(15,2,0)],
+    "break":  [(1,5,0),(7,2,0),(11,4,7),(15,2,0)],
+    "roll":   [(1,5,0),(7,3,7),(11,5,0)],
+    "late":   [(1,6,0),(10,3,0),(15,2,7)],
+    "hold":   [(1,15,0)],
+}
+CHORDS = {"skank":[(7,1),(15,1)],"float":[(1,14)],"cut":[(4,2),(11,3)],
+          "stab":[(3,2),(11,2)],"air":[(3,11)],"wash":[(1,16)]}
+# root displacement and close-voiced guide tones
+VOICING = {"i":(0,15,19),"m7":(0,15,22),"open":(0,19,26),
+           "VI":(-4,12,15),"VII":(-2,14,17),"iv":(5,12,20),
+           "IV":(5,12,21),"III":(3,10,19)}
+NOTES = "C C# D D# E F F# G G# A A# B".split()
 
-# role order for faders: bass, chords, lead, whole kit; for kit: tune, decay, tone, drive.
-SCORES = [
-    dict(slot=3, name="Sounding Line", style="Spacious dub", key="E Dorian", bpm=78, swing=22, length=64,
-        sounds=["TAPE BASS","PAPER ORGAN","ROUND REED"], levels=[101,94,108,58], gates=[116,41], kit=[55,62,60,7],
-        play="Drop the kit with K1, let the offbeat organ repeats ring, then answer the deep bass on ROUND REED.",
-        bass="1:7:110:E2 10:2:94:B2 15:1:88:D3 17:6:108:E2 26:2:92:G2 30:2:98:B2 33:6:109:A1 41:3:95:E2 47:1:87:G2 49:7:111:E2 58:2:95:D2 62:2:96:B1",
-        chords="7:1:94:G3,B3,F#4 15:1:78:G3,D4,F#4 23:1:86:G3,B3,F#4 31:1:73:B3,D4,G4 39:1:91:G3,C#4,E4 47:1:79:G3,C#4,E4 55:1:93:G3,B3,F#4 63:1:70:B3,D4,F#4",
-        drums={"kick":"1! 11s 17 27 33! 45s 49 59s","snare":"9 25s 41 57s","hat":"3s 7 15g 19s 23 31g 35s 39 47g 51s 55 63g","rim":"14g 30 44g 62","tom":"48s"},
-        edits={"bass":{"P_E4":27,"P_E6":78,"P_ATK":8,"P_REL":45},"chords":{"P_CHOR":18,"P_DLY":77,"P_REV":31},"lead":{"P_DLY":40,"P_REV":38}},
-        global_fx={"G_DTIME":6,"G_DFDBK":76}),
-    dict(slot=5, name="Broken Steps", style="Broken beat", key="G minor", bpm=133, swing=12, length=32,
-        sounds=["PICK BASS","RELAY CLAV","BOWED WIRE"], levels=[109,93,108,57], gates=[69,51], kit=[66,49,81,15],
-        play="Bow a sustained note over the syncopation. The second bar moves the kick away from beat three.",
-        bass="1:2:110:G2 4:1:85:D3 7:2:100:F2 10:1:90:G2 13:2:102:Bb2 16:1:86:A2 18:2:111:G2 22:1:92:D3 24:1:86:F3 26:3:106:Eb2 31:1:98:F2",
-        chords="3:1:94:Bb3,D4,A4 8:1:82:A3,C4,F4 12:2:90:Bb3,D4,G4 17:1:91:G3,Bb3,D4 23:1:82:A3,C4,F4 28:2:94:G3,Bb3,Eb4",
-        drums={"kick":"1! 4 7 12s 18! 22 26 31s","snare":"5! 9g 13 17g 21 24s 29! 32g","hat":"1s 3 6g 7 10 11s 15 16g 18s 19 22g 23 27 30g 31","open":"12s 28","rim":"8g 25s"}, edits={"lead":{"P_ATK":47,"P_REL":62}}),
-    dict(slot=6, name="Glass Orchard", style="Chamber waltz", key="F major", bpm=92, swing=0, length=24,
-        sounds=["OCTAVE BASS","WOOD MALLET","SILK STRING"], levels=[100,94,105,43], gates=[100,67], kit=[54,54,56,2],
-        play="A two-bar waltz. Sustain the string lead across the mallet's short answers.",
-        bass="1:5:97:F2 9:2:84:C3 13:4:96:D2 19:2:86:A2 22:2:83:C3",
-        chords="5:2:92:A3,C4,G4 9:2:83:A3,C4,F4 16:2:89:A3,D4,F4 20:3:85:G3,Bb3,E4",
-        drums={"kick":"1 13s","rim":"5s 9 17s 21","hat":"3g 7s 11s 15g 19s 23s","tom":"24g"},
-        edits={"chords":{"P_REV":42,"P_DLY":20},"lead":{"P_CHOR":31,"P_REV":44}}),
-    dict(slot=7, name="Palm Wire", style="Interlocking highlife", key="A Dorian", bpm=114, swing=5, length=32,
-        sounds=["TAPE BASS","KORA PLUCK","BRASS SWELL"], levels=[104,94,107,52], gates=[84,69], kit=[69,44,77,4],
-        play="Phrase the brass in the gaps between the plucked double-stops and rim accents.",
-        bass="1:2:106:A2 5:1:92:E3 8:2:99:G2 12:2:94:A2 15:1:88:C3 17:3:108:D2 22:1:93:A2 25:2:100:D3 29:2:94:E2 32:1:87:G2",
-        chords="2:1:92:C4,E4 5:1:83:B3,E4 8:1:94:C4,G4 11:1:81:B3,D4 15:1:88:E4,A4 18:1:94:F#3,A3 21:1:82:A3,E4 24:1:96:C4,F#4 27:1:84:A3,D4 31:1:87:B3,E4",
-        drums={"kick":"1! 8 11s 17! 24 27","clap":"5s 13 21s 29","rim":"1 7 13 19 23 29","cowbell":"4s 10s 16s 22s 26s","hat":"3s 7s 11 15s 19s 23 27s 31s","tom":"32s"},
-        edits={"lead":{"P_ATK":29}}),
-    dict(slot=8, name="Night Tram", style="Electro", key="D minor", bpm=121, swing=0, length=32,
-        sounds=["GROWL BASS","PAPER ORGAN","RIBBON LEAD"], levels=[101,82,103,53], gates=[68,42], kit=[66,45,78,12],
-        play="Hold the ribbon lead, then push Y upward against the short alternating bass notes.",
-        bass="1:2:108:D2 4:1:93:D3 6:1:87:A2 8:1:95:C3 10:2:105:D2 14:1:93:F2 16:1:84:A2 17:3:108:Bb1 22:1:93:F2 24:1:89:A2 26:2:106:C2 29:1:91:G2 31:1:95:C3",
-        chords="3:1:88:F3,A3,E4 11:1:93:A3,C4,F4 15:1:74:F3,A3,D4 19:2:92:F3,A3,D4 25:1:77:E3,G3,C4 30:1:92:E3,Bb3,D4",
-        drums={"kick":"1! 4 9! 11 17! 20 25! 31s","snare":"5 13! 21 29!","clap":"13s 29s","hat":"1s 3 5s 7 9s 11 13s 15 17s 19 21s 23 25s 27 29s 31","open":"8s 24 32g"},
-        edits={"lead":{"P_CHOR":29,"P_DLY":24}}),
-    dict(slot=9, name="Wool and Wire", style="Slow chamber ambient", key="A minor", bpm=62, swing=0, length=48,
-        sounds=["OCTAVE BASS","CHOIR LOOM","FLUTE AIR"], levels=[99,83,105,34], gates=[118,125], kit=[49,76,40,0],
-        play="Play a single long flute note over the choir's three-bar swell. K1 removes the percussion.",
-        bass="1:13:87:A2 17:7:88:F2 26:5:82:C3 33:11:88:G2 46:2:75:E2",
-        chords="1:15:90:G3,C4,E4 17:14:92:A3,C4,E4 33:14:88:G3,B3,D4",
-        drums={"tom":"11g 39s","open":"24g","rim":"47g"},
-        edits={"bass":{"P_E6":5,"P_ATK":44,"P_REL":71},"chords":{"P_CHOR":42,"P_REV":56},"lead":{"P_REV":53,"P_DLY":29}}),
-    dict(slot=10, name="Odd Meridian", style="Seven-eight", key="E Mixolydian", bpm=108, swing=0, length=28,
-        sounds=["RUBBER BASS","ROSE KEYS","DUET LEAD"], levels=[108,89,104,51], gates=[83,94], kit=[62,50,69,7],
-        play="Count 3+2+2 in eighths. Hold two fingers for the coupled NoteFold lead.",
-        bass="1:3:108:E2 5:1:92:B2 7:2:104:D3 11:2:100:A2 15:4:105:E2 21:2:103:A2 24:1:89:C#3 25:3:98:B2",
-        chords="1:3:89:G#3,D4,F#4 7:2:91:A3,D4,F#4 12:2:83:C#4,E4,A4 16:3:91:G#3,B3,E4 21:2:90:A3,C#4,E4 25:3:88:A3,B3,F#4",
-        drums={"kick":"1! 7 11 15! 21 25","snare":"7s 11 21 25!","hat":"1s 3 5s 7 9s 11 13s 15s 17 19s 21 23s 25 27s","rim":"6g 14s 20g 28s"},
-        edits={"lead":{"P_DLY":28}}),
-    dict(slot=11, name="Lantern Arp", style="Motorik arpeggio", key="C major", bpm=103, swing=0, length=32,
-        sounds=["TAPE BASS","ORBIT PAD","ICE CHIMES"], levels=[105,80,115,47], gates=[98,118], kit=[62,43,60,3],
-        play="Hold C, E and G on track 4 for an up/down sixteenth-note arp. One finger plays a repeated figure.",
-        lead_arp=[3,2,2,76], bass="1:4:105:C2 7:2:91:G2 11:2:99:E2 15:1:84:B2 17:4:106:A1 23:2:94:E2 27:2:99:G2 31:1:86:B2",
-        chords="1:12:87:G3,B3,E4 17:7:89:G3,C4,E4 25:7:86:G3,B3,D4",
-        drums={"kick":"1 9 17 25","rim":"5s 13 21s 29","hat":"3s 7 11s 15 19s 23 27s 31","open":"16g 32g"},
-        edits={"lead":{"P_DLY":31,"P_REV":34,"P_REL":59}}),
-    dict(slot=12, name="Ember Wheels", style="Organ house", key="F Dorian", bpm=118, swing=16, length=32,
-        sounds=["PICK BASS","PAPER ORGAN","ROUND REED"], levels=[108,83,111,56], gates=[84,54], kit=[60,55,69,11],
-        play="The organ moves from Fm9 to Bb13. Let the reed solo breathe above its offbeat stabs.",
-        bass="2:2:103:F2 6:1:90:C3 8:1:96:Eb3 10:2:105:F2 14:2:99:Ab2 18:2:106:Bb1 22:1:94:F2 24:1:86:Ab2 26:2:109:Bb2 30:1:92:D3 32:1:87:C3",
-        chords="3:2:89:Ab3,Eb4,G4 7:1:79:C4,Eb4,G4 11:2:92:Ab3,Eb4,G4 15:1:80:Ab3,C4,F4 19:2:92:Ab3,D4,G4 23:1:80:D4,F4,G4 27:2:95:Ab3,D4,G4 31:1:78:Ab3,D4,F4",
-        drums={"kick":"1! 5 9 13 17! 21 25 29","clap":"5 13! 21 29!","hat":"1g 3 7s 9g 11 15s 17g 19 23s 25g 27 31s","open":"7s 15 23s 31","rim":"12g 28g"},
-        edits={"chords":{"P_DLY":19,"P_CHOR":26}}),
-    dict(slot=13, name="Chalk Circuit", style="Half-time breaks", key="B minor", bpm=149, swing=3, length=32,
-        sounds=["GROWL BASS","BAMBOO HIT","BOWED WIRE"], levels=[101,100,108,54], gates=[89,64], kit=[68,42,79,15],
-        play="Place the lead across the long half-time snare; its bow attack can carry across a bar line.",
-        bass="1:5:109:B1 8:1:87:F#2 11:2:104:A2 15:1:90:B2 18:3:106:G2 23:1:88:D3 25:3:102:F#2 30:1:91:A2 32:1:84:F#2",
-        chords="4:1:93:D4,F#4 7:1:83:A3,D4 12:1:97:B3,F#4 16:1:79:D4,A4 20:1:96:B3,D4 24:1:83:G3,B3 27:1:94:A3,C#4 31:1:81:A3,F#4",
-        drums={"kick":"1! 7s 12 16g 18! 22 28 31s","snare":"9! 14g 16s 25! 30g 32g","hat":"1s 3 6g 7 9s 11 12g 15 17s 19 21g 23 25s 27 29g 30s 31","open":"8s 24s","tom":"32s"}),
-    dict(slot=14, name="Rain on Copper", style="Three-bar trip-hop", key="G Dorian", bpm=84, swing=23, length=48,
-        sounds=["OCTAVE BASS","ROSE KEYS","LUNAR GONG"], levels=[100,88,115,49], gates=[104,102], kit=[57,66,56,9],
-        play="Let a struck gong decay over the electric piano. The third bar answers the first two instead of repeating them.",
-        bass="1:5:103:G2 8:2:87:D3 12:3:98:F2 17:5:103:C2 24:2:93:G2 28:3:98:E2 33:6:101:E2 41:3:96:D2 46:2:88:F2",
-        chords="2:6:86:Bb3,F4,A4 11:4:85:A3,D4,G4 18:7:88:Bb3,E4,G4 29:2:75:G3,C4,E4 34:5:84:G3,Bb3,D4 42:5:86:A3,C4,F4",
-        drums={"kick":"1 10s 14 17! 28 33 40s 46","snare":"5s 13 21s 29 37 45s","hat":"3s 7g 11s 15 19g 23s 27 31g 35s 39g 43s 47","rim":"9g 25g 44s","open":"32g"},
-        edits={"lead":{"P_DLY":39,"P_REV":47}}),
-    dict(slot=15, name="Half Moon Samba", style="Samba-funk", key="C Mixolydian", bpm=115, swing=7, length=32,
-        sounds=["PICK BASS","RELAY CLAV","FLUTE AIR"], levels=[107,94,105,51], gates=[80,54], kit=[65,48,76,4],
-        play="Play the flute over the clavinet's clipped double-stops and the rim's two-bar answer.",
-        bass="1:2:105:C2 4:1:91:G2 7:2:99:Bb2 10:1:86:G2 13:2:105:C3 16:1:85:E2 17:2:104:F2 20:1:91:C3 23:2:98:A2 27:2:100:G2 30:1:89:Bb2 32:1:84:G2",
-        chords="2:1:92:E4,Bb4 5:1:83:G3,E4 8:1:95:E4,A4 12:1:83:G3,Bb3 15:1:85:E4,G4 18:1:93:A3,E4 21:1:83:F4,A4 24:1:90:A3,C4 28:1:85:Bb3,D4 31:1:86:G3,Bb3",
-        drums={"kick":"1 4s 9 12s 17 20s 25 28s","rim":"1 7 13 21 25","hat":"2g 3s 6g 7 10g 11s 14g 15 18g 19s 22g 23 26g 27s 30g 31","tom":"8s 16g 24s 32","cowbell":"5s 11g 19s 29s"}),
-    dict(slot=16, name="Last Light", style="Slow melodic electronica", key="A major", bpm=88, swing=8, length=64,
-        sounds=["TAPE BASS","SILK STRING","REED BREATH"], levels=[102,83,104,44], gates=[110,121], kit=[55,61,63,3],
-        play="The bass falls A–F-sharp–D–E over four bars. Bend into long reed notes as the strings change.",
-        bass="1:8:101:A2 12:3:89:E2 17:7:102:F#2 27:3:91:C#3 33:9:103:D2 46:2:88:A2 49:7:101:E2 59:3:91:B2",
-        chords="1:14:87:G#3,C#4,E4 17:13:88:A3,C#4,E4 33:14:90:A3,C#4,F#4 49:8:88:G#3,B3,E4 59:5:83:A3,B3,E4",
-        drums={"kick":"1 12s 17 29s 33 45s 49 61s","rim":"9s 25 41s 57","hat":"3s 7g 11s 15g 19s 23g 27s 31g 35s 39g 43s 47g 51s 55g 59s 63g","open":"32g 64g"},
-        edits={"chords":{"P_CHOR":44,"P_REV":53},"lead":{"P_DLY":42,"P_REV":49}}),
+# title, key, tempo, feel, rhythm, swing, harmony, bass figure, chord rhythm,
+# bass / chord / lead presets. DRUMS is Circuit 8 in every set.
+ARRANGEMENTS = [
+ ("Undertow","D minor",76,"Deep dub","dub",5,"i i m7 VII","weight","skank","SUB FLOOR","DUB STAB","HANG DING"),
+ ("Basement Air","F minor",84,"Half-time","low",3,"i i VI VI","late","air","OCTAVE BASS","WET TAPE","THROAT"),
+ ("After Pressure","E Dorian",80,"Dub","low",6,"i m7 IV IV","dub","skank","SUB FLOOR","WORN EP","HOLLOW PIPE"),
+ ("Slab","C minor",68,"Dirge","slow",0,"i i VI i","hold","float","GROWL BASS","LOW FOG","BOWED IRON"),
+ ("First Light","E minor",124,"Uplift","house",0,"i VI III VII","off","air","PULSE BASS","WET TAPE","CINDER"),
+ ("Lift Shaft","D Dorian",127,"Pumping house","push",0,"m7 i IV VII","lift","stab","OCTAVE BASS","DUB STAB","DARK BRASS"),
+ ("Slipstream","F minor",120,"Deep house","house",4,"i m7 VI VII","off","cut","SUB FLOOR","WORN EP","GLASS BOW"),
+ ("Headroom","G minor",128,"Driving house","push",0,"i i VI VII","off","float","PULSE BASS","LOW FOG","RIBBON LEAD"),
+ ("Cut Through","E minor",134,"Breakbeat","break",2,"i i VII VII","break","cut","PULSE BASS","ROSE KEYS","CINDER"),
+ ("Gravel","D minor",110,"Broken beat","roll",5,"m7 i iv VII","roll","stab","GROWL BASS","DUB STAB","HANG DING"),
+ ("Night Bus","F minor",164,"Rolling breaks","roll",0,"i VI i VII","weight","float","SUB FLOOR","WET TAPE","FLUTE AIR"),
+ ("Needle Drop","D Dorian",88,"Chill-hop","hop",9,"m7 m7 IV IV","late","air","SUB FLOOR","WORN EP","FELT TINE"),
+ ("Soft Focus","E minor",82,"Chill-hop","tape",8,"i VI iv VII","dub","float","OCTAVE BASS","ROSE KEYS","PAN HALO"),
+ ("Long Shadow","C minor",62,"Dark ambient","hush",0,"i open VI VI","hold","wash","SUB FLOOR","STEEL VEIL","HOLLOW PIPE"),
+ ("Warm Stone","D minor",70,"Ambient handpan","slow",0,"open i VI VII","hold","float","SUB FLOOR","LOW FOG","HANG DING"),
+ ("Below Sea","F Dorian",66,"Drone","hush",0,"i open IV open","hold","wash","SUB FLOOR","GLASS BOW","WET TAPE"),
 ]
+
+# Bass, chords, lead, drums. Tuned against four-bar native stem renders.
+FADERS = [
+    (88,100,108,49),(94,76,89,46),(89,101,87,45),(86,71,95,34),
+    (103,78,94,36),(100,94,92,37),(94,93,90,37),(102,72,88,36),
+    (99,86,94,38),(92,94,108,44),(89,74,91,40),(89,85,111,44),
+    (94,83,111,44),(81,76,86,32),(80,72,106,32),(81,69,92,31)
+]
+
+def note(n):
+    return NOTES[n % 12] + str(n // 12 - 1)
+
+def score(slot, layout):
+    title,key,bpm,style,beat,swing,changes,bfig,cfig,bass,chords,lead = layout
+    tonic = 36 + NOTES.index(key.split()[0])
+    bass_line, chord_line = [], []
+    drums = {lane:[] for lane in ("kick","snare","hat","open")}
+    kick,snare,hat,opened,fill = GROOVES[beat]
+    for bar,chord in enumerate(changes.split()):
+        offset = bar * 16
+        root,a,b = VOICING[chord]
+        for j,(step,duration,interval) in enumerate(BASS[bfig]):
+            pitch = tonic + root + interval
+            if bfig == "off" and bar == 3 and step == 15:
+                pitch += 12
+            velocity = (100,84,92,81)[j]
+            bass_line.append(f"{offset+step}:{duration}:{velocity}:{note(pitch)}")
+        for j,(step,duration) in enumerate(CHORDS[cfig]):
+            velocity = 63 if j else 74
+            chord_line.append(f"{offset+step}:{duration}:{velocity}:{note(tonic+a)},{note(tonic+b)}")
+        rhythm = [kick, snare + (" "+fill if bar==3 else ""), hat, opened]
+        if beat=="hush" and bar%2:
+            rhythm[0]=""
+        for lane,items in zip(drums,rhythm):
+            for token in items.split():
+                digit=token.rstrip("!sg")
+                drums[lane].append(str(offset+int(digit))+token[len(digit):])
+    return dict(slot=slot,name=title,key=key,bpm=bpm,style=style,play="Play "+lead+" on track 4.",
+                sounds=[bass,chords,lead],length=64,swing=swing,kit=[61,48,48,5],
+                levels=FADERS[slot-1],
+                global_fx={"G_DUCK":40 if beat in ("house","push") else 0},
+                gates=[94 if bfig=="hold" else 83,88],
+                drums={k:" ".join(v) for k,v in drums.items()},bass=" ".join(bass_line),
+                chords=" ".join(chord_line))
+
+SCORES = [score(i, layout) for i,layout in enumerate(ARRANGEMENTS,1)]

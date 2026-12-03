@@ -189,5 +189,48 @@ int main(int argc, char **argv)
     assert(bankhash == st_crc32(nor + 0xa0000, 3 * 0x14000));
     assert(legacy == st_crc32(nor + 0x97000, 8 * 4096) && cache == st_crc32(proj_slot, sizeof proj_slot));
     puts("16 native factory projects, USB list/recall, panel browse/cancel, blank user sets, save/read/load/clear, sample protection and legacy P1-P4 passed.");
+    /* Hold SAVE, move, release: nothing destructive. Even a fast
+     * second detent in one spin cannot acknowledge an overwrite. */
+    go_home(); transport_req=2; audio_blocks(1);
+    bb_factory_load(0); audio_blocks(1);
+    uint32_t save_bit = 1u << panel.btn[B_SAVE];
+    fm1_in.buttons = save_bit; ui_frame(); dial(EN_SELECT, -1);
+    assert(bb_quick == Q_INIT);
+    fm1_in.buttons = 0; ui_frame(); assert(song.g[G_BPM]==76);
+    fm1_in.buttons = save_bit; ui_frame(); dial(EN_SELECT,-1);
+    dial(EN_SELECT,1); assert(bb_quick==Q_INIT);
+    fm1_ms += 300; dial(EN_SELECT,1); assert(bb_quick==Q_DONE);
+    fm1_in.buttons=0; ui_frame();
+    assert(beatbox_modes==0 && song.g[G_BPM]==100 && !song.playing);
+    for(unsigned t=0;t<NTRK;t++){
+        assert(!trk[t].p[P_AMODE] && !trk[t].p[P_REV] && !trk[t].p[P_DIST]);
+        for(unsigned j=0;j<NSTEP;j++) assert(!trk_step_on(&trk[t],j));
+    }
+    assert(!bb_set_save(0,1,"Quick"));
+    song.g[G_BPM]=111;
+    fm1_in.buttons=save_bit; ui_frame(); dial(EN_SELECT,1);
+    assert(bb_quick==Q_STORE && bb_quick_slot==0);
+    fm1_ms+=300; dial(EN_SELECT,1);
+    fm1_in.buttons=0; ui_frame();
+    assert(!bb_user_load(0) && song.g[G_BPM]==111);
+    tap_button(B_EDIT); assert(!bb_sound_bank);
+    tap_button(B_EDIT); assert(bb_sound_bank==1);
+    tap_button(B_EDIT); assert(bb_sound_bank==2);
+    tap_button(B_ARP); assert(beatbox_mode(TSEL)==BB_ARP);
+    tap_button(B_SEQ); assert(beatbox_mode(TSEL)==BB_SEQ);
+    /* Two occupied legacy autosave sectors stay intact. Re-probe the
+     * alternative A/B pair like a cold start and recover a working edit. */
+    nor[0x9f000u] = 19; nor[0xfe000u] = 64;
+    bb_resume_base = 0; bb_store_state[OBJ_AUTOSAVE] = 0;
+    assert(bb_resume_storage() && bb_resume_base);
+    song.g[G_BPM]=115;
+    proj_capture(&snapshot);
+    assert(!proj_st_save(OBJ_AUTOSAVE,&snapshot));
+    song.g[G_BPM]=63;
+    bb_resume_base=0; bb_store_state[OBJ_AUTOSAVE]=0;
+    autosave_resume();
+    assert(song.g[G_BPM]==115 && nor[0x9f000u]==19 && nor[0xfe000u]==64);
+    assert(!bb_user_load(0) && song.g[G_BPM]==111);
+    puts("Quick INIT, cancel, spin protection, overwrite, edit banks, ARP and SEQ passed.");
     return 0;
 }

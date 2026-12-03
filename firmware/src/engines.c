@@ -18,7 +18,7 @@ static inline int32_t soft_knee(int32_t y, int32_t k)   /* linear up to k, then 
 /* 0.7: the second core renders some of a part's voices (voice.c track_render) into vs_buf while this core renders the
  * others: an engine's scratch that is not on the stack is one per core, picked by C1_IX(out) (1: the second core's) */
 static int32_t vs_buf[CTL] __attribute__((aligned(8)));
-#if CLIPPER_SYNTH                       /* (1.0) SPREAD: a voice alone into a scratch first (voice.c vrender), one a core */
+#if CLIPPER_SYNTH || BEATBOX             /* (1.0) SPREAD: a voice alone into a scratch first (voice.c vrender), one a core */
 static int32_t vs_tmp[2][CTL] __attribute__((aligned(8)));
 #define C1_IX(out) ((out) == vs_buf || (out) == vs_tmp[1] ? 1u : 0u)
 #else
@@ -59,6 +59,7 @@ static uint32_t uni_turns(uint32_t r, int32_t p16, int32_t d16)
 #include "eng_hybrid.c"         /* HYBRID: the Clipper voice (3 oscillators, 2 filters, the matrix) */
 #if BEATBOX
 #include "eng_kuwa.c"
+#include "eng_macrolab.c"
 #endif
 #if CLIPPER_SYNTH
 #include "eng_wave.c"           /* WAVE: wavetables (Clipper 0.2) */
@@ -96,7 +97,7 @@ static void *eng_arena_of(const track_t *t, uint32_t eng)
 {
     uint32_t p = (uint32_t)(t - trk);
 #if BEATBOX
-    if (eng != 1u) return 0;  /* only NoteFold needs a part arena in the two-engine build */
+    if (eng != 1u) return 0;  /* only NoteFold needs a part arena in Mashine */
 #endif
     if (p >= NPART)
         return 0;
@@ -119,7 +120,7 @@ static void *eng_arena_of(const track_t *t, uint32_t eng)
 
 static const engine_t *const ENGINES[NENGINES] = {
 #if BEATBOX
-                                                    &ENG_ATTRACTOR, &ENG_NOTEFOLD,
+                                                    &ENG_ATTRACTOR, &ENG_NOTEFOLD, &ENG_MACROLAB,
 #else
                                                     &ENG_ANALOG, &ENG_DIGITAL,
                                                     &ENG_PHASE, &ENG_LOFI, &ENG_SAMPLE,
@@ -188,7 +189,7 @@ static uint8_t preset_release(const engine_t *engine, const preset_t *preset)
 static int16_t preset_trim(uint32_t e, uint32_t pi)
 {
 #if BEATBOX
-    if (e <= 1u)
+    if (e < NENGINES)
         return 0; /* The ANALOG/DIGITAL preset trims belong to different sounds. */
 #endif
     if (CLIPPER_SYNTH && (ENGINES[e % NENGINES] == &ENG_SAMPLE || ENGINES[e % NENGINES] == &ENG_GRAIN))

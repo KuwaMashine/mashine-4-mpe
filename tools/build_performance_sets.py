@@ -1,8 +1,7 @@
 """Build the sixteen Beatbox factory projects and verify them with the native host DSP.
 
 Requires the normal generated headers in build/gen and a C compiler with pthreads.
-No hardware or MIDI libraries are used. The three original performances are native
-project fixtures. Their published hashes are checked before and after each run.
+No hardware or MIDI libraries are used. The private play bank uses sixteen new scores.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -19,14 +18,7 @@ from performance_set_scores import SCORES
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets" / "beatbox-sets"
-FROZEN = {
-    1: ("Bass and Arp", "C minor", "Bass and arp", "Hold C and G on the LinnStrument for Ace's two-octave eighth-note arp.",
-        "9c0f9219b34fc92cbe46b068870bf5bb2fc4e8a2725f184ec840cd4adf46fcb8"),
-    2: ("Dock Pocket", "D Dorian", "Swung organ pocket", "Answer the two-bar bass line on RIBBON LEAD between organ stabs.",
-        "704f83e8fdc97f5a68d0f56d7fe61adc2598766c168522d135b8a225f74048a7"),
-    4: ("Tide Room", "E minor", "Ambient", "Let a single high COPPER BELL note ring against the string-like pad.",
-        "dd53795d4d2cb46cd3bdb04cd1319f504ec4558d2a4df43713c2be4ccd09c981"),
-}
+FROZEN = {}
 TONES = {"C":0, "D":2, "E":4, "F":5, "G":7, "A":9, "B":11}
 SCALES = {
     "major": (1, (0,2,4,5,7,9,11)), "minor": (2, (0,2,3,5,7,8,10)),
